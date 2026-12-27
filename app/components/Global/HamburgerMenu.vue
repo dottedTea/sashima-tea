@@ -42,7 +42,9 @@ const handleNavClick = async (event: MouseEvent, href: string) => {
 
   if (href === INTERNAL_URL.ACTIVITIES && route.path === "/") {
     event.preventDefault();
-    document.getElementById("activities")?.scrollIntoView({ behavior: "smooth" });
+    document
+      .getElementById("activities")
+      ?.scrollIntoView({ behavior: "smooth" });
   }
 };
 
@@ -52,11 +54,11 @@ onUnmounted(() => enableScroll());
 </script>
 
 <template>
-  <div class="w-full grid grid-rows-[auto_1fr] h-full">
+  <div class="w-full grid grid-rows-[auto_1fr]">
     <div class="bg-[url('/images/wave.svg')] bg-cover w-full h-20" />
 
-    <div class="bg-[#879A6B] h-full overflow-y-auto">
-      <div class="max-w-3xl mx-auto px-6 py-8 md:py-16">
+    <div class="bg-[#879A6B] min-h-0 overflow-y-auto">
+      <div class="max-w-3xl mx-auto px-6 py-6 md:py-8">
         <nav aria-label="メニュー">
           <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <li v-for="{ label, href } in HEADER_NAVIGATION" :key="label">
@@ -84,6 +86,8 @@ onUnmounted(() => enableScroll());
             </li>
           </ul>
         </nav>
+
+        <GlobalChatBot class="mt-6" />
 
         <GlobalSocialMedia class="mt-6" />
       </div>

@@ -10,8 +10,11 @@ type Props = {
   size?: "sm" | "md";
 };
 
-const { variant = "outlined", tone = "matcha", size = "sm" } =
-  defineProps<Props>();
+const {
+  variant = "outlined",
+  tone = "matcha",
+  size = "sm",
+} = defineProps<Props>();
 
 const SIZE_CLASSES = {
   sm: "min-h-[28px] px-2 py-1 text-xs",

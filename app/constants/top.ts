@@ -1,13 +1,7 @@
 import { EXTERNAL_URL } from "./url";
 
 export type ChipTone =
-  | "matcha"
-  | "vermilion"
-  | "gold"
-  | "blue"
-  | "purple"
-  | "teal"
-  | "neutral";
+  "matcha" | "vermilion" | "gold" | "blue" | "purple" | "teal" | "neutral";
 
 /** 3つの活動軸 */
 export const ACTIVITIES: ReadonlyArray<{
@@ -36,7 +30,8 @@ export const ACTIVITIES: ReadonlyArray<{
     description:
       "いばらき観光マイスターに認定された知識を使って、観光スポットやグルメなどを発信しています。「茨城に関連するモンスターしか仲間にできないRPG」など、ゲーム実況と絡めた企画も配信しています。茨城の隠れた魅力、ぜひ知ってほしいです。",
     cta: "動画を見る",
-    ctaHref: "https://www.youtube.com/playlist?list=PLlIIRUvyBd96tt4ezAbXhYcDveEJ3ptbS",
+    ctaHref:
+      "https://www.youtube.com/playlist?list=PLlIIRUvyBd96tt4ezAbXhYcDveEJ3ptbS",
     image: "/images/activities/ibaraki.webp",
   },
   {
@@ -46,7 +41,8 @@ export const ACTIVITIES: ReadonlyArray<{
     description:
       "丁寧なルール説明をしながら、実写やオンラインでボードゲームを遊んでいます。ボドゲ即売会イベントの公式アンバサダーを務めた経験もあります。ご依頼いただいてボドゲを紹介した実績もあります。",
     cta: "動画を見る",
-    ctaHref: "https://www.youtube.com/playlist?list=PLlIIRUvyBd96WqdWMjQjAx3YX1EioITp2",
+    ctaHref:
+      "https://www.youtube.com/playlist?list=PLlIIRUvyBd96WqdWMjQjAx3YX1EioITp2",
     image: "/images/activities/boardgame.webp",
   },
 ];
@@ -152,7 +148,8 @@ export const NEWS_AND_ACHIEVEMENTS: ReadonlyArray<NewsAchievementItem> = [
     tag: "ご当地活動",
     date: "2025/10/23",
     title: "ご当地自慢トークシヨウ 関東編2 出演",
-    detail: "そらのうえショッピングモールでの茨城PRトークイベントに出演しました",
+    detail:
+      "そらのうえショッピングモールでの茨城PRトークイベントに出演しました",
     href: "https://x.com/soranoue_st/status/1981148547828634024",
   },
   {

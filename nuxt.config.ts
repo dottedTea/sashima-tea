@@ -1,6 +1,21 @@
 const GOOGLE_FONTS_URL =
   "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap";
 
+const chatApiUrl =
+  (
+    globalThis as {
+      process?: { env?: Record<string, string | undefined> };
+    }
+  ).process?.env?.NUXT_PUBLIC_CHAT_API_URL || "";
+let chatApiOrigin: string | null = null;
+if (chatApiUrl) {
+  try {
+    chatApiOrigin = new URL(chatApiUrl).origin;
+  } catch {
+    chatApiOrigin = null;
+  }
+}
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   app: {
@@ -76,10 +91,22 @@ export default defineNuxtConfig({
       },
     ],
   },
+  runtimeConfig: {
+    public: {
+      chatApiUrl,
+    },
+  },
   security: {
     headers: {
       contentSecurityPolicy: {
         "script-src-attr": ["'unsafe-inline'"],
+        "connect-src": [
+          "'self'",
+          "https://*.workers.dev",
+          "http://127.0.0.1:8787",
+          "http://localhost:8787",
+          ...(chatApiOrigin ? [chatApiOrigin] : []),
+        ],
       },
     },
   },

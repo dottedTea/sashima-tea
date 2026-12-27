@@ -2,7 +2,12 @@
 import { EXTERNAL_URL } from "@/constants";
 
 const SNS_LINKS = [
-  { label: "YouTube", href: EXTERNAL_URL.YOUTUBE, icon: "original:youtube", color: "youtube" },
+  {
+    label: "YouTube",
+    href: EXTERNAL_URL.YOUTUBE,
+    icon: "original:youtube",
+    color: "youtube",
+  },
   { label: "X", href: EXTERNAL_URL.X, icon: "original:x", color: "x" },
 ] as const;
 </script>
