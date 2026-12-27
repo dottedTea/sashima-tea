@@ -1,0 +1,7 @@
+name = "sashima-tea-chat"
+main = "src/index.ts"
+compatibility_date = "2026-12-27"
+
+[vars]
+ALLOWED_ORIGINS = "https://dottedtea.me,http://localhost:3000,http://127.0.0.1:3000"
+SARASHINA_MODEL = "sarashina3-nano"

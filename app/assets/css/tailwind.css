@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Noto Sans JP", sans-serif;
+    background-color: #dce4d1;
+    background-image: url("/images/seigaiha.svg");
+    background-repeat: repeat;
+    color: #2c3820;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+}
+
+.max-w-container {
+  @apply max-w-[1200px] mx-auto;
+}
+
+/* デジタル庁デザインシステム（DADS）準拠フォーカスインジケーター */
+.dads-focus:focus-visible {
+  outline: 4px solid #000000;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffd43d;
+  border-radius: 8px;
+}

@@ -1,0 +1,63 @@
+<script setup lang="ts">
+import { EXTERNAL_URL } from "@/constants";
+</script>
+
+<template>
+  <div class="bg-[#2C3820] text-[#F0EAD6]">
+    <!-- お仕事のご依頼（Activitiesと同じ深抹茶＋三崩し背景） -->
+    <section id="contact" class="bg-[url('/images/sankuzushi.svg')] bg-repeat py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="mb-12">
+          <p class="font-mono font-medium text-xs tracking-[0.12em] text-[#C8DAAA] mb-1">
+            CONTACT
+          </p>
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#F0EAD6]">
+            お仕事のご依頼
+          </h2>
+        </div>
+
+        <p class="leading-[1.8] text-sm sm:text-base text-[#F0EAD6]/85 mb-8">
+          観光PR・ゲームイベント・ボードゲーム関連など、幅広いコラボ・タイアップをお受けしています。<br />
+          お問い合わせフォームまたは X の DM よりお気軽にご連絡ください。
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <UiButton
+            :href="EXTERNAL_URL.CONTACT"
+            target="_blank"
+            variant="solid"
+            tone="light"
+            size="md"
+          >
+            お問い合わせフォーム
+          </UiButton>
+          <UiButton
+            :href="EXTERNAL_URL.X"
+            target="_blank"
+            variant="outlined"
+            tone="light"
+            size="md"
+          >
+            X でDMする
+          </UiButton>
+          <UiButton
+            :href="EXTERNAL_URL.YOUTUBE"
+            target="_blank"
+            variant="outlined"
+            tone="light"
+            size="md"
+          >
+            YouTubeを見る
+          </UiButton>
+        </div>
+      </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="border-t border-[#879A6B]/20">
+      <p class="p-6 text-xs font-mono text-[#F0EAD6]/60 text-center">
+        © 2025 - {{ new Date().getFullYear() }} 茶芝間ティー
+      </p>
+    </footer>
+  </div>
+</template>

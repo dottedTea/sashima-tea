@@ -13,10 +13,14 @@ jobs:
     steps:
       - name: チェックアウト
         uses: actions/checkout@v4
+      - name: miseセットアップ
+        uses: jdx/mise-action@v5
       - name: 静的ビルド
+        env:
+          NUXT_PUBLIC_CHAT_API_URL: ${{ vars.NUXT_PUBLIC_CHAT_API_URL }}
         run: |
-          npm install
-          npm run generate
+          pnpm install --frozen-lockfile
+          pnpm run generate
       - name: GitHub Pagesにデプロイ
         uses: peaceiris/actions-gh-pages@v3
         with:
