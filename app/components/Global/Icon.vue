@@ -1,16 +1,19 @@
 <script setup lang="ts">
-// TODO: utilsにしたい
-import type { Config } from "tailwindcss";
-import resolveConfig from "tailwindcss/resolveConfig";
-import tailwindConfig from "../../../tailwind.config";
-
-/**
- * tailwind.config.tsで定義した値
- * @see https://tailwindcss.com/docs/configuration#referencing-in-java-script
- */
-const { theme } = resolveConfig(
-  tailwindConfig as Config & typeof tailwindConfig,
-);
+const ICON_COLORS: Record<string, string> = {
+  black: "#000000",
+  white: "#ffffff",
+  brown: "#a09b65",
+  green: "#4b7121",
+  orange: "#ff9933",
+  x: "#0F1419",
+  youtube: "#ff0033",
+  tiktok: "#000000",
+  red: "#CA5937",
+  purple: "#956996",
+  darkBrown: "#5C4843",
+  matchaDark: "#2C3820",
+  washiLight: "#FAF6EC",
+};
 
 type Props = {
   name: string;
@@ -19,14 +22,13 @@ type Props = {
 };
 const { name, color = "black", opacity = 1 } = defineProps<Props>();
 
-const hexColor = theme.colors[`${color}`];
-
 const customize = (
   content: string,
-  name: string,
-  prefix: string,
-  provider: string,
+  _name: string,
+  _prefix: string,
+  _provider: string,
 ) => {
+  const hexColor = ICON_COLORS[color] ?? color;
   return content
     .replace(/stroke="[^"]*"/g, `stroke="${hexColor}"`)
     .replace(/fill="[^"]*"/g, `fill="${hexColor}"`)

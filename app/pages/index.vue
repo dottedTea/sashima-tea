@@ -1,7 +1,7 @@
 <template>
-  <div>
+  <main>
     <TopHero />
     <TopActivities />
     <TopNews />
-  </div>
+  </main>
 </template>

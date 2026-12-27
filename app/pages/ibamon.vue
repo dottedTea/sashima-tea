@@ -25,7 +25,7 @@ const openModal = (clickedNickname: string) => {
 };
 
 const closeModal = () => {
-  document.documentElement.style.overflow = "auto";
+  document.documentElement.style.overflow = "";
 
   const dialog = document.querySelector(".dialog") as HTMLDialogElement;
   dialog.close();
@@ -35,10 +35,13 @@ const closeModal = () => {
 <template>
   <main class="pb-8 px-5 max-w-container">
     <GlobalImage
-      src="/images/ibamon.png"
+      src="/images/ibamon.webp"
       alt="イバモン"
+      width="1200"
+      height="1200"
       fit="inside"
-      preload
+      :preload="{ fetchPriority: 'high' }"
+      fetchpriority="high"
       class="mx-auto"
     />
     <section>
@@ -66,10 +69,13 @@ const closeModal = () => {
       <button class="grid grid-cols-3 md:grid-cols-6 gap-4 w-full">
         <div v-for="({ nickname, src }) in OTODAMAS_MAIN" :key="nickname">
           <GlobalImage
-            :src="src || '/images/silhouette.png'"
+            :src="src || '/images/silhouette.webp'"
             :alt="nickname"
+            width="200"
+            height="200"
             fit="inside"
-            preload
+            loading="lazy"
+            decoding="async"
             :class="src ? 'rounded-full w-full h-full' : 'opacity-50'"
             @click="src && openModal(nickname)"
           />
@@ -79,10 +85,13 @@ const closeModal = () => {
       <button class="grid grid-cols-3 md:grid-cols-6 gap-4 w-full">
         <div v-for="({ nickname, src }) in OTODAMAS_SUB" :key="nickname">
           <GlobalImage
-            :src="src || '/images/silhouette.png'"
+            :src="src || '/images/silhouette.webp'"
             :alt="nickname"
+            width="200"
+            height="200"
             fit="inside"
-            preload
+            loading="lazy"
+            decoding="async"
             :class="src ? 'rounded-full w-full h-full' : 'opacity-50'"
             @click="src && openModal(nickname)"
           />
@@ -105,10 +114,13 @@ const closeModal = () => {
       <button class="grid grid-cols-3 md:grid-cols-6 gap-4 w-full">
         <div v-for="({ nickname, src }) in ZA_MAIN" :key="nickname">
           <GlobalImage
-            :src="src || '/images/silhouette.png'"
+            :src="src || '/images/silhouette.webp'"
             :alt="nickname"
+            width="200"
+            height="200"
             fit="inside"
-            preload
+            loading="lazy"
+            decoding="async"
             :class="src ? 'rounded-full w-full h-full' : 'opacity-50'"
             @click="src && openModal(nickname)"
           />
@@ -118,10 +130,13 @@ const closeModal = () => {
       <button class="grid grid-cols-3 md:grid-cols-6 gap-4 w-full">
         <div v-for="({ nickname, src }) in ZA_SUB" :key="nickname">
           <GlobalImage
-            :src="src || '/images/silhouette.png'"
+            :src="src || '/images/silhouette.webp'"
             :alt="nickname"
+            width="200"
+            height="200"
             fit="inside"
-            preload
+            loading="lazy"
+            decoding="async"
             :class="src ? 'rounded-full w-full h-full' : 'opacity-50'"
             @click="src && openModal(nickname)"
           />
@@ -145,8 +160,11 @@ const closeModal = () => {
           <GlobalImage
             :src="modalTarget.src"
             :alt="modalTarget.nickname"
+            width="200"
+            height="200"
             fit="inside"
-            preload
+            loading="lazy"
+            decoding="async"
             class="w-[200px] h-[200px] mx-auto rounded-full"
           />
           <p class="whitespace-pre-wrap mt-5 opacity-80">{{ modalTarget.description }}</p>

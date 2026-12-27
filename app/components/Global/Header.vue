@@ -31,11 +31,11 @@ onUnmounted(() => {
 
 <template>
   <header
-    class="sticky top-0 z-header w-full border-b transition-all duration-300"
+    class="sticky top-0 z-header w-full transition-all duration-300"
     :class="
       isScrolled
-        ? 'bg-[#DCE4D1]/90 backdrop-blur-md border-[#879A6B]/40'
-        : 'bg-transparent border-transparent'
+        ? 'bg-[#DCE4D1]/90 backdrop-blur-md'
+        : 'bg-transparent'
     "
   >
     <div class="max-w-6xl mx-auto px-5 h-20 flex justify-between items-center gap-6">
@@ -47,8 +47,9 @@ onUnmounted(() => {
         <GlobalImage
           src="/images/logo.png"
           alt="茶芝間ティー"
+          width="174"
+          height="48"
           fit="inside"
-          preload
           class="h-full w-auto object-contain"
         />
       </GlobalLink>
@@ -61,15 +62,16 @@ onUnmounted(() => {
       >
         <GlobalImage
           src="/images/icon.png"
-          alt="メニュー"
+          alt=""
+          width="64"
+          height="64"
           fit="inside"
-          preload
           class="h-full w-full object-contain"
         />
-        <p
-          class="absolute top-6 sm:top-7 inset-x-0 text-[11px] sm:text-xs font-bold transition-colors text-black duration-1000"
+        <span
+          class="block absolute top-6 sm:top-7 inset-x-0 text-[11px] sm:text-xs font-bold transition-colors text-black duration-1000"
           :class="isMenuOpen && 'text-white'"
-        >{{ isMenuOpen ? '閉じる' : 'メニュー' }}</p>
+        >{{ isMenuOpen ? '閉じる' : 'メニュー' }}</span>
       </button>
     </div>
   </header>

@@ -114,7 +114,15 @@ const CERTIFICATIONS = [
       <div>
         <h2 class="text-xl mb-2 text-center">実績や経歴など</h2>
         <p class="text-center">何かあれば軽率に<GlobalLink :href="EXTERNAL_URL.CONTACT">お問い合わせ</GlobalLink>ください。全力でお手伝いさせていただきます！</p>
-        <GlobalImage src="/images/setting.png" class="mt-2" />
+        <GlobalImage
+          src="/images/setting.png"
+          width="1200"
+          height="623"
+          sizes="(max-width: 768px) 100vw, 880px"
+          loading="lazy"
+          decoding="async"
+          class="mt-2"
+        />
       </div>
 
       <section class="bg-white/50 px-5 py-4">

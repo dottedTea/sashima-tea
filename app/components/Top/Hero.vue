@@ -15,11 +15,11 @@ const SNS_LINKS = [
       style="background: radial-gradient(ellipse at 30% 60%, rgba(135,154,107,0.14) 0%, transparent 60%)"
     />
 
-    <div class="relative z-10 max-w-6xl mx-auto p-6 w-full grid grid-cols-1 lg:grid-cols-[400px_1fr] items-center gap-6">
+    <div class="relative z-10 max-w-6xl mx-auto p-6 w-full grid grid-cols-1 lg:grid-cols-[440px_1fr] items-center gap-6">
       <!-- 左カラム：テキスト・CTA -->
       <div class="flex flex-col gap-6 order-2 lg:order-1">
         <div class="text-[#2C3820] tracking-wide">
-          <p>Sashima Tea</p>
+          <p class="text-xs font-mono">SASHIMA TEA</p>
           <h1 class="font-serif font-bold text-3xl sm:text-4xl">
             茶芝間ティー
           </h1>
@@ -27,7 +27,7 @@ const SNS_LINKS = [
 
         <p class="text-base sm:text-lg leading-[1.8] text-[#4A5A3A] font-medium">
           いばらき観光マイスターのVTuberです！<br />
-          レトロゲーム・茨城ご当地・ボードゲームの<br />
+          レトロ風ゲーム実況・茨城ご当地・ボードゲームの<br />
           3つの柱で活動しています。
         </p>
 
@@ -78,10 +78,13 @@ const SNS_LINKS = [
 
         <div class="w-full h-[400px] flex justify-center relative z-10">
           <GlobalImage
-            src="/images/avatar.png"
+            src="/images/avatar.webp"
             alt="茶芝間ティー 立ち絵"
+            width="544"
+            height="400"
             fit="inside"
-            preload
+            :preload="{ fetchPriority: 'high' }"
+            fetchpriority="high"
             class="w-auto h-full object-cover"
           />
         </div>

@@ -1,3 +1,6 @@
+const GOOGLE_FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   app: {
@@ -8,6 +11,13 @@ export default defineNuxtConfig({
       title: "茶芝間ティー | 茨城ご当地VTuber",
       charset: "utf-8",
       viewport: "width=device-width, initial-scale=1",
+      meta: [
+        {
+          name: "description",
+          content:
+            "いばらき観光マイスターの茨城ご当地VTuber「茶芝間ティー」の公式サイト。レトロ風ゲーム実況・茨城ご当地活動・ボードゲームを中心に活動中。",
+        },
+      ],
       link: [
         { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
         { rel: "icon", type: "image/png", href: "/favicon-16x16.png" },
@@ -19,10 +29,22 @@ export default defineNuxtConfig({
           href: "/apple-touch-icon.png",
         },
         { rel: "manifest", href: "/site.webmanifest" },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        {
+          rel: "preconnect",
+          href: "https://fonts.gstatic.com",
+          crossorigin: "",
+        },
+        { rel: "preload", as: "style", href: GOOGLE_FONTS_URL },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Yuji+Syuku&display=swap",
+          href: GOOGLE_FONTS_URL,
+          media: "print",
+          onload: "this.media='all'",
         },
+      ],
+      noscript: [
+        { innerHTML: `<link rel="stylesheet" href="${GOOGLE_FONTS_URL}">` },
       ],
     },
   },
@@ -53,6 +75,13 @@ export default defineNuxtConfig({
         dir: "./public/icons",
       },
     ],
+  },
+  security: {
+    headers: {
+      contentSecurityPolicy: {
+        "script-src-attr": ["'unsafe-inline'"],
+      },
+    },
   },
   tailwindcss: {
     cssPath: "~/assets/css/tailwind.css",

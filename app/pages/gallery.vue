@@ -31,7 +31,14 @@ const closeModal = () => {
         <div class="absolute bg-white/80 inset-x-0 bottom-0 p-2 grid text-center">
           <p class="whitespace-pre-wrap text-sm mt-2">{{ title }}</p>
         </div>
-        <GlobalImage :src="src" class="aspect-square object-contain object-center" />
+        <GlobalImage
+          :src="src"
+          width="400"
+          height="400"
+          loading="lazy"
+          decoding="async"
+          class="aspect-square object-contain object-center"
+        />
       </div>
     </div>
     <VueEasyLightbox
