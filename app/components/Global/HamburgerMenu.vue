@@ -17,6 +17,10 @@ const HEADER_NAVIGATION = [
     href: INTERNAL_URL.GALLERY,
   },
   {
+    label: "よくある質問",
+    href: INTERNAL_URL.FAQ,
+  },
+  {
     label: "お問い合わせ",
     href: "#contact",
   },

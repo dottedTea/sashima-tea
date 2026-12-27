@@ -11,6 +11,7 @@
 以下の定数は `workers/chat-proxy/src/knowledge.ts` から直接 `import` されているため、配列の要素追加・編集は自動でチャットボットに反映されます。ただし、エクスポート名や型構造を変更した場合は `knowledge.ts` 側の参照も合わせて修正してください。
 
 - `app/constants/top.ts`: `ACTIVITIES`, `NEWS_AND_ACHIEVEMENTS`
+- `app/constants/faq.ts`: `FAQ_ITEMS`
 - `app/constants/ibamon.ts`: `OTODAMAS_MAIN`, `OTODAMAS_SUB`, `ZA_MAIN`, `ZA_SUB`
 - `app/constants/gallery.ts`: `images`
 - `app/constants/url.ts`: `EXTERNAL_URL`
@@ -20,7 +21,8 @@
 以下の変更を行った場合は、`workers/chat-proxy/src/knowledge.ts` の `SYSTEM_PROMPT`（および必要に応じて `import`）も必ず更新してください。
 
 - 基本プロフィール（名前・肩書き・所属/登録・活動概要など）や保有資格の追加・変更
-- ページの追加・削除・URL 変更、セクション構成の変更
+- ページの追加・削除・URL 変更、セクション構成の変更（`public/sitemap.xml` と `public/llms.txt` も合わせて更新すること）
+- 基本プロフィール・保有資格・主な実績の変更時は `public/llms.txt` および `app/app.vue` の `Person` JSON-LD も合わせて更新すること
 - イバモン企画の新シリーズ追加、更新日や概要テキストの変更
 - 新しい定数ファイルや新コンテンツの追加（可能であれば `knowledge.ts` から直接 `import` して単一ソース化すること）
 - `EXTERNAL_URL` への新規 SNS・公式リンク追加

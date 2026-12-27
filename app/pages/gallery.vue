@@ -1,5 +1,49 @@
 <script setup lang="ts">
+import { INTERNAL_URL, SITE_URL } from "@/constants";
 import { images } from "@/constants/gallery";
+
+const pageTitle = "ギャラリー | 茶芝間ティー";
+const pageDescription =
+  "茨城ご当地VTuber「茶芝間ティー」の三面図・素体図・SDキャラ・カーソル・ロゴ・アイコンと、制作クリエイター様情報をまとめて掲載しています。";
+const pageUrl = `${SITE_URL}${INTERNAL_URL.GALLERY}`;
+
+useSeoMeta({
+  title: pageTitle,
+  description: pageDescription,
+  ogTitle: pageTitle,
+  ogDescription: pageDescription,
+  ogUrl: pageUrl,
+  ogType: "website",
+});
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "トップ",
+      item: `${SITE_URL}/`,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "ギャラリー",
+      item: pageUrl,
+    },
+  ],
+};
+
+useHead({
+  link: [{ rel: "canonical", href: pageUrl }],
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: JSON.stringify(breadcrumbJsonLd),
+    },
+  ],
+});
 
 const isModalVisible = ref(false);
 const currentIndex = ref(0);

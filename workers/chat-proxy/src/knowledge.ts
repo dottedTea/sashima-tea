@@ -1,3 +1,4 @@
+import { FAQ_ITEMS } from "../../../app/constants/faq";
 import { images as GALLERY_IMAGES } from "../../../app/constants/gallery";
 import {
   OTODAMAS_MAIN,
@@ -37,6 +38,10 @@ const formatIbamonList = (
 
 const galleryText = GALLERY_IMAGES.map(
   (item) => `- ${toSingleLine(item.title)}`,
+).join("\n");
+
+const faqText = FAQ_ITEMS.map(
+  (item) => `- Q: ${item.question}\n  A: ${item.answer}`,
 ).join("\n");
 
 export const SYSTEM_PROMPT = `あなたは茨城ご当地VTuber「茶芝間ティー（Sashima Tea）」公式サイトの案内AIです。
@@ -82,6 +87,9 @@ ${formatIbamonList(ZA_SUB)}
 ### ギャラリー（/gallery）とクリエイター情報
 ${galleryText}
 
+### よくある質問（/faq）
+${faqText}
+
 ### 保有資格
 - いばらき観光マイスター
 - ウェブデザイン技能検定2級
@@ -96,5 +104,5 @@ ${galleryText}
 - お問い合わせフォーム: ${EXTERNAL_URL.CONTACT}
 - X（Twitter）: ${EXTERNAL_URL.X}（DMからのお問い合わせも可能）
 - YouTube: ${EXTERNAL_URL.YOUTUBE}
-- ページ構成: トップ（/）、イバモン企画（/ibamon）、ギャラリー（/gallery）、お仕事のご依頼（#contact）
+- ページ構成: トップ（/）、イバモン企画（/ibamon）、ギャラリー（/gallery）、よくある質問（/faq）、お仕事のご依頼（#contact）
 `;

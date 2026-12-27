@@ -1,5 +1,12 @@
 <script setup lang="ts">
-import { EXTERNAL_URL } from "@/constants";
+import { EXTERNAL_URL, INTERNAL_URL } from "@/constants";
+
+const FOOTER_LINKS = [
+  { label: "トップ", href: INTERNAL_URL.TOP },
+  { label: "イバモン企画", href: INTERNAL_URL.IBAMON },
+  { label: "ギャラリー", href: INTERNAL_URL.GALLERY },
+  { label: "よくある質問", href: INTERNAL_URL.FAQ },
+] as const;
 </script>
 
 <template>
@@ -55,9 +62,24 @@ import { EXTERNAL_URL } from "@/constants";
 
     <!-- フッター -->
     <footer class="border-t border-[#879A6B]/20">
-      <p class="p-6 text-xs font-mono text-[#F0EAD6]/60 text-center">
-        © 2025 - {{ new Date().getFullYear() }} 茶芝間ティー
-      </p>
+      <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col items-center gap-4">
+        <nav
+          aria-label="フッターナビゲーション"
+          class="flex flex-wrap justify-center gap-x-6 gap-y-2"
+        >
+          <NuxtLink
+            v-for="item in FOOTER_LINKS"
+            :key="item.href"
+            :to="item.href"
+            class="text-xs text-[#F0EAD6]/75 hover:text-[#F0EAD6] hover:underline underline-offset-4 transition-colors dads-focus rounded"
+          >
+            {{ item.label }}
+          </NuxtLink>
+        </nav>
+        <p class="text-xs font-mono text-[#F0EAD6]/60 text-center">
+          © 2025 - {{ new Date().getFullYear() }} 茶芝間ティー
+        </p>
+      </div>
     </footer>
   </div>
 </template>

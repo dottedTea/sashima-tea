@@ -10,7 +10,7 @@ const INITIAL_GREETING =
 const SUGGESTED_QUESTIONS = [
   "どんな活動をしているの？",
   "お問い合わせの方法は？",
-  "納豆は毎日食べてますか？",
+  "納豆は好きですか？",
 ] as const;
 
 const config = useRuntimeConfig();

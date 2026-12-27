@@ -1,3 +1,6 @@
+/** サイトURL */
+export const SITE_URL = "https://dottedtea.me" as const;
+
 /** 内部リンク */
 export const INTERNAL_URL = {
   /** TOP */
@@ -8,6 +11,8 @@ export const INTERNAL_URL = {
   IBAMON: "/ibamon",
   /** ギャラリー */
   GALLERY: "/gallery",
+  /** よくある質問 */
+  FAQ: "/faq",
 } as const;
 
 /** 外部リンク */

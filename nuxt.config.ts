@@ -33,6 +33,34 @@ export default defineNuxtConfig({
           content:
             "いばらき観光マイスターの茨城ご当地VTuber「茶芝間ティー」の公式サイト。レトロ風ゲーム実況・茨城ご当地活動・ボードゲームを中心に活動中。",
         },
+        {
+          property: "og:site_name",
+          content: "茶芝間ティー公式サイト",
+        },
+        {
+          property: "og:type",
+          content: "website",
+        },
+        {
+          property: "og:locale",
+          content: "ja_JP",
+        },
+        {
+          property: "og:image",
+          content: "https://dottedtea.me/images/avatar.webp",
+        },
+        {
+          name: "twitter:card",
+          content: "summary_large_image",
+        },
+        {
+          name: "twitter:site",
+          content: "@dottedTea",
+        },
+        {
+          name: "twitter:creator",
+          content: "@dottedTea",
+        },
       ],
       link: [
         { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },

@@ -11,7 +11,7 @@ const isMenuOpen = ref<boolean>(false);
       @closeMenu="isMenuOpen = false"
       class="sticky top-0 z-header"
     />
-    <div class="grow">
+    <div class="grow min-w-0">
       <slot />
     </div>
     <GlobalFooter />

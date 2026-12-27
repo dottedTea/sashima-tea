@@ -1,11 +1,57 @@
 <script setup lang="ts">
 import {
+  EXTERNAL_URL,
+  INTERNAL_URL,
   OTODAMAS_MAIN,
   OTODAMAS_SUB,
+  SITE_URL,
   ZA_MAIN,
   ZA_SUB,
-  EXTERNAL_URL,
 } from "@/constants";
+
+const pageTitle = "イバモン企画 | 茶芝間ティー";
+const pageDescription =
+  "茨城に関連するモンスターしか仲間にできないRPG企画「イバモン」。『絶対音感オトダマスター』や『Pokémon LEGENDS Z-A』で仲間にしたモンスター一覧を紹介しています。";
+const pageUrl = `${SITE_URL}${INTERNAL_URL.IBAMON}`;
+
+useSeoMeta({
+  title: pageTitle,
+  description: pageDescription,
+  ogTitle: pageTitle,
+  ogDescription: pageDescription,
+  ogUrl: pageUrl,
+  ogImage: `${SITE_URL}/images/ibamon.webp`,
+  ogType: "website",
+});
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "トップ",
+      item: `${SITE_URL}/`,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "イバモン企画",
+      item: pageUrl,
+    },
+  ],
+};
+
+useHead({
+  link: [{ rel: "canonical", href: pageUrl }],
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: JSON.stringify(breadcrumbJsonLd),
+    },
+  ],
+});
 
 const modalTarget = ref();
 
