@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none">
-  <path fill="#4b7121" id="wave1" d="M100,10H0V9C49.83,9,50,2,100,2v8Z">
+  <path fill="#879A6B" id="wave1" d="M100,10H0V9C49.83,9,50,2,100,2v8Z">
     <animate attributeType="XML" 
       attributeName="d" 
       dur="5s" 
