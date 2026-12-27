@@ -20,6 +20,20 @@ const BORDER_CLASS: Record<ChipTone, string> = {
   teal: "border-[#4A9E7D]/80",
   neutral: "border-[#FAF6EC]/40",
 };
+
+const splitDescription = (
+  description: string,
+  link?: { text: string; href: string },
+): Array<{ text: string; href?: string }> => {
+  if (!link) return [{ text: description }];
+  const index = description.indexOf(link.text);
+  if (index === -1) return [{ text: description }];
+  return [
+    { text: description.slice(0, index) },
+    { text: link.text, href: link.href },
+    { text: description.slice(index + link.text.length) },
+  ].filter((part) => part.text.length > 0);
+};
 </script>
 
 <template>
@@ -73,7 +87,17 @@ const BORDER_CLASS: Record<ChipTone, string> = {
           </template>
 
           <p class="text-sm sm:text-base">
-            {{ act.description }}
+            <template
+              v-for="(part, i) in splitDescription(act.description, act.descriptionLink)"
+              :key="i"
+            >
+              <NuxtLink
+                v-if="part.href"
+                :to="part.href"
+                class="underline underline-offset-4 font-medium text-[#5A3B78] hover:text-[#2C3820] transition-colors dads-focus rounded"
+              >{{ part.text }}</NuxtLink>
+              <template v-else>{{ part.text }}</template>
+            </template>
           </p>
 
           <template #footer>

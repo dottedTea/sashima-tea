@@ -29,3 +29,14 @@ jobs:
           cname: dottedtea.me
           user_name: dottedTea
           user_email: drrr.taxya@gmail.com
+      - name: Cloudflare Workersにデプロイ
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "CLOUDFLARE_API_TOKEN が未設定のため Workers の自動デプロイをスキップします"
+            exit 0
+          fi
+          cd workers/chat-proxy
+          pnpm install --frozen-lockfile
+          pnpm deploy

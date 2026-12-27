@@ -8,8 +8,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "lint": "biome lint --fix",
-    "format": "biome format --fix"
+    "lint": "biome lint --write",
+    "format": "biome format --write"
   },
   "dependencies": {
     "@nuxt/icon": "^2.6.5",

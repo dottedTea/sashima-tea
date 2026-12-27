@@ -1,4 +1,4 @@
-import { EXTERNAL_URL } from "./url";
+import { EXTERNAL_URL, INTERNAL_URL } from "./url";
 
 export type ChipTone =
   "matcha" | "vermilion" | "gold" | "blue" | "purple" | "teal" | "neutral";
@@ -9,6 +9,10 @@ export const ACTIVITIES: ReadonlyArray<{
   title: string;
   tone: ChipTone;
   description: string;
+  descriptionLink?: {
+    text: string;
+    href: string;
+  };
   cta: string;
   ctaHref: string;
   image: string;
@@ -29,6 +33,10 @@ export const ACTIVITIES: ReadonlyArray<{
     tone: "purple",
     description:
       "いばらき観光マイスターに認定された知識を使って、観光スポットやグルメなどを発信しています。「茨城に関連するモンスターしか仲間にできないRPG」など、ゲーム実況と絡めた企画も配信しています。茨城の隠れた魅力、ぜひ知ってほしいです。",
+    descriptionLink: {
+      text: "茨城に関連するモンスターしか仲間にできないRPG",
+      href: INTERNAL_URL.IBAMON,
+    },
     cta: "動画を見る",
     ctaHref:
       "https://www.youtube.com/playlist?list=PLlIIRUvyBd96tt4ezAbXhYcDveEJ3ptbS",

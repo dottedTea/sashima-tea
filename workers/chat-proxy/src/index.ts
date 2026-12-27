@@ -106,7 +106,11 @@ export default {
     const corsHeaders = buildCorsHeaders(isAllowedOrigin ? origin : null);
 
     if (!isAllowedOrigin) {
-      return jsonResponse({ error: "許可されていないオリジンです。" }, 403, corsHeaders);
+      return jsonResponse(
+        { error: "許可されていないオリジンです。" },
+        403,
+        corsHeaders,
+      );
     }
 
     if (request.method === "OPTIONS") {
@@ -114,11 +118,19 @@ export default {
     }
 
     if (url.pathname !== "/" && url.pathname !== "/api/chat") {
-      return jsonResponse({ error: "エンドポイントが見つかりません。" }, 404, corsHeaders);
+      return jsonResponse(
+        { error: "エンドポイントが見つかりません。" },
+        404,
+        corsHeaders,
+      );
     }
 
     if (request.method !== "POST") {
-      return jsonResponse({ error: "POSTリクエストのみ受け付けています。" }, 405, corsHeaders);
+      return jsonResponse(
+        { error: "POSTリクエストのみ受け付けています。" },
+        405,
+        corsHeaders,
+      );
     }
 
     if (!env.SARASHINA_API_KEY) {

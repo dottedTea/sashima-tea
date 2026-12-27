@@ -6,7 +6,8 @@ const chatApiUrl =
     globalThis as {
       process?: { env?: Record<string, string | undefined> };
     }
-  ).process?.env?.NUXT_PUBLIC_CHAT_API_URL || "";
+  ).process?.env?.NUXT_PUBLIC_CHAT_API_URL ||
+  "https://sashima-tea-chat.dottedtea.workers.dev";
 let chatApiOrigin: string | null = null;
 if (chatApiUrl) {
   try {

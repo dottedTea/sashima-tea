@@ -5,12 +5,12 @@ type ChatMessage = {
 };
 
 const INITIAL_GREETING =
-  "こんにちは。茶芝間ティー公式サイトの案内AIです。活動内容や実績、イバモン企画、お仕事のご依頼方法など、お気軽にご質問ください。";
+  "こんにちは！茶芝間ティーのAI、TEAI（テアイ）くんです。こちらのサイトや茶芝間ティーに関することなど、お気軽にご質問ください！";
 
 const SUGGESTED_QUESTIONS = [
   "どんな活動をしているの？",
-  "イバモン企画について教えて",
-  "お仕事のご依頼方法は？",
+  "お問い合わせの方法は？",
+  "納豆は毎日食べてますか？",
 ] as const;
 
 const config = useRuntimeConfig();
@@ -77,7 +77,8 @@ const sendMessage = async (rawText?: string) => {
 
     if (!response.ok || !data?.reply) {
       errorMessage.value =
-        data?.error || "回答の取得に失敗しました。時間をおいて再度お試しください。";
+        data?.error ||
+        "回答の取得に失敗しました。時間をおいて再度お試しください。";
       return;
     }
 
@@ -94,20 +95,14 @@ const sendMessage = async (rawText?: string) => {
 
 <template>
   <section
-    aria-label="公式サイト案内チャットボット"
-    class="rounded-[8px] bg-[#FAF6EC] border-2 border-[#2C3820]/30 shadow-sm overflow-hidden text-[#2C3820]"
+    aria-label="サイト案内チャットボット"
+    class="flex flex-col md:h-full rounded-[8px] bg-[#FAF6EC] shadow-sm overflow-hidden text-[#2C3820]"
   >
     <!-- ヘッダーバー -->
     <div class="bg-[#2C3820] text-[#FAF6EC] px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="w-1 h-4 rounded-sm bg-[#C8DAAA] shrink-0" aria-hidden="true" />
-        <p class="font-serif font-bold text-sm leading-none truncate">
-          サイト案内AI
-        </p>
-        <span class="font-mono text-[10px] tracking-[0.08em] text-[#C8DAAA]/80 shrink-0">
-          Sarashina
-        </span>
-      </div>
+      <p class="font-serif font-bold text-sm leading-none truncate">
+        チャットボット TEAI（テアイ）くん
+      </p>
 
       <button
         v-if="hasConversation"
@@ -122,7 +117,7 @@ const sendMessage = async (rawText?: string) => {
     <!-- メッセージログ -->
     <div
       ref="messagesEl"
-      class="p-4 space-y-3 max-h-56 overflow-y-auto"
+      class="p-4 space-y-3 h-60 md:h-auto md:flex-1 md:min-h-0 overflow-y-auto"
       aria-live="polite"
     >
       <div
