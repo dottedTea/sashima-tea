@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * デジタル庁デザインシステム（DADS v2.18.5）の Button を参考にした共通ボタン
- * - 明確なサイズ（最小タップ領域）・太字・letter-spacing・hover 下線
+ * - 明確なサイズ（最小タップ領域）・太字・letter-spacing
  * - キーボードフォーカス時は .dads-focus（黄＋黒リング）を表示
  */
 type Variant = "solid" | "outlined" | "text";
@@ -39,29 +39,29 @@ const SIZE_CLASSES: Record<Size, string> = {
 const VARIANT_TONE_CLASSES: Record<Variant, Record<Tone, string>> = {
   solid: {
     primary:
-      "bg-matchaDeep text-washiLight border-2 border-matchaDeep hover:bg-matchaDarkest hover:text-white",
+      "bg-[#2C3820] text-[#FAF6EC] border-2 border-[#2C3820] hover:bg-[#1E2A14] hover:text-white",
     accent:
-      "bg-vermilionDeep text-white border-2 border-vermilionDeep hover:bg-[#5E1616]",
+      "bg-[#7A1F1F] text-white border-2 border-[#7A1F1F] hover:bg-[#5E1616]",
     light:
-      "bg-washiLight text-matchaDeep border-2 border-washiLight hover:bg-white",
+      "bg-[#FAF6EC] text-[#2C3820] border-2 border-[#FAF6EC] hover:bg-white",
   },
   outlined: {
     primary:
-      "bg-washiLight text-matchaDeep border-2 border-matchaDeep hover:bg-washi",
+      "bg-[#FAF6EC] text-[#2C3820] border-2 border-[#2C3820] hover:bg-[#DCE4D1]",
     accent:
-      "bg-washiLight text-vermilionDeep border-2 border-vermilionDeep hover:bg-washi",
+      "bg-[#FAF6EC] text-[#7A1F1F] border-2 border-[#7A1F1F] hover:bg-[#F0EAD6]",
     light:
-      "bg-transparent text-washiLight border-2 border-washiLight/80 hover:bg-white/10",
+      "bg-transparent text-[#FAF6EC] border-2 border-[#FAF6EC]/80 hover:bg-white/10",
   },
   text: {
-    primary: "bg-transparent text-matchaDarkest hover:bg-matchaDeep/15",
-    accent: "bg-transparent text-vermilionDeep hover:bg-washiLight/60",
-    light: "bg-transparent text-washiLight hover:bg-white/10",
+    primary: "bg-transparent text-[#2C3820] hover:bg-[#879A6B]/20",
+    accent: "bg-transparent text-[#7A1F1F] hover:bg-[#FAF6EC]/60",
+    light: "bg-transparent text-[#FAF6EC] hover:bg-white/10",
   },
 };
 
 const buttonClasses = computed(() => [
-  "inline-flex items-center justify-center gap-1.5 font-sans font-bold leading-none tracking-[0.02em] transition-colors duration-150 cursor-pointer dads-focus hover:underline hover:underline-offset-[20%]",
+  "inline-flex items-center justify-center gap-1.5 font-sans font-bold leading-none tracking-[0.02em] transition-colors duration-150 cursor-pointer dads-focus",
   SIZE_CLASSES[size],
   VARIANT_TONE_CLASSES[variant][tone],
   block ? "w-full" : "",

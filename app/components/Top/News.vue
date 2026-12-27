@@ -17,17 +17,17 @@ const filteredItems = computed(() =>
 );
 
 const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
-  大会: "border-vermilion",
-  イベント: "border-matcha",
+  大会: "border-[#C84848]",
+  イベント: "border-[#879A6B]",
   トーク: "border-[#6B8AAA]",
-  杯: "border-gold",
+  杯: "border-[#C8A84B]",
   PR: "border-[#8B6BAA]",
   称号: "border-[#4A8A6B]",
 };
 </script>
 
 <template>
-  <section id="news" class="relative bg-matchaDark text-washi pt-20 pb-0 overflow-hidden">
+  <section id="news" class="relative bg-[#2C3820] text-[#F0EAD6] pt-20 pb-0 overflow-hidden">
     <!-- 青海波パターン -->
     <svg
       class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.04]"
@@ -47,10 +47,10 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
     <div class="relative z-10 max-w-6xl mx-auto px-6 pb-20">
       <!-- 見出し -->
       <div class="flex items-center gap-4 mb-8">
-        <span class="px-3 py-1 text-xs font-mono font-bold bg-vermilionDeep text-white border border-washiLight/80 rounded-[4px] tracking-[0.1em]">
+        <span class="px-3 py-1 text-xs font-mono font-bold bg-[#7A1F1F] text-white border border-[#FAF6EC]/80 rounded-[4px] tracking-[0.1em]">
           NEWS
         </span>
-        <h2 class="font-serif font-bold text-2xl text-washi">
+        <h2 class="font-serif font-bold text-2xl text-[#F0EAD6]">
           お知らせ・PR実績
         </h2>
       </div>
@@ -65,8 +65,8 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
           class="min-h-[36px] px-3.5 py-1.5 text-xs font-mono font-bold rounded-[8px] border-2 transition-colors duration-150 cursor-pointer dads-focus tracking-[0.04em]"
           :class="
             activeTag === tag
-              ? 'bg-washiLight text-matchaDeep border-washiLight'
-              : 'bg-transparent text-washi/80 border-matcha/50 hover:bg-white/10'
+              ? 'bg-[#FAF6EC] text-[#2C3820] border-[#FAF6EC]'
+              : 'bg-transparent text-[#F0EAD6]/80 border-[#879A6B]/50 hover:bg-white/10'
           "
           @click="activeTag = tag"
         >
@@ -75,14 +75,14 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
       </div>
 
       <!-- タイムライン -->
-      <ul class="border-l-2 border-matcha/40 ml-3 space-y-6">
+      <ul class="border-l-2 border-[#879A6B]/40 ml-3 space-y-6">
         <li
           v-for="item in filteredItems"
           :key="`${item.date}-${item.title}`"
           class="relative pl-6"
         >
           <span
-            class="absolute -left-[6px] top-1.5 w-2.5 h-2.5 bg-matchaDark border-2"
+            class="absolute -left-[6px] top-1.5 w-2.5 h-2.5 bg-[#2C3820] border-2"
             :class="DOT_BORDER_CLASS[item.tag]"
             aria-hidden="true"
           />
@@ -99,18 +99,18 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
 
               <span
                 v-if="item.hot"
-                class="px-1.5 py-0.5 text-[11px] font-mono font-bold bg-vermilionDeep text-white rounded-[4px] leading-none"
+                class="px-1.5 py-0.5 text-[11px] font-mono font-bold bg-[#7A1F1F] text-white rounded-[4px] leading-none"
               >
                 NEW
               </span>
 
-              <time class="text-xs font-mono tabular-nums text-washi/70">
+              <time class="text-xs font-mono tabular-nums text-[#F0EAD6]/70">
                 {{ item.date }}
               </time>
             </div>
 
             <div>
-              <p class="font-serif font-bold text-base text-washiLight leading-snug">
+              <p class="font-serif font-bold text-base text-[#FAF6EC] leading-snug">
                 <a
                   v-if="item.href"
                   :href="item.href"
@@ -122,7 +122,7 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
                 </a>
                 <span v-else>{{ item.title }}</span>
               </p>
-              <p class="text-sm text-washi/75 mt-1 leading-relaxed">
+              <p class="text-sm text-[#F0EAD6]/75 mt-1 leading-relaxed">
                 {{ item.detail }}
               </p>
             </div>

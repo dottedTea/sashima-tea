@@ -20,6 +20,7 @@ export default {
         // リニューアル・DADS 参考トークン
         washi: "#F0EAD6",
         washiLight: "#FAF6EC",
+        matchaLight: "#DCE4D1",
         matcha: "#879A6B",
         matchaHover: "#3B5226",
         matchaDark: "#2C3820",

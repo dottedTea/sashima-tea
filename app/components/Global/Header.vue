@@ -11,10 +11,33 @@ const emits = defineEmits<{
   (event: "toggleMenu"): void;
   (event: "closeMenu"): void;
 }>();
+
+/** ページ最上部からスクロールしているか */
+const isScrolled = ref<boolean>(false);
+
+const handleScroll = () => {
+  isScrolled.value = window.scrollY > 0;
+};
+
+onMounted(() => {
+  handleScroll();
+  window.addEventListener("scroll", handleScroll, { passive: true });
+});
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", handleScroll);
+});
 </script>
 
 <template>
-  <header class="w-full bg-matcha/90 backdrop-blur-md border-b border-matchaDeep/20">
+  <header
+    class="sticky top-0 z-header w-full border-b transition-all duration-300"
+    :class="
+      isScrolled
+        ? 'bg-[#DCE4D1]/90 backdrop-blur-md border-[#879A6B]/40'
+        : 'bg-transparent border-transparent'
+    "
+  >
     <div class="max-w-6xl mx-auto px-5 h-20 flex justify-between items-center gap-6">
       <GlobalLink
         :href="INTERNAL_URL.TOP"

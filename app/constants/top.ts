@@ -9,23 +9,6 @@ export type ChipTone =
   | "teal"
   | "neutral";
 
-/** ヒーロー領域のトピックタグ */
-export const HERO_TAGS = [
-  "🏯 茨城VTuber",
-  "🕹️ レトロゲーム実況",
-  "🎲 ボードゲーム",
-  "🍵 茨城観光マイスター",
-] as const;
-
-/** ヒーロー領域の資格・所属バッジ */
-export const HERO_CREDENTIALS: ReadonlyArray<{
-  label: string;
-  tone: ChipTone;
-}> = [
-  { label: "茨城観光マイスター", tone: "vermilion" },
-  { label: "Vきゃらンジャー所属", tone: "matcha" },
-];
-
 /** 3つの活動軸 */
 export const ACTIVITIES: ReadonlyArray<{
   id: string;

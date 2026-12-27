@@ -21,7 +21,7 @@ export const images = [
     title: "アイコン\nいとへんちゃん様\nhttps://x.com/itohen_boy",
   },
   {
-    src: "/images/standing.png",
+    src: "/images/gallery/standing.png",
     title:
       "素体図\nデザイン/イラスト 乙原コウ様/Vグラ様/©LUZ\nVグラHP:https://www.vgra-luz.com/",
   },

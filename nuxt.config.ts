@@ -5,7 +5,7 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: "ja",
       },
-      title: "茶芝間ティー | 茨城公認VTuberを目指すレトロゲーム・ご当地VTuber",
+      title: "茶芝間ティー | 茨城ご当地VTuber",
       charset: "utf-8",
       viewport: "width=device-width, initial-scale=1",
       link: [

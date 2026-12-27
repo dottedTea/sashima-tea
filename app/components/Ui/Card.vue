@@ -6,12 +6,12 @@ type Props = {
   accentBorder?: string;
 };
 
-const { accentBorder = "border-matchaDeep/35" } = defineProps<Props>();
+const { accentBorder = "border-[#879A6B]/70" } = defineProps<Props>();
 </script>
 
 <template>
   <article
-    class="bg-washiLight border-2 shadow-sm rounded-[8px] overflow-hidden flex flex-col"
+    class="bg-[#FAF6EC] border-2 shadow-sm rounded-[8px] overflow-hidden flex flex-col"
     :class="accentBorder"
   >
     <slot name="media" />
@@ -19,7 +19,7 @@ const { accentBorder = "border-matchaDeep/35" } = defineProps<Props>();
       <div v-if="$slots.header">
         <slot name="header" />
       </div>
-      <div class="flex-1 text-matchaDark leading-[1.7] tracking-[0.02em]">
+      <div class="flex-1 text-[#2C3820] leading-[1.7] tracking-[0.02em]">
         <slot />
       </div>
       <div v-if="$slots.footer" class="mt-auto pt-2">

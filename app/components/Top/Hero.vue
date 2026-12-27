@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EXTERNAL_URL, HERO_CREDENTIALS, HERO_TAGS } from "@/constants";
+import { EXTERNAL_URL } from "@/constants";
 
 const SNS_LINKS = [
   { label: "YouTube", href: EXTERNAL_URL.YOUTUBE, icon: "original:youtube", color: "youtube" },
@@ -9,61 +9,27 @@ const SNS_LINKS = [
 </script>
 
 <template>
-  <section class="relative overflow-hidden bg-matcha">
-    <!-- 青海波パターン -->
-    <svg
-      class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.07]"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <defs>
-        <pattern id="sg-hero-bg" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-          <circle cx="20" cy="0" r="20" fill="none" stroke="#1E2A14" stroke-width="1" />
-          <circle cx="0" cy="20" r="20" fill="none" stroke="#1E2A14" stroke-width="0.6" />
-          <circle cx="40" cy="20" r="20" fill="none" stroke="#1E2A14" stroke-width="0.6" />
-          <circle cx="20" cy="40" r="20" fill="none" stroke="#1E2A14" stroke-width="0.6" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#sg-hero-bg)" />
-    </svg>
-
+  <section class="relative overflow-hidden">
     <div
       class="absolute inset-0 pointer-events-none"
-      style="background: radial-gradient(ellipse at 30% 60%, rgba(250,246,236,0.16) 0%, transparent 60%)"
+      style="background: radial-gradient(ellipse at 30% 60%, rgba(135,154,107,0.14) 0%, transparent 60%)"
     />
 
-    <div class="relative z-10 max-w-6xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 items-center gap-10 py-12 lg:py-16">
+    <div class="relative z-10 max-w-6xl mx-auto p-6 w-full grid grid-cols-1 lg:grid-cols-[400px_1fr] items-center gap-6">
       <!-- 左カラム：テキスト・CTA -->
       <div class="flex flex-col gap-6 order-2 lg:order-1">
-        <div class="flex items-center gap-3">
-          <span class="px-3 py-1 text-xs font-mono font-medium bg-matchaDeep text-washiLight border border-matchaDeep rounded-[4px] tracking-[0.12em]">
-            VTUBER
-          </span>
-          <div class="flex-1 h-px bg-gradient-to-r from-matchaDeep to-transparent" />
+        <div class="text-[#2C3820] tracking-wide">
+          <p>Sashima Tea</p>
+          <h1 class="font-serif font-bold text-3xl sm:text-4xl">
+            茶芝間ティー
+          </h1>
         </div>
 
-        <h1 class="font-serif font-bold text-3xl sm:text-4xl text-matchaDarkest tracking-wide">
-          茶芝間ティー
-        </h1>
-
-        <p class="text-base sm:text-lg leading-[1.8] text-matchaDeep font-medium">
-          茨城公認VTuberを目指して活動中。<br />
-          レトロゲーム・ご当地PR・ボードゲームの<br />
-          <strong class="text-matchaDarkest font-bold underline decoration-washiLight/90 decoration-2 underline-offset-4">3つの柱で茨城の魅力を届けます。</strong>
+        <p class="text-base sm:text-lg leading-[1.8] text-[#4A5A3A] font-medium">
+          いばらき観光マイスターのVTuberです！<br />
+          レトロゲーム・茨城ご当地・ボードゲームの<br />
+          3つの柱で活動しています。
         </p>
-
-        <!-- トピックタグ（DADS Chip Label） -->
-        <div class="flex flex-wrap gap-2">
-          <UiChipLabel
-            v-for="tag in HERO_TAGS"
-            :key="tag"
-            variant="outlined"
-            tone="matcha"
-            size="md"
-          >
-            {{ tag }}
-          </UiChipLabel>
-        </div>
 
         <!-- SNSリンク -->
         <div class="flex flex-wrap gap-2">
@@ -92,58 +58,31 @@ const SNS_LINKS = [
             活動内容を見る →
           </UiButton>
         </div>
-
-        <!-- 資格・所属バッジ -->
-        <div class="flex flex-wrap gap-2 pt-1">
-          <UiChipLabel
-            v-for="cred in HERO_CREDENTIALS"
-            :key="cred.label"
-            variant="outlined"
-            :tone="cred.tone"
-            size="md"
-          >
-            ◆ {{ cred.label }}
-          </UiChipLabel>
-        </div>
       </div>
 
       <!-- 右カラム：立ち絵・深抹茶パネル -->
-      <div class="flex justify-center lg:justify-end order-1 lg:order-2 relative pt-6 px-4">
+      <div class="flex justify-center lg:justify-end order-1 lg:order-2 relative lg:pt-6 -mx-6 lg:mx-0 lg:px-4">
         <div
-          class="absolute inset-0 rounded-[8px]"
+          class="absolute inset-0 lg:ml-20"
           style="background: linear-gradient(160deg, #1E2A14 0%, #2C3820 100%); clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);"
           aria-hidden="true"
-        >
-          <svg
-            class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.08]"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <pattern id="sg-hero-panel" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-                <circle cx="20" cy="0" r="20" fill="none" stroke="#879A6B" stroke-width="1" />
-                <circle cx="0" cy="20" r="20" fill="none" stroke="#879A6B" stroke-width="0.6" />
-                <circle cx="40" cy="20" r="20" fill="none" stroke="#879A6B" stroke-width="0.6" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#sg-hero-panel)" />
-          </svg>
-        </div>
+        />
 
         <p
-          class="absolute right-6 top-10 select-none pointer-events-none leading-none font-serif font-bold text-[5.5rem] sm:text-[7rem] text-matcha/15"
+          class="absolute left-12 lg:right-6 top-10 select-none pointer-events-none leading-none font-serif font-bold text-[5.5rem] sm:text-[7rem] text-[#879A6B]/15"
           style="writing-mode: vertical-rl"
           aria-hidden="true"
         >
-          茶芝間
+          茨城
         </p>
 
-        <div class="w-full max-w-[440px] flex justify-center relative z-10">
+        <div class="w-full h-[400px] flex justify-center relative z-10">
           <GlobalImage
-            src="/images/standing.png"
+            src="/images/avatar.png"
             alt="茶芝間ティー 立ち絵"
             fit="inside"
             preload
-            class="w-auto max-h-[540px] object-contain"
+            class="w-auto h-full object-cover"
           />
         </div>
       </div>

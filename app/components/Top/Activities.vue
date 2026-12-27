@@ -2,48 +2,48 @@
 import { ACTIVITIES, type ChipTone } from "@/constants";
 
 const ACCENT_BAR_CLASS: Record<ChipTone, string> = {
-  matcha: "bg-matchaHover",
-  vermilion: "bg-vermilionDark",
-  gold: "bg-gold",
-  blue: "bg-[#2F5D8A]",
-  purple: "bg-[#6B4C8A]",
-  teal: "bg-[#2A6B52]",
-  neutral: "bg-matchaText",
+  matcha: "bg-[#879A6B]",
+  vermilion: "bg-[#7A1F1F]",
+  gold: "bg-[#C8A84B]",
+  blue: "bg-[#234B73]",
+  purple: "bg-[#5A3B78]",
+  teal: "bg-[#1F5943]",
+  neutral: "bg-[#4A5A3A]",
 };
 
 const BORDER_CLASS: Record<ChipTone, string> = {
-  matcha: "border-matchaDeep/40",
-  vermilion: "border-vermilionDeep/60",
+  matcha: "border-[#879A6B]/80",
+  vermilion: "border-[#7A1F1F]/60",
   gold: "border-[#7A5B0B]/60",
   blue: "border-[#234B73]/60",
   purple: "border-[#5A3B78]/60",
   teal: "border-[#1F5943]/60",
-  neutral: "border-matchaDeep/35",
+  neutral: "border-[#2C3820]/35",
 };
 
 const CHAPTER_TEXT_CLASS: Record<ChipTone, string> = {
-  matcha: "text-[#C8DAAA] border-matcha",
-  vermilion: "text-[#FFD4CC] border-vermilion",
-  gold: "text-[#F7E3A3] border-gold",
-  blue: "text-washi border-[#6B8AAA]",
-  purple: "text-washi border-[#8B6BAA]",
-  teal: "text-washi border-[#4A8A6B]",
-  neutral: "text-washi border-matcha",
+  matcha: "text-[#C8DAAA] border-[#879A6B]",
+  vermilion: "text-[#FFD4CC] border-[#C84848]",
+  gold: "text-[#F7E3A3] border-[#C8A84B]",
+  blue: "text-[#F0EAD6] border-[#6B8AAA]",
+  purple: "text-[#F0EAD6] border-[#8B6BAA]",
+  teal: "text-[#F0EAD6] border-[#4A8A6B]",
+  neutral: "text-[#F0EAD6] border-[#879A6B]",
 };
 </script>
 
 <template>
-  <section id="activities" class="bg-matcha border-t border-matchaDeep/20 pt-20 pb-0">
+  <section id="activities" class="border-t border-[#879A6B]/35 pt-20 pb-0">
     <div class="max-w-6xl mx-auto px-6 pb-20">
       <!-- セクション見出し -->
       <div class="text-center mb-12">
-        <p class="inline-block px-3.5 py-1 text-xs font-mono font-medium bg-washiLight text-matchaDeep border-2 border-matchaDeep tracking-[0.12em] rounded-[4px] mb-4">
+        <p class="inline-block px-3.5 py-1 text-xs font-mono font-medium bg-[#FAF6EC] text-[#2C3820] border-2 border-[#879A6B] tracking-[0.12em] rounded-[4px] mb-4">
           ACTIVITIES
         </p>
-        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-matchaDarkest">
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#2C3820]">
           3つの活動軸
         </h2>
-        <p class="mt-3 text-sm sm:text-base text-matchaDeep font-medium">
+        <p class="mt-3 text-sm sm:text-base text-[#4A5A3A] font-medium">
           個性ある3フィールドを軸に、幅広いコラボ・お仕事をお受けしています
         </p>
       </div>
@@ -56,7 +56,7 @@ const CHAPTER_TEXT_CLASS: Record<ChipTone, string> = {
           :accent-border="BORDER_CLASS[act.tone]"
         >
           <template #media>
-            <div class="relative h-36 bg-matchaDark overflow-hidden flex flex-col justify-between p-4">
+            <div class="relative h-36 bg-[#2C3820] overflow-hidden flex flex-col justify-between p-4">
               <!-- 軽量SVG幾何学パターン -->
               <svg
                 class="absolute inset-0 w-full h-full pointer-events-none opacity-20"
@@ -104,7 +104,7 @@ const CHAPTER_TEXT_CLASS: Record<ChipTone, string> = {
               </svg>
 
               <span
-                class="relative self-start px-2 py-0.5 text-xs font-mono border rounded-[4px] bg-matchaDeep/80"
+                class="relative self-start px-2 py-0.5 text-xs font-mono border rounded-[4px] bg-[#1E2A14]/80"
                 :class="CHAPTER_TEXT_CLASS[act.tone]"
               >
                 {{ act.chapter }}
@@ -112,7 +112,7 @@ const CHAPTER_TEXT_CLASS: Record<ChipTone, string> = {
 
               <div class="relative flex items-end gap-2">
                 <span class="text-3xl leading-none" aria-hidden="true">{{ act.emoji }}</span>
-                <span class="text-xs font-mono tracking-[0.08em] text-washi/75 pb-0.5">
+                <span class="text-xs font-mono tracking-[0.08em] text-[#F0EAD6]/75 pb-0.5">
                   {{ act.subtitle }}
                 </span>
               </div>
@@ -122,7 +122,7 @@ const CHAPTER_TEXT_CLASS: Record<ChipTone, string> = {
           <template #header>
             <div class="flex items-center gap-2">
               <span class="w-1 h-5 rounded-sm shrink-0" :class="ACCENT_BAR_CLASS[act.tone]" aria-hidden="true" />
-              <h3 class="font-serif font-bold text-xl text-matchaDark">
+              <h3 class="font-serif font-bold text-xl text-[#2C3820]">
                 {{ act.title }}
               </h3>
             </div>
@@ -160,7 +160,7 @@ const CHAPTER_TEXT_CLASS: Record<ChipTone, string> = {
       </div>
     </div>
 
-    <!-- 波型ディバイダー（和紙 → 深抹茶） -->
+    <!-- 波型ディバイダー（薄抹茶 → 深抹茶） -->
     <div class="leading-none -mb-px" aria-hidden="true">
       <svg
         viewBox="0 0 1440 48"

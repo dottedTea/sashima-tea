@@ -1,6 +1,6 @@
 const enableScroll = () => {
-  document.body.style.overflow = "auto";
-  document.body.style.height = "auto";
+  document.body.style.overflow = "";
+  document.body.style.height = "";
 };
 
 const disableScroll = () => {

@@ -13,7 +13,7 @@ const { error } = defineProps<Props>();
 </script>
 
 <template>
-  <div class="bg-[url('/images/background.png')] bg-cover">
+  <div class="bg-[#DCE4D1] bg-[url('/images/seigaiha.svg')] bg-repeat text-[#2C3820]">
     <div class="flex flex-col h-screen relative">
       <GlobalHeader
         :is-menu-open="isMenuOpen"

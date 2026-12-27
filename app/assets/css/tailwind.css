@@ -4,11 +4,13 @@
 
 @layer base {
   html {
-    overflow: auto;
     font-family: "Noto Sans JP", sans-serif;
-    background-color: #879a6b;
-    color: #141e0d;
+    background-color: #dce4d1;
+    background-image: url("/images/seigaiha.svg");
+    background-repeat: repeat;
+    color: #2c3820;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {

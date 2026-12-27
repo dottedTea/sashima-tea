@@ -1,6 +1,6 @@
 <template>
   <NuxtRouteAnnouncer />
-  <div class="bg-matcha text-matchaDarkest min-h-screen">
+  <div class="text-[#2C3820] min-h-screen">
     <NuxtLayout><NuxtPage /></NuxtLayout>
   </div>
 </template>
