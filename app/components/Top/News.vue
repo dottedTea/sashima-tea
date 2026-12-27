@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {
-  INTERNAL_URL,
   NEWS_AND_ACHIEVEMENTS,
   NEWS_FILTER_TAGS,
   NEWS_TAG_TONE,
@@ -8,7 +7,47 @@ import {
   type NewsFilterTag,
 } from "@/constants";
 
+const HEADER_HEIGHT = 80;
+
 const activeTag = ref<NewsFilterTag>("すべて");
+const tabsSentinel = ref<HTMLElement | null>(null);
+const isTabsSticky = ref<boolean>(false);
+
+const updateStickyState = () => {
+  if (!tabsSentinel.value) return;
+  isTabsSticky.value =
+    tabsSentinel.value.getBoundingClientRect().top < HEADER_HEIGHT - 1;
+};
+
+const selectTag = async (tag: NewsFilterTag) => {
+  const shouldScroll = isTabsSticky.value;
+  const targetY = tabsSentinel.value
+    ? Math.max(
+        0,
+        tabsSentinel.value.getBoundingClientRect().top +
+          window.scrollY -
+          HEADER_HEIGHT,
+      )
+    : null;
+
+  activeTag.value = tag;
+
+  if (shouldScroll && targetY !== null) {
+    await nextTick();
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+  }
+};
+
+onMounted(() => {
+  updateStickyState();
+  window.addEventListener("scroll", updateStickyState, { passive: true });
+  window.addEventListener("resize", updateStickyState, { passive: true });
+});
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", updateStickyState);
+  window.removeEventListener("resize", updateStickyState);
+});
 
 const filteredItems = computed(() =>
   activeTag.value === "すべて"
@@ -26,38 +65,49 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
 
 <template>
   <section id="news" class="py-20">
+    <!-- セクション見出し -->
     <div class="max-w-6xl mx-auto px-6">
-        <!-- セクション見出し -->
-        <div class="text-center mb-12">
-          <p class="inline-block font-mono font-medium text-xs tracking-[0.12em] text-[#2C3820]">
-            NEWS
-          </p>
-          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#2C3820]">
-            お知らせ・PR実績
-          </h2>
-        </div>
+      <div class="mb-8">
+        <p class="font-mono font-medium text-xs tracking-[0.12em] text-[#2C3820] mb-1">
+          NEWS
+        </p>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#2C3820]">
+          お知らせ・PR実績
+        </h2>
+      </div>
+    </div>
 
-        <!-- フィルタータブ（DADS タップ領域・フォーカス） -->
-        <div class="flex flex-wrap gap-2 mb-10" role="group" aria-label="お知らせカテゴリー絞り込み">
+    <div ref="tabsSentinel" aria-hidden="true" />
+
+    <!-- フィルタータブ（DADS タップ領域・フォーカス） -->
+    <div
+      class="sticky top-20 z-10 py-4 mb-4 transition-all duration-300"
+      :class="isTabsSticky ? 'bg-[#DCE4D1]/80 backdrop-blur-sm' : 'bg-transparent'"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="お知らせカテゴリー絞り込み">
           <button
             v-for="tag in NEWS_FILTER_TAGS"
             :key="tag"
             type="button"
             :aria-pressed="activeTag === tag"
-            class="min-h-[36px] px-3.5 py-1.5 text-xs font-mono font-bold rounded-[8px] border-2 transition-colors duration-150 cursor-pointer dads-focus tracking-[0.04em]"
+            class="min-h-[36px] px-4 py-2 text-xs font-mono font-bold rounded-[8px] border-2 transition-colors duration-150 cursor-pointer dads-focus tracking-[0.04em]"
             :class="
               activeTag === tag
                 ? 'bg-[#2C3820] text-[#FAF6EC] border-[#2C3820]'
                 : 'bg-[#FAF6EC]/80 text-[#2C3820] border-[#879A6B] hover:bg-[#FAF6EC]'
             "
-            @click="activeTag = tag"
+            @click="selectTag(tag)"
           >
             {{ tag }}
           </button>
         </div>
+      </div>
+    </div>
 
+    <div class="max-w-6xl mx-auto px-6">
         <!-- タイムライン -->
-        <ul class="border-l-2 border-[#879A6B]/60 ml-3 space-y-6">
+        <ul class="border-l-2 border-[#879A6B]/60 ml-2 space-y-6">
           <li
             v-for="item in filteredItems"
             :key="`${item.date}-${item.title}`"
@@ -69,7 +119,7 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
               aria-hidden="true"
             />
 
-            <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-[160px_1fr] sm:items-baseline gap-2 sm:gap-4">
               <div class="flex items-center gap-2 shrink-0">
                 <UiChipLabel
                   variant="filled"
@@ -104,17 +154,6 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
             </div>
           </li>
         </ul>
-
-        <div class="mt-12">
-          <UiButton
-            :href="INTERNAL_URL.ABOUT"
-            variant="outlined"
-            tone="primary"
-            size="md"
-          >
-            PR実績・経歴・資格を詳しく見る →
-          </UiButton>
-        </div>
     </div>
   </section>
 </template>

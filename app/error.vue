@@ -14,26 +14,40 @@ const { error } = defineProps<Props>();
 
 <template>
   <div class="bg-[#DCE4D1] bg-[url('/images/seigaiha.svg')] bg-repeat text-[#2C3820]">
-    <div class="flex flex-col h-screen relative">
+    <div class="flex flex-col min-h-screen relative">
       <GlobalHeader
         :is-menu-open="isMenuOpen"
         @toggleMenu="isMenuOpen = !isMenuOpen"
-        class="mx-5 py-4 relative z-header"
+        @closeMenu="isMenuOpen = false"
+        class="sticky top-0 z-header"
       />
-      <main class="grow p-5 max-w-container">
-        <p>{{ error?.statusCode === 404 ? 'お探しのページはございません。' : 'エラーが発生しました。' }}</p>
-        <p class="pt-5"><GlobalLink :href="INTERNAL_URL.TOP">TOPに戻る</GlobalLink></p>
+      <main class="grow w-full max-w-6xl mx-auto px-6 py-20">
+        <div class="mb-6">
+          <p class="font-mono font-medium text-xs tracking-[0.12em] text-[#2C3820] mb-1">
+            ERROR {{ error?.statusCode }}
+          </p>
+          <h1 class="font-serif font-bold text-3xl sm:text-4xl text-[#2C3820]">
+            {{ error?.statusCode === 404 ? 'お探しのページはございません。' : 'エラーが発生しました。' }}
+          </h1>
+        </div>
+        <p class="text-sm sm:text-base leading-[1.8] text-[#4A5A3A] mb-8">
+          URLをご確認のうえ、トップページへお戻りください。
+        </p>
+        <UiButton :href="INTERNAL_URL.TOP" variant="solid" tone="primary" size="md">
+          TOPに戻る
+        </UiButton>
       </main>
+      <GlobalFooter />
 
-      <Transition name="fade" class="absolute inset-0 z-panel">
+      <Transition name="fade" class="fixed inset-0 z-panel">
         <div
           v-if="isMenuOpen"
           class="transition-colors bg-black/50 duration-1000"
           @click.self="isMenuOpen = false"
         />
       </Transition>
-      <Transition name="slide" class="absolute z-menu transition-[top] top-[-80vh] duration-1000">
-        <GlobalHamburgerMenu v-if="isMenuOpen" />
+      <Transition name="slide" class="fixed inset-x-0 bottom-0 z-menu transition-[top] top-[20vh] duration-1000">
+        <GlobalHamburgerMenu v-if="isMenuOpen" @closeMenu="isMenuOpen = false" />
       </Transition>
     </div>
   </div>
@@ -61,6 +75,6 @@ const { error } = defineProps<Props>();
 /** ハンバーガーメニューが開いた状態 */
 .slide-enter-to,
 .slide-leave-from {
-  @apply top-[-80vh];
+  @apply top-[20vh];
 }
 </style>

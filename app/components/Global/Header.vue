@@ -33,12 +33,14 @@ onUnmounted(() => {
   <header
     class="sticky top-0 z-header w-full transition-all duration-300"
     :class="
-      isScrolled
-        ? 'bg-[#DCE4D1]/90 backdrop-blur-md'
-        : 'bg-transparent'
+      isMenuOpen
+        ? 'bg-[#879A6B]'
+        : isScrolled
+          ? 'bg-[#DCE4D1]/80 backdrop-blur-sm'
+          : 'bg-transparent'
     "
   >
-    <div class="max-w-6xl mx-auto px-5 h-20 flex justify-between items-center gap-6">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center gap-6">
       <GlobalLink
         :href="INTERNAL_URL.TOP"
         class="block h-10 sm:h-12 w-auto shrink-0 dads-focus rounded"

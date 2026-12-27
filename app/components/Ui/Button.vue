@@ -31,7 +31,7 @@ const {
 } = defineProps<Props>();
 
 const SIZE_CLASSES: Record<Size, string> = {
-  lg: "min-h-[56px] min-w-[136px] px-5 py-4 text-base rounded-[8px]",
+  lg: "min-h-[56px] min-w-[136px] px-6 py-4 text-base rounded-[8px]",
   md: "min-h-[48px] min-w-[96px] px-4 py-3 text-base rounded-[8px]",
   sm: "min-h-[36px] min-w-[80px] px-3 py-2 text-sm rounded-[6px]",
 };
@@ -61,7 +61,7 @@ const VARIANT_TONE_CLASSES: Record<Variant, Record<Tone, string>> = {
 };
 
 const buttonClasses = computed(() => [
-  "inline-flex items-center justify-center gap-1.5 font-sans font-bold leading-none tracking-[0.02em] transition-colors duration-150 cursor-pointer dads-focus",
+  "inline-flex items-center justify-center gap-2 font-sans font-bold leading-none tracking-[0.02em] transition-colors duration-150 cursor-pointer dads-focus",
   SIZE_CLASSES[size],
   VARIANT_TONE_CLASSES[variant][tone],
   block ? "w-full" : "",

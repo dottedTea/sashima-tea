@@ -23,27 +23,11 @@ const BORDER_CLASS: Record<ChipTone, string> = {
 </script>
 
 <template>
-  <section id="activities" class="relative bg-[#2C3820] text-[#F0EAD6] py-20 overflow-hidden">
-    <!-- 青海波パターン -->
-    <svg
-      class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.04]"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <defs>
-        <pattern id="sg-activities-bg" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-          <circle cx="20" cy="20" r="18" fill="none" stroke="#879A6B" stroke-width="0.8" />
-          <circle cx="0" cy="20" r="18" fill="none" stroke="#879A6B" stroke-width="0.4" />
-          <circle cx="40" cy="20" r="18" fill="none" stroke="#879A6B" stroke-width="0.4" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#sg-activities-bg)" />
-    </svg>
-
-    <div class="relative z-10 max-w-6xl mx-auto px-6">
+  <section id="activities" class="bg-[#2C3820] bg-[url('/images/sankuzushi.svg')] bg-repeat text-[#F0EAD6] py-20">
+    <div class="max-w-6xl mx-auto px-6">
       <!-- セクション見出し -->
-      <div class="text-center mb-12">
-        <p class="inline-block font-mono font-medium text-xs tracking-[0.12em] text-[#C8DAAA]">
+      <div class="mb-12">
+        <p class="font-mono font-medium text-xs tracking-[0.12em] text-[#C8DAAA] mb-1">
           ACTIVITIES
         </p>
         <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#F0EAD6]">

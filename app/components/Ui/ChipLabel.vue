@@ -15,7 +15,7 @@ const { variant = "outlined", tone = "matcha", size = "sm" } =
 
 const SIZE_CLASSES = {
   sm: "min-h-[28px] px-2 py-1 text-xs",
-  md: "min-h-[32px] px-2.5 py-1 text-sm",
+  md: "min-h-[32px] px-3 py-1 text-sm",
 } as const;
 
 const COLOR_CLASSES: Record<"outlined" | "filled", Record<ChipTone, string>> = {

@@ -15,7 +15,7 @@ const { accentBorder = "border-[#879A6B]/70" } = defineProps<Props>();
     :class="accentBorder"
   >
     <slot name="media" />
-    <div class="flex flex-col flex-1 gap-4 px-6 py-5">
+    <div class="flex flex-col flex-1 gap-4 p-6">
       <div v-if="$slots.header">
         <slot name="header" />
       </div>

@@ -2,8 +2,8 @@
 export const INTERNAL_URL = {
   /** TOP */
   TOP: "/",
-  /** 実績や経歴など */
-  ABOUT: "/about",
+  /** 3つの活動軸 */
+  ACTIVITIES: "/#activities",
   /** イバモン企画 */
   IBAMON: "/ibamon",
   /** ギャラリー */
@@ -21,8 +21,6 @@ export const EXTERNAL_URL = {
   X: "https://x.com/dottedTea",
   /** YouTube */
   YOUTUBE: "https://www.youtube.com/@dottedTea",
-  /** TikTok */
-  TIKTOK: "https://www.tiktok.com/@dottedtea",
   /** ウェブデザイン技能検定 */
   WEB_DESIGN_SKILL: "https://www.webdesign.gr.jp/",
   /** 応用情報技術者試験 */

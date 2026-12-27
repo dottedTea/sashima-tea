@@ -4,7 +4,6 @@ import { EXTERNAL_URL } from "@/constants";
 const SNS_LINKS = [
   { label: "YouTube", href: EXTERNAL_URL.YOUTUBE, icon: "original:youtube", color: "youtube" },
   { label: "X", href: EXTERNAL_URL.X, icon: "original:x", color: "x" },
-  { label: "TikTok", href: EXTERNAL_URL.TIKTOK, icon: "original:tiktok", color: "tiktok" },
 ] as const;
 </script>
 
@@ -15,48 +14,46 @@ const SNS_LINKS = [
       style="background: radial-gradient(ellipse at 30% 60%, rgba(135,154,107,0.14) 0%, transparent 60%)"
     />
 
-    <div class="relative z-10 max-w-6xl mx-auto p-6 w-full grid grid-cols-1 lg:grid-cols-[440px_1fr] items-center gap-6">
+    <div class="relative z-10 max-w-6xl mx-auto px-6 pb-20 w-full grid grid-cols-1 lg:grid-cols-[440px_1fr] items-center gap-8 lg:gap-12">
       <!-- 左カラム：テキスト・CTA -->
-      <div class="flex flex-col gap-6 order-2 lg:order-1">
-        <div class="text-[#2C3820] tracking-wide">
-          <p class="text-xs font-mono">SASHIMA TEA</p>
-          <h1 class="font-serif font-bold text-3xl sm:text-4xl">
-            茶芝間ティー
-          </h1>
+      <div class="flex flex-col gap-8 order-2 lg:order-1">
+        <div class="flex flex-col gap-4">
+          <div class="text-[#2C3820] tracking-wide">
+            <p class="font-mono font-medium text-xs tracking-[0.12em] mb-1">SASHIMA TEA</p>
+            <h1 class="font-serif font-bold text-3xl sm:text-4xl">
+              茶芝間ティー
+            </h1>
+          </div>
+
+          <p class="text-base sm:text-lg leading-[1.8] text-[#4A5A3A] font-medium">
+            いばらき観光マイスターのVTuberです！<br />
+            レトロ風ゲーム実況・茨城ご当地・ボードゲームの<br />
+            3つの柱で活動しています。
+          </p>
         </div>
 
-        <p class="text-base sm:text-lg leading-[1.8] text-[#4A5A3A] font-medium">
-          いばらき観光マイスターのVTuberです！<br />
-          レトロ風ゲーム実況・茨城ご当地・ボードゲームの<br />
-          3つの柱で活動しています。
-        </p>
+        <div class="flex flex-col gap-4">
+          <!-- メインCTA（DADS Button） -->
+          <div class="flex flex-wrap gap-4">
+            <UiButton href="#contact" variant="solid" tone="primary" size="md">
+              お仕事のご依頼
+            </UiButton>
+            <UiButton href="#activities" variant="outlined" tone="primary" size="md">
+              活動内容を見る →
+            </UiButton>
+          </div>
 
-        <!-- SNSリンク -->
-        <div class="flex flex-wrap gap-2">
-          <UiButton
-            v-for="sns in SNS_LINKS"
-            :key="sns.label"
-            :href="sns.href"
-            target="_blank"
-            variant="outlined"
-            tone="primary"
-            size="sm"
-          >
-            <template #lead>
-              <GlobalIcon :name="sns.icon" :color="sns.color" class="w-4 h-4" />
-            </template>
-            {{ sns.label }}
-          </UiButton>
-        </div>
-
-        <!-- メインCTA（DADS Button） -->
-        <div class="flex flex-wrap gap-3 pt-1">
-          <UiButton href="#contact" variant="solid" tone="primary" size="md">
-            お仕事のご依頼
-          </UiButton>
-          <UiButton href="#activities" variant="outlined" tone="primary" size="md">
-            活動内容を見る →
-          </UiButton>
+          <!-- SNSリンク -->
+          <div class="flex flex-wrap gap-4">
+            <UiDiamondIconButton
+              v-for="sns in SNS_LINKS"
+              :key="sns.label"
+              :href="sns.href"
+              :label="sns.label"
+            >
+              <GlobalIcon :name="sns.icon" :color="sns.color" class="w-5 h-5" />
+            </UiDiamondIconButton>
+          </div>
         </div>
       </div>
 
