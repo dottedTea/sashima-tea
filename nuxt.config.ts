@@ -22,7 +22,10 @@ export default defineNuxtConfig({
       ],
     },
   },
-  compatibilityDate: "2024-11-01",
+  compatibilityDate: "2026-12-27",
+  future: {
+    compatibilityVersion: 5,
+  },
   components: [
     {
       path: "~/components",
@@ -48,7 +51,7 @@ export default defineNuxtConfig({
     ],
   },
   tailwindcss: {
-    // Options
+    cssPath: "~/assets/css/tailwind.css",
   },
   typescript: {
     typeCheck: true,

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ConfiguredImageProviders } from "@nuxt/image";
+
 /**
  * NuxtImgのProps型
  * @see https://image.nuxt.com/usage/nuxt-img
@@ -10,9 +12,13 @@ type Props = {
   alt?: string;
   sizes?: string;
   densities?: string;
-  placeholder?: string | boolean | number | Array<number>;
+  placeholder?:
+    | string
+    | boolean
+    | number
+    | [w: number, h: number, q?: number, b?: number];
   placeholderClass?: string;
-  provider?: string;
+  provider?: keyof ConfiguredImageProviders;
   preset?: string;
   format?: string;
   quality?: string;
