@@ -7,6 +7,7 @@ export default {
         wave: "spin 8s linear infinite",
       },
       colors: {
+        // 既存互換カラー（Icon.vue・サブページ用）
         brown: "#a09b65",
         green: "#4b7121",
         orange: "#ff9933",
@@ -16,6 +17,27 @@ export default {
         red: "#CA5937",
         purple: "#956996",
         darkBrown: "#5C4843",
+        // リニューアル・DADS 参考トークン
+        washi: "#F0EAD6",
+        washiLight: "#FAF6EC",
+        matcha: "#879A6B",
+        matchaHover: "#3B5226",
+        matchaDark: "#2C3820",
+        matchaDeep: "#1E2A14",
+        matchaDarkest: "#141E0D",
+        matchaText: "#4A5A3A",
+        matchaMuted: "#5F664C",
+        vermilion: "#C84848",
+        vermilionDark: "#A33636",
+        vermilionDeep: "#7A1F1F",
+        gold: "#C8A84B",
+        dadsFocusYellow: "#FFD43D",
+      },
+      fontFamily: {
+        sans: ["'Noto Sans JP'", "sans-serif"],
+        serif: ["'Noto Serif JP'", "serif"],
+        mono: ["'DM Mono'", "monospace"],
+        display: ["'Yuji Syuku'", "'Noto Serif JP'", "serif"],
       },
       width: {
         container: "1280px",

@@ -5,8 +5,10 @@
 @layer base {
   html {
     overflow: auto;
-    font-family: "Yuji Syuku", "Permanent Marker", "Noto Sans JP", sans-serif;
-    background-color: #deeac9;
+    font-family: "Noto Sans JP", sans-serif;
+    background-color: #879a6b;
+    color: #141e0d;
+    scroll-behavior: smooth;
   }
 
   body {
@@ -16,4 +18,12 @@
 
 .max-w-container {
   @apply max-w-[1200px] mx-auto;
+}
+
+/* デジタル庁デザインシステム（DADS）準拠フォーカスインジケーター */
+.dads-focus:focus-visible {
+  outline: 4px solid #000000;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffd43d;
+  border-radius: 8px;
 }

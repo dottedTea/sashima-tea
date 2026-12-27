@@ -2,6 +2,10 @@
 export default defineNuxtConfig({
   app: {
     head: {
+      htmlAttrs: {
+        lang: "ja",
+      },
+      title: "茶芝間ティー | 茨城公認VTuberを目指すレトロゲーム・ご当地VTuber",
       charset: "utf-8",
       viewport: "width=device-width, initial-scale=1",
       link: [
@@ -17,7 +21,7 @@ export default defineNuxtConfig({
         { rel: "manifest", href: "/site.webmanifest" },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Permanent+Marker&family=Yuji+Syuku&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Yuji+Syuku&display=swap",
         },
       ],
     },

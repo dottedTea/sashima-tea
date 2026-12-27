@@ -4,23 +4,26 @@ const isMenuOpen = ref<boolean>(false);
 </script>
 
 <template>
-  <div class="flex flex-col relative">
+  <div class="flex flex-col min-h-screen relative">
     <GlobalHeader
       :is-menu-open="isMenuOpen"
       @toggleMenu="isMenuOpen = !isMenuOpen"
       @closeMenu="isMenuOpen = false"
-      class="mx-5 py-4 z-header sticky top-0"
+      class="sticky top-0 z-header"
     />
-    <slot class="grow mx-5" />
+    <div class="grow">
+      <slot />
+    </div>
+    <GlobalFooter />
 
-    <Transition name="fade" class="absolute inset-0 z-panel">
+    <Transition name="fade" class="fixed inset-0 z-panel">
       <div
         v-if="isMenuOpen"
         class="transition-colors bg-black/50 duration-1000"
         @click.self="isMenuOpen = false"
       />
     </Transition>
-    <Transition name="slide" class="absolute z-menu transition-[top] top-[20vh] duration-1000">
+    <Transition name="slide" class="fixed inset-x-0 bottom-0 z-menu transition-[top] top-[20vh] duration-1000">
       <GlobalHamburgerMenu v-if="isMenuOpen" @closeMenu="isMenuOpen = false" />
     </Transition>
   </div>
