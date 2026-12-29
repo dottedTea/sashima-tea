@@ -6,8 +6,14 @@ import {
   type NewsCategoryTag,
   type NewsFilterTag,
 } from "@/constants";
+import { getScrollBehavior } from "@/utils";
 
 const HEADER_HEIGHT = 80;
+
+const splitTrailingChar = (text: string): [string, string] => {
+  const chars = Array.from(text);
+  return [chars.slice(0, -1).join(""), chars.at(-1) ?? ""];
+};
 
 const activeTag = ref<NewsFilterTag>("すべて");
 const tabsSentinel = ref<HTMLElement | null>(null);
@@ -30,7 +36,7 @@ const selectTag = async (tag: NewsFilterTag) => {
 
   if (shouldScroll && targetY !== null) {
     await nextTick();
-    window.scrollTo({ top: targetY, behavior: "smooth" });
+    window.scrollTo({ top: targetY, behavior: getScrollBehavior() });
   }
 };
 
@@ -73,9 +79,6 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
     <!-- セクション見出し -->
     <div class="max-w-6xl mx-auto px-6">
       <div class="mb-8">
-        <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
-          NEWS
-        </p>
         <h2 class="font-serif font-bold text-2xl sm:text-3xl text-matchaDark">
           お知らせ・PR実績
         </h2>
@@ -86,7 +89,7 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
 
     <!-- フィルタータブ（DADS タップ領域・フォーカス） -->
     <div
-      class="sticky top-20 z-10 py-4 mb-4 transition-all duration-300"
+      class="sticky top-20 z-10 py-4 mb-4 transition-[background-color,backdrop-filter] duration-300"
       :class="isTabsSticky ? 'bg-matchaLight/80 backdrop-blur-sm' : 'bg-transparent'"
     >
       <div class="max-w-6xl mx-auto px-6">
@@ -96,7 +99,7 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
             :key="tag"
             type="button"
             :aria-pressed="activeTag === tag"
-            class="min-h-[36px] px-4 py-2 text-xs font-mono font-bold rounded-[8px] border-2 transition-colors duration-150 cursor-pointer dads-focus tracking-[0.04em]"
+            class="min-h-[44px] sm:min-h-[40px] px-4 py-2 text-xs font-mono font-bold rounded-[8px] border-2 transition-colors duration-150 cursor-pointer dads-focus tracking-[0.04em]"
             :class="
               activeTag === tag
                 ? 'bg-matchaDark text-washiLight border-matchaDark'
@@ -147,9 +150,7 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
                     target="_blank"
                     rel="noopener noreferrer"
                     class="dads-link dads-focus rounded"
-                  >
-                    {{ item.title }} ↗
-                  </a>
+                  >{{ splitTrailingChar(item.title)[0] }}<span class="whitespace-nowrap">{{ splitTrailingChar(item.title)[1] }}<span aria-hidden="true" class="ml-0.5">↗</span></span><span class="sr-only">（新しいタブで開く）</span></a>
                   <span v-else>{{ item.title }}</span>
                 </p>
                 <p class="text-sm text-matchaText mt-1 leading-relaxed">

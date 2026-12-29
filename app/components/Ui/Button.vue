@@ -81,6 +81,7 @@ const buttonClasses = computed(() => [
     <slot name="lead" />
     <slot />
     <slot name="tail" />
+    <span v-if="target === '_blank'" class="sr-only">（新しいタブで開く）</span>
   </NuxtLink>
   <button
     v-else

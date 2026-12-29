@@ -9,7 +9,11 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "biome lint --write",
-    "format": "biome format --write"
+    "format": "biome format --write",
+    "prepare": "if [ -z \"$CI\" ] && [ -d .git ]; then simple-git-hooks; fi",
+    "check:design": "impeccable detect .output/public/index.html .output/public/faq/index.html .output/public/gallery/index.html .output/public/ibamon/index.html",
+    "check:design:ci": "impeccable detect --github .output/public/index.html .output/public/faq/index.html .output/public/gallery/index.html .output/public/ibamon/index.html",
+    "check:design:url": "node scripts/check-design-url.mjs"
   },
   "dependencies": {
     "@nuxt/fonts": "^1.2.2",
@@ -24,7 +28,12 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "impeccable": "4.13.22",
+    "simple-git-hooks": "2.14.0",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.4.5"
+  },
+  "simple-git-hooks": {
+    "pre-push": "if command -v pnpm >/dev/null 2>&1; then pnpm run generate && pnpm run check:design; else mise exec -- pnpm run generate && mise exec -- pnpm run check:design; fi"
   }
 }

@@ -107,7 +107,7 @@ const sendMessage = async (rawText?: string) => {
       <button
         v-if="hasConversation"
         type="button"
-        class="text-xs font-medium text-washi/80 hover:text-washiLight hover:underline underline-offset-4 dads-focus rounded px-1 shrink-0"
+        class="text-xs font-medium text-washi/80 hover:text-washiLight hover:underline underline-offset-4 dads-focus rounded px-2 py-1.5 shrink-0"
         @click="resetChat"
       >
         リセット
@@ -144,7 +144,7 @@ const sendMessage = async (rawText?: string) => {
           v-for="question in SUGGESTED_QUESTIONS"
           :key="question"
           type="button"
-          class="min-h-[32px] px-3 py-1 text-xs font-medium rounded-[6px] bg-white border border-matcha text-matchaDark hover:bg-matchaLight/60 transition-colors cursor-pointer dads-focus"
+          class="min-h-[40px] px-3 py-2 text-xs font-medium rounded-[6px] bg-white border border-matcha text-matchaDark hover:bg-matchaLight/60 transition-colors cursor-pointer dads-focus"
           @click="sendMessage(question)"
         >
           {{ question }}
@@ -195,7 +195,7 @@ const sendMessage = async (rawText?: string) => {
     </form>
 
     <!-- 免責注記 -->
-    <p class="px-4 py-2 text-[11px] leading-snug text-matchaText border-t border-matcha/20 bg-washiLight">
+    <p class="px-4 py-2 text-xs leading-snug text-matchaText border-t border-matcha/20 bg-washiLight">
       ※ AIによる自動応答です。正確な情報はお問い合わせフォームよりご確認ください。
     </p>
   </section>

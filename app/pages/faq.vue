@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { FAQ_CATEGORIES, FAQ_ITEMS, INTERNAL_URL, SITE_URL } from "@/constants";
+import { getScrollBehavior } from "@/utils";
 
 const pageTitle = "よくある質問 | 茶芝間ティー";
 const pageDescription =
@@ -81,7 +82,7 @@ const scrollToCategory = (catIndex: number) => {
   const offset = HEADER_HEIGHT + (tabsBarEl.value?.offsetHeight ?? 0) + 16;
   window.scrollTo({
     top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset),
-    behavior: "smooth",
+    behavior: getScrollBehavior(),
   });
 };
 
@@ -109,13 +110,10 @@ onUnmounted(() => {
 <template>
   <main class="pt-12 pb-20 overflow-x-clip">
     <div class="max-w-6xl mx-auto px-6 mb-4">
-      <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
-        FAQ
-      </p>
       <h1 class="font-serif font-bold text-3xl sm:text-4xl text-matchaDark">
         よくある質問
       </h1>
-      <p class="mt-4 text-sm sm:text-base leading-[1.8] text-matchaText">
+      <p class="mt-4 max-w-3xl text-sm sm:text-base leading-[1.8] text-matchaText">
         茶芝間ティーのプロフィールや活動内容、お仕事のご依頼方法などに関するよくある質問をまとめています。
       </p>
     </div>
@@ -124,7 +122,7 @@ onUnmounted(() => {
 
     <div
       ref="tabsBarEl"
-      class="sticky top-20 z-10 py-4 mb-8 transition-all duration-300"
+      class="sticky top-20 z-10 py-4 mb-8 transition-[background-color,backdrop-filter] duration-300"
       :class="isTabsSticky ? 'bg-matchaLight/80 backdrop-blur-sm' : 'bg-transparent'"
     >
       <div class="max-w-6xl mx-auto px-6">
@@ -151,20 +149,20 @@ onUnmounted(() => {
       >
         <h2 class="flex items-center gap-3 font-serif font-bold text-xl sm:text-2xl text-matchaDark mb-6">
           <span
-            class="w-1 h-6 rounded-sm bg-matchaDark shrink-0"
+            class="w-2.5 h-2.5 rotate-45 rounded-[2px] bg-matchaDark shrink-0"
             aria-hidden="true"
           />
           <span>{{ group.category }}</span>
         </h2>
 
-        <div class="border-t border-matcha/60">
+        <div class="border-y border-matcha/60 divide-y divide-matcha/60 py-2">
           <details
             v-for="item in group.items"
             :id="item.id"
             :key="item.id"
-            class="group border-b border-matcha/60 scroll-mt-44 sm:scroll-mt-40"
+            class="group py-2 scroll-mt-44 sm:scroll-mt-40"
           >
-            <summary class="list-none cursor-pointer flex items-start gap-4 py-4 px-2 sm:px-4 rounded-[4px] hover:bg-washiLight/60 transition-colors dads-focus">
+            <summary class="list-none cursor-pointer flex items-start gap-4 py-2 px-2 sm:px-4 rounded-[4px] hover:bg-washiLight/60 transition-colors dads-focus">
               <span
                 class="w-8 h-8 rounded-full border border-matchaDark bg-washiLight text-matchaDark flex items-center justify-center shrink-0 transition-colors group-hover:bg-matchaDark group-hover:text-washiLight"
                 aria-hidden="true"
@@ -187,7 +185,7 @@ onUnmounted(() => {
             </summary>
 
             <div class="pl-14 pr-2 sm:pl-16 sm:pr-4 pb-6 pt-2 space-y-3">
-              <p class="text-sm sm:text-base leading-[1.8] text-matchaText [overflow-wrap:anywhere]">
+              <p class="max-w-3xl text-sm sm:text-base leading-[1.8] text-matchaText [overflow-wrap:anywhere]">
                 {{ item.answer }}
               </p>
               <template v-if="item.link">
@@ -200,6 +198,7 @@ onUnmounted(() => {
                 >
                   <span>{{ item.link.label }}</span>
                   <span aria-hidden="true">↗</span>
+                  <span class="sr-only">（新しいタブで開く）</span>
                 </a>
                 <NuxtLink
                   v-else

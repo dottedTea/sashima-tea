@@ -1,16 +1,6 @@
 <script setup lang="ts">
 import { ACTIVITIES, type ChipTone } from "@/constants";
 
-const ACCENT_BAR_CLASS: Record<ChipTone, string> = {
-  matcha: "bg-matcha",
-  vermilion: "bg-vermilionAccent",
-  gold: "bg-goldAccent",
-  blue: "bg-blueAccent",
-  purple: "bg-purpleAccent",
-  teal: "bg-tealAccent",
-  neutral: "bg-washiLight",
-};
-
 const BORDER_CLASS: Record<ChipTone, string> = {
   matcha: "border-matcha/80",
   vermilion: "border-vermilionAccent/80",
@@ -41,9 +31,6 @@ const splitDescription = (
     <div class="max-w-6xl mx-auto px-6">
       <!-- セクション見出し -->
       <div class="mb-12">
-        <p class="font-mono font-medium text-xs tracking-[0.12em] text-wakaba mb-1">
-          ACTIVITIES
-        </p>
         <h2 class="font-serif font-bold text-2xl sm:text-3xl text-washi">
           3つの活動軸
         </h2>
@@ -73,16 +60,9 @@ const splitDescription = (
                 aria-hidden="true"
               />
 
-              <div class="relative z-10 flex items-center gap-2">
-                <span
-                  class="w-1 h-5 rounded-sm shrink-0"
-                  :class="ACCENT_BAR_CLASS[act.tone]"
-                  aria-hidden="true"
-                />
-                <h3 class="font-serif font-bold text-xl text-washiLight leading-tight drop-shadow-sm">
-                  {{ act.title }}
-                </h3>
-              </div>
+              <h3 class="relative z-10 font-serif font-bold text-xl text-washiLight leading-tight drop-shadow-sm">
+                {{ act.title }}
+              </h3>
             </div>
           </template>
 
@@ -109,7 +89,7 @@ const splitDescription = (
               size="md"
               block
             >
-              {{ act.cta }} →
+              {{ act.cta }} <span aria-hidden="true">{{ act.ctaHref.startsWith("http") ? "↗" : "→" }}</span>
             </UiButton>
           </template>
         </UiCard>

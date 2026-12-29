@@ -68,9 +68,6 @@ const closeModal = () => {
 <template>
   <main class="max-w-6xl mx-auto px-6 pt-12 pb-20">
     <div class="mb-12">
-      <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
-        GALLERY
-      </p>
       <h1 class="font-serif font-bold text-3xl sm:text-4xl text-matchaDark">
         ギャラリー
       </h1>
@@ -94,7 +91,7 @@ const closeModal = () => {
             :loading="index < 3 ? 'eager' : 'lazy'"
             :fetchpriority="index === 0 ? 'high' : undefined"
             decoding="async"
-            class="w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+            class="w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </div>
         <div class="p-4 flex-1 border-t border-matcha/25">

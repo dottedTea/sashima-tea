@@ -23,12 +23,12 @@ const { error } = defineProps<Props>();
       />
       <main class="grow w-full max-w-6xl mx-auto px-6 py-20">
         <div class="mb-6">
-          <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
-            ERROR {{ error?.statusCode }}
-          </p>
           <h1 class="font-serif font-bold text-3xl sm:text-4xl text-matchaDark">
             {{ error?.statusCode === 404 ? 'お探しのページはございません。' : 'エラーが発生しました。' }}
           </h1>
+          <p v-if="error?.statusCode" class="mt-2 font-mono text-sm text-matchaText">
+            エラーコード：{{ error.statusCode }}
+          </p>
         </div>
         <p class="text-sm sm:text-base leading-[1.8] text-matchaText mb-8">
           URLをご確認のうえ、トップページへお戻りください。
@@ -42,11 +42,14 @@ const { error } = defineProps<Props>();
       <Transition name="fade" class="fixed inset-0 z-panel">
         <div
           v-if="isMenuOpen"
-          class="transition-colors bg-black/50 duration-1000"
+          class="transition-colors bg-black/50 duration-300 motion-reduce:duration-150"
           @click.self="isMenuOpen = false"
         />
       </Transition>
-      <Transition name="slide" class="fixed inset-x-0 bottom-0 z-menu transition-[top] top-[20vh] duration-1000">
+      <Transition
+        name="slide"
+        class="fixed inset-x-0 bottom-0 z-menu top-[20vh] transition-transform duration-300 ease-out motion-reduce:transition-opacity motion-reduce:duration-150"
+      >
         <LazyGlobalHamburgerMenu v-if="isMenuOpen" @closeMenu="isMenuOpen = false" />
       </Transition>
     </div>
@@ -69,12 +72,26 @@ const { error } = defineProps<Props>();
 /** ハンバーガーメニューが閉じた状態 */
 .slide-enter-from,
 .slide-leave-to {
-  @apply top-[100vh];
+  transform: translateY(100%);
 }
 
 /** ハンバーガーメニューが開いた状態 */
 .slide-enter-to,
 .slide-leave-from {
-  @apply top-[20vh];
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-enter-from,
+  .slide-leave-to {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  .slide-enter-to,
+  .slide-leave-from {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 </style>

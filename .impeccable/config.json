@@ -1,0 +1,15 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [".output/public/index.html"],
+        "createdAt": "2026-12-29T06:58:00.623Z",
+        "reason": "User confirmed: Hero vertical 茨城 decorative watermark (aria-hidden) is intentional"
+      }
+    ]
+  }
+}

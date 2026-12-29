@@ -31,7 +31,7 @@ onUnmounted(() => {
 
 <template>
   <header
-    class="sticky top-0 z-header w-full transition-all duration-300"
+    class="sticky top-0 z-header w-full transition-[background-color,backdrop-filter] duration-300"
     :class="
       isMenuOpen
         ? 'bg-matcha'
@@ -71,8 +71,8 @@ onUnmounted(() => {
           class="h-full w-full object-contain"
         />
         <span
-          class="block absolute top-6 sm:top-7 inset-x-0 text-[11px] sm:text-xs font-bold transition-colors text-black duration-1000"
-          :class="isMenuOpen && 'text-white'"
+          class="block absolute top-6 sm:top-7 inset-x-0 text-[11px] sm:text-xs font-bold transition-colors duration-300 motion-reduce:duration-150"
+          :class="isMenuOpen ? 'text-white' : 'text-matchaDarkest'"
         >{{ isMenuOpen ? '閉じる' : 'メニュー' }}</span>
       </button>
     </div>

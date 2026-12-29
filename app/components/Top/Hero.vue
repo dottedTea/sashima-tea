@@ -1,30 +1,20 @@
 <script setup lang="ts">
-import { EXTERNAL_URL } from "@/constants";
-
-const SNS_LINKS = [
-  {
-    label: "YouTube",
-    href: EXTERNAL_URL.YOUTUBE,
-    icon: "original:youtube",
-    color: "youtube",
-  },
-  { label: "X", href: EXTERNAL_URL.X, icon: "original:x", color: "x" },
-] as const;
+import { SNS_LINKS } from "@/constants";
 </script>
 
 <template>
   <section class="relative overflow-hidden">
-    <div class="hero-glow absolute inset-0 pointer-events-none" />
-
     <div class="relative z-10 max-w-6xl mx-auto px-6 pb-20 w-full grid grid-cols-1 lg:grid-cols-[440px_1fr] items-center gap-8 lg:gap-12">
       <!-- 左カラム：テキスト・CTA -->
       <div class="flex flex-col gap-8 order-2 lg:order-1">
         <div class="flex flex-col gap-4">
-          <div class="text-matchaDark tracking-wide">
-            <p class="font-mono font-medium text-xs tracking-[0.12em] mb-1">SASHIMA TEA</p>
-            <h1 class="font-serif font-bold text-3xl sm:text-4xl">
+          <div class="text-matchaDark">
+            <h1 class="font-serif font-bold text-3xl sm:text-4xl tracking-wide">
               茶芝間ティー
             </h1>
+            <p class="mt-1.5 text-sm font-medium text-matchaText tracking-[0.04em]">
+              さしまてぃー / <span class="font-mono text-xs">Sashima Tea</span>
+            </p>
           </div>
 
           <p class="text-base sm:text-lg leading-[1.8] text-matchaText font-medium">
@@ -59,7 +49,7 @@ const SNS_LINKS = [
       </div>
 
       <!-- 右カラム：立ち絵・深抹茶パネル -->
-      <div class="flex justify-center lg:justify-end order-1 lg:order-2 relative lg:pt-6 -mx-6 lg:mx-0 lg:px-4">
+      <div class="flex justify-center lg:justify-end order-1 lg:order-2 relative lg:pt-6 -mx-6 lg:mx-0 lg:pr-4">
         <div
           class="hero-panel absolute inset-0 lg:ml-20"
           aria-hidden="true"
@@ -73,7 +63,7 @@ const SNS_LINKS = [
           茨城
         </p>
 
-        <div class="w-full h-[400px] flex justify-center relative z-10">
+        <div class="w-full flex justify-center relative z-10">
           <GlobalImage
             src="/images/avatar.webp"
             alt="茶芝間ティー 立ち絵"
@@ -91,14 +81,6 @@ const SNS_LINKS = [
 </template>
 
 <style scoped>
-.hero-glow {
-  background: radial-gradient(
-    ellipse at 30% 60%,
-    theme("colors.matcha / 14%") 0%,
-    transparent 60%
-  );
-}
-
 .hero-panel {
   background: linear-gradient(
     160deg,

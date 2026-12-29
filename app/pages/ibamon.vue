@@ -54,6 +54,7 @@ useHead({
 });
 
 const modalTarget = ref();
+const dialogEl = ref<HTMLDialogElement | null>(null);
 
 const openModal = (clickedNickname: string) => {
   const target = [
@@ -65,43 +66,45 @@ const openModal = (clickedNickname: string) => {
   modalTarget.value = target;
 
   document.documentElement.style.overflow = "hidden";
-
-  const dialog = document.querySelector(".dialog") as HTMLDialogElement;
-  dialog.showModal();
+  dialogEl.value?.showModal();
 };
 
 const closeModal = () => {
-  document.documentElement.style.overflow = "";
-
-  const dialog = document.querySelector(".dialog") as HTMLDialogElement;
-  dialog.close();
+  dialogEl.value?.close();
 };
+
+const handleDialogClose = () => {
+  document.documentElement.style.overflow = "";
+};
+
+onUnmounted(() => {
+  document.documentElement.style.overflow = "";
+});
 </script>
 
 <template>
   <main class="max-w-6xl mx-auto px-6 pb-20">
-    <GlobalImage
-      src="/images/ibamon.webp"
-      alt="イバモン企画「茨城に関連するモンスターしか仲間にできないRPG」"
-      width="448"
-      height="448"
-      fit="inside"
-      :preload="{ fetchPriority: 'high' }"
-      fetchpriority="high"
-      class="w-full max-w-md mx-auto"
-    />
+    <h1>
+      <GlobalImage
+        src="/images/ibamon.webp"
+        alt="イバモン企画「茨城に関連するモンスターしか仲間にできないRPG」"
+        width="448"
+        height="448"
+        fit="inside"
+        :preload="{ fetchPriority: 'high' }"
+        fetchpriority="high"
+        class="w-full max-w-md mx-auto"
+      />
+    </h1>
 
     <div class="space-y-16 md:space-y-20">
       <section>
         <div class="mb-6">
-          <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
-            ABOUT
-          </p>
           <h2 class="font-serif font-bold text-2xl sm:text-3xl text-matchaDark">
             イバモンとは？
           </h2>
         </div>
-        <div class="space-y-4 text-sm sm:text-base leading-[1.8] text-matchaText">
+        <div class="max-w-3xl space-y-4 text-sm sm:text-base leading-[1.8] text-matchaText">
           <p>いばらき観光マイスターのVTuber「茶芝間ティー」がお送りする、茨城に関連するモンスターしか仲間にできないRPG企画。</p>
           <p>例えば、チョウチンアンコウをモチーフにしたモンスターがいたとしたら、茨城発祥の伝統料理「アンコウ鍋」があるので捕まえられます。はい。要はいかに茨城に関するものにこじつけられるかが鍵です。</p>
           <p>モンスター収集系のゲームを中心に、週1の生配信でプレイしていきます（切り抜き横動画も上がるかも）。</p>
@@ -111,9 +114,6 @@ const closeModal = () => {
       <!-- 第一弾 -->
       <section>
         <div class="mb-6">
-          <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
-            SERIES 01
-          </p>
           <h2 class="font-serif font-bold text-2xl sm:text-3xl text-matchaDark">
             第一弾：<br class="md:hidden" />
             <a
@@ -121,17 +121,17 @@ const closeModal = () => {
               target="_blank"
               rel="noopener noreferrer"
               class="dads-link dads-focus rounded"
-            >絶対音感オトダマスター ↗</a>
+            >絶対音感オトダマスタ<span class="whitespace-nowrap">ー<span aria-hidden="true" class="ml-0.5">↗</span></span><span class="sr-only">（新しいタブで開く）</span></a>
           </h2>
         </div>
-        <p class="text-sm sm:text-base leading-[1.8] text-matchaText">
-          2007年にDSで発売された、音・言葉・リズムをマイクに入力し「オトダマ」を収集するPRG。私はポケモンにハマる前にこれにハマってました。続編出してくれないかなぁ。
+        <p class="max-w-3xl text-sm sm:text-base leading-[1.8] text-matchaText">
+          2007年にDSで発売された、音・言葉・リズムをマイクに入力し「オトダマ」を収集するRPG。私はポケモンにハマる前にこれにハマってました。続編出してくれないかなぁ。
         </p>
         <div class="mt-6 w-full max-w-2xl rounded-[8px] overflow-hidden shadow-sm">
           <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/videoseries?si=vQCB9KDCpZLrr1cI&amp;list=PLlIIRUvyBd94r14qp_3U38SG0iihNDya6" title="絶対音感オトダマスター 再生リスト（YouTube）" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <h3 class="flex items-center gap-2 font-serif font-bold text-lg sm:text-xl text-matchaDark mt-8 mb-4">
-          <span class="w-1 h-5 rounded-sm bg-purpleDot shrink-0" aria-hidden="true" />
+        <h3 class="flex items-center gap-2.5 font-serif font-bold text-lg sm:text-xl text-matchaDark mt-8 mb-4">
+          <span class="w-2.5 h-2.5 rotate-45 rounded-[2px] bg-purpleDot shrink-0" aria-hidden="true" />
           <span>仲間一覧</span>
           <span class="font-mono text-xs font-normal text-matchaText">（2025/09/08更新）</span>
         </h3>
@@ -140,7 +140,7 @@ const closeModal = () => {
             <button
               v-if="src"
               type="button"
-              class="block w-full rounded-full overflow-hidden dads-focus cursor-pointer transition-transform duration-200 hover:scale-105"
+              class="block w-full rounded-full overflow-hidden dads-focus cursor-pointer transition-transform duration-200 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
               @click="openModal(nickname)"
             >
               <GlobalImage
@@ -167,8 +167,8 @@ const closeModal = () => {
             </div>
           </div>
         </div>
-        <h3 class="flex items-center gap-2 font-serif font-bold text-base sm:text-lg text-matchaDark mt-6 mb-4">
-          <span class="w-1 h-4 rounded-sm bg-matcha shrink-0" aria-hidden="true" />
+        <h3 class="flex items-center gap-2.5 font-serif font-bold text-base sm:text-lg text-matchaDark mt-6 mb-4">
+          <span class="w-2 h-2 rotate-45 rounded-[1px] bg-matcha shrink-0" aria-hidden="true" />
           <span>控え</span>
         </h3>
         <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
@@ -176,7 +176,7 @@ const closeModal = () => {
             <button
               v-if="src"
               type="button"
-              class="block w-full rounded-full overflow-hidden dads-focus cursor-pointer transition-transform duration-200 hover:scale-105"
+              class="block w-full rounded-full overflow-hidden dads-focus cursor-pointer transition-transform duration-200 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
               @click="openModal(nickname)"
             >
               <GlobalImage
@@ -208,9 +208,6 @@ const closeModal = () => {
       <!-- 第二弾 -->
       <section>
         <div class="mb-6">
-          <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
-            SERIES 02
-          </p>
           <h2 class="font-serif font-bold text-2xl sm:text-3xl text-matchaDark">
             第二弾：<br class="md:hidden" />
             <a
@@ -218,17 +215,17 @@ const closeModal = () => {
               target="_blank"
               rel="noopener noreferrer"
               class="dads-link dads-focus rounded"
-            >Pokémon LEGENDS Z-A ↗</a>
+            >Pokémon LEGENDS Z-<span class="whitespace-nowrap">A<span aria-hidden="true" class="ml-0.5">↗</span></span><span class="sr-only">（新しいタブで開く）</span></a>
           </h2>
         </div>
-        <p class="text-sm sm:text-base leading-[1.8] text-matchaText">
+        <p class="max-w-3xl text-sm sm:text-base leading-[1.8] text-matchaText">
           ポケモンレジェンズの最新作です。新しいメガ進化がいっぱいいて嬉しいです。
         </p>
         <div class="mt-6 w-full max-w-2xl rounded-[8px] overflow-hidden shadow-sm">
           <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/videoseries?si=4CvyGfEhMa5o1b0D&amp;list=PLlIIRUvyBd97CsGwZ1bFNuwlPfxOSnfeo" title="Pokémon LEGENDS Z-A 再生リスト（YouTube）" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <h3 class="flex items-center gap-2 font-serif font-bold text-lg sm:text-xl text-matchaDark mt-8 mb-4">
-          <span class="w-1 h-5 rounded-sm bg-purpleDot shrink-0" aria-hidden="true" />
+        <h3 class="flex items-center gap-2.5 font-serif font-bold text-lg sm:text-xl text-matchaDark mt-8 mb-4">
+          <span class="w-2.5 h-2.5 rotate-45 rounded-[2px] bg-purpleDot shrink-0" aria-hidden="true" />
           <span>仲間一覧</span>
           <span class="font-mono text-xs font-normal text-matchaText">（2026/01/01更新）</span>
         </h3>
@@ -237,7 +234,7 @@ const closeModal = () => {
             <button
               v-if="src"
               type="button"
-              class="block w-full rounded-full overflow-hidden dads-focus cursor-pointer transition-transform duration-200 hover:scale-105"
+              class="block w-full rounded-full overflow-hidden dads-focus cursor-pointer transition-transform duration-200 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
               @click="openModal(nickname)"
             >
               <GlobalImage
@@ -264,8 +261,8 @@ const closeModal = () => {
             </div>
           </div>
         </div>
-        <h3 class="flex items-center gap-2 font-serif font-bold text-base sm:text-lg text-matchaDark mt-6 mb-4">
-          <span class="w-1 h-4 rounded-sm bg-matcha shrink-0" aria-hidden="true" />
+        <h3 class="flex items-center gap-2.5 font-serif font-bold text-base sm:text-lg text-matchaDark mt-6 mb-4">
+          <span class="w-2 h-2 rotate-45 rounded-[1px] bg-matcha shrink-0" aria-hidden="true" />
           <span>控え</span>
         </h3>
         <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
@@ -273,7 +270,7 @@ const closeModal = () => {
             <button
               v-if="src"
               type="button"
-              class="block w-full rounded-full overflow-hidden dads-focus cursor-pointer transition-transform duration-200 hover:scale-105"
+              class="block w-full rounded-full overflow-hidden dads-focus cursor-pointer transition-transform duration-200 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
               @click="openModal(nickname)"
             >
               <GlobalImage
@@ -305,12 +302,15 @@ const closeModal = () => {
 
     <!-- ダイアログ -->
     <dialog
+      ref="dialogEl"
+      aria-labelledby="ibamon-dialog-title"
       class="dialog rounded-[8px] bg-washiLight text-matchaDark border-2 border-purpleDot/75 p-0 shadow-lg"
       @click.self="closeModal"
+      @close="handleDialogClose"
     >
       <div v-if="modalTarget" class="w-[320px] sm:w-[400px] max-w-[calc(100vw-48px)] p-6">
         <div class="flex items-center justify-between gap-4 mb-6">
-          <p>
+          <p id="ibamon-dialog-title">
             <span class="font-serif font-bold text-xl">{{ modalTarget.nickname }}</span>
             <span class="text-sm text-matchaText">（{{ modalTarget.name }}）</span>
           </p>

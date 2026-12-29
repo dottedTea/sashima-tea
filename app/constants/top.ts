@@ -1,5 +1,21 @@
 import { EXTERNAL_URL, INTERNAL_URL } from "./url";
 
+/** 公式SNSリンク（表示順を全箇所で統一） */
+export const SNS_LINKS = [
+  {
+    label: "YouTube",
+    href: EXTERNAL_URL.YOUTUBE,
+    icon: "original:youtube",
+    color: "youtube",
+  },
+  {
+    label: "X",
+    href: EXTERNAL_URL.X,
+    icon: "original:x",
+    color: "x",
+  },
+] as const;
+
 export type ChipTone =
   "matcha" | "vermilion" | "gold" | "blue" | "purple" | "teal" | "neutral";
 
@@ -23,7 +39,7 @@ export const ACTIVITIES: ReadonlyArray<{
     tone: "vermilion",
     description:
       "カイロソフト作品を中心に、ドット絵で描かれたレトロ風ゲームを実況しています。ジャンルとしてはシミュレーションゲームが多いです。大体グラフィックに一目惚れすることが多いです。",
-    cta: "動画を見る",
+    cta: "ゲーム実況を見る",
     ctaHref: "https://www.youtube.com/@dottedTea/videos",
     image: "/images/activities/retro.webp",
   },
@@ -37,7 +53,7 @@ export const ACTIVITIES: ReadonlyArray<{
       text: "茨城に関連するモンスターしか仲間にできないRPG",
       href: INTERNAL_URL.IBAMON,
     },
-    cta: "動画を見る",
+    cta: "茨城の企画を見る",
     ctaHref:
       "https://www.youtube.com/playlist?list=PLlIIRUvyBd96tt4ezAbXhYcDveEJ3ptbS",
     image: "/images/activities/ibaraki.webp",
@@ -48,7 +64,7 @@ export const ACTIVITIES: ReadonlyArray<{
     tone: "gold",
     description:
       "丁寧なルール説明をしながら、実写やオンラインでボードゲームを遊んでいます。ボドゲ即売会イベントの公式アンバサダーを務めた経験もあります。ご依頼いただいてボドゲを紹介した実績もあります。",
-    cta: "動画を見る",
+    cta: "ボドゲ動画を見る",
     ctaHref:
       "https://www.youtube.com/playlist?list=PLlIIRUvyBd96WqdWMjQjAx3YX1EioITp2",
     image: "/images/activities/boardgame.webp",

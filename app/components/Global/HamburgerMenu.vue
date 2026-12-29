@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { enableScroll, disableScroll } from "@/utils";
 import { INTERNAL_URL } from "@/constants";
+import { disableScroll, enableScroll, getScrollBehavior } from "@/utils";
 
 /** メニュー一覧 */
 const HEADER_NAVIGATION = [
@@ -28,6 +28,12 @@ const HEADER_NAVIGATION = [
 
 const emits = defineEmits<(event: "closeMenu") => void>();
 const route = useRoute();
+const prefersReducedMotion = ref<boolean>(false);
+let reducedMotionQuery: MediaQueryList | null = null;
+
+const updateReducedMotion = (event: MediaQueryList | MediaQueryListEvent) => {
+  prefersReducedMotion.value = event.matches;
+};
 
 const handleNavClick = async (event: MouseEvent, href: string) => {
   enableScroll();
@@ -37,7 +43,7 @@ const handleNavClick = async (event: MouseEvent, href: string) => {
     event.preventDefault();
     const contactEl = document.getElementById("contact");
     if (contactEl) {
-      contactEl.scrollIntoView({ behavior: "smooth" });
+      contactEl.scrollIntoView({ behavior: getScrollBehavior() });
     } else {
       await navigateTo("/#contact");
     }
@@ -48,13 +54,24 @@ const handleNavClick = async (event: MouseEvent, href: string) => {
     event.preventDefault();
     document
       .getElementById("activities")
-      ?.scrollIntoView({ behavior: "smooth" });
+      ?.scrollIntoView({ behavior: getScrollBehavior() });
   }
 };
 
-onMounted(() => disableScroll());
+onMounted(() => {
+  disableScroll();
+  if (typeof window !== "undefined" && window.matchMedia) {
+    reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    updateReducedMotion(reducedMotionQuery);
+    reducedMotionQuery.addEventListener("change", updateReducedMotion);
+  }
+});
 
-onUnmounted(() => enableScroll());
+onUnmounted(() => {
+  enableScroll();
+  reducedMotionQuery?.removeEventListener("change", updateReducedMotion);
+  reducedMotionQuery = null;
+});
 </script>
 
 <template>
@@ -68,6 +85,7 @@ onUnmounted(() => enableScroll());
         <clipPath id="hamburger-wave-clip" clipPathUnits="objectBoundingBox">
           <path d="M1,1 H0 V0.09 C0.4983,0.09,0.5,0.02,1,0.02 V1 Z">
             <animate
+              v-if="!prefersReducedMotion"
               attributeType="XML"
               attributeName="d"
               dur="5s"
@@ -94,20 +112,14 @@ onUnmounted(() => enableScroll());
                 <li v-for="{ label, href } in HEADER_NAVIGATION" :key="label">
                   <NuxtLink
                     :to="href"
-                    class="group flex items-center justify-between gap-4 px-6 py-4 rounded-[8px] bg-matchaDark/50 border border-washiLight/25 text-washiLight transition-all duration-200 hover:bg-matchaDark/80 hover:border-washiLight/60 dads-focus"
+                    class="group flex items-center justify-between gap-4 px-6 py-4 rounded-[8px] bg-matchaDark/50 border border-washiLight/25 text-washiLight transition-[background-color,border-color] duration-200 hover:bg-matchaDark/80 hover:border-washiLight/60 dads-focus"
                     @click="handleNavClick($event, href)"
                   >
-                    <span class="flex items-center gap-4 min-w-0">
-                      <span
-                        class="w-1 h-6 rounded-sm bg-wakaba/70 group-hover:bg-washiLight transition-colors shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span class="font-serif font-bold text-base sm:text-lg text-washiLight leading-snug">
-                        {{ label }}
-                      </span>
+                    <span class="font-serif font-bold text-base sm:text-lg text-washiLight leading-snug min-w-0">
+                      {{ label }}
                     </span>
                     <span
-                      class="font-mono text-base text-washiLight/80 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-washiLight shrink-0"
+                      class="font-mono text-base text-washiLight/80 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 group-hover:text-washiLight shrink-0"
                       aria-hidden="true"
                     >
                       →

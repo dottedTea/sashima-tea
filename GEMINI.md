@@ -41,6 +41,10 @@
 - **デジタル庁デザインシステム（DADS）とアクセシビリティ**:
   - コンポーネントを新規作成・改修する際は、**必ずデジタル庁デザインシステム（DADS: `https://design.digital.go.jp/dads/`）を参照**し、デザインガイドラインおよびアクセシビリティに問題がないか確認してください。
   - 確認観点: セマンティック HTML・ARIA 属性・見出し階層、キーボード操作と `.dads-focus` フォーカスインジケーター、WCAG 2.1 AA コントラスト比（通常テキスト 4.5:1 以上、大きな文字・UI 部品 3:1 以上）と色覚多様性（リンクの下線・未訪問/訪問済みの区別等）、十分なタップ領域と 8px ベース（細部のみ 4px 刻み）の余白スケール、適切な `alt` 属性、外部リンクの `rel="noopener noreferrer"` と新規タブ遷移の明示。
+- **Impeccable（AI っぽさ回避・デザイン品質ガードレール）**:
+  - UI の新規作成・改修時は、DADS 準拠とあわせて導入済みの Impeccable スキル（`.agent/skills/impeccable/`）の基準（`critique` / `audit`・AI slop アンチパターン回避）を参照してください。
+  - 茶芝間ティー公式サイトの世界観（和紙・抹茶・青海波・三崩し・ドット絵・茨城ご当地 VTuber としての親しみやすさ）を最優先し、許可なく既存ページの UI デザインを大きく書き換えないでください。
+  - UI 変更後は `pnpm run check:design`（`pnpm run generate` 後の `.output/public` 静的 HTML スキャン）で検証し、必要に応じて `pnpm run check:design:url`（PC / SP ローカルプレビュー URL スキャン）も併用してください（Nuxt 4 + Tailwind CSS 環境では `app/` ソーススキャンのみでは Tailwind クラスが解決されず検知漏れするため）。
 - **パフォーマンス重視**:
   - GitHub Pages（SSG / 静的ホスティング）環境を前提に、初期 JS バンドル削減（`Lazy` プレフィックス・遅延ハイドレーション・不要モジュールやグローバルプラグインの排除）、ビルド時アセット最適化（`@nuxt/image` / `@nuxt/fonts` / `@nuxt/icon`）、プリフェッチ制御（`prefetchOn: { interaction: true, visibility: false }`）、オフスクリーン画像・`iframe` の遅延読み込みを徹底してください。
 - **セキュリティ重視（Public リポジトリ前提の厳格管理）**:

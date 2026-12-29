@@ -8,4 +8,10 @@ const disableScroll = () => {
   document.body.style.height = "100vh";
 };
 
-export { enableScroll, disableScroll };
+const getScrollBehavior = (): ScrollBehavior =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
+
+export { enableScroll, disableScroll, getScrollBehavior };

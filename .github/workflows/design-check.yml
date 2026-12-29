@@ -1,0 +1,21 @@
+# mainブランチ向けPRで、デザイン品質チェック（Impeccable）を実行するワークフロー
+name: デザイン品質チェック
+
+on:
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  design_check:
+    name: Impeccable 静的HTMLチェック
+    runs-on: ubuntu-latest
+    steps:
+      - name: チェックアウト
+        uses: actions/checkout@v4
+      - name: miseセットアップ
+        uses: jdx/mise-action@v5
+      - name: 静的ビルド・Impeccableチェック
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run generate
+          pnpm run check:design:ci

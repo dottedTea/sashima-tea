@@ -1,15 +1,5 @@
 <script setup lang="ts">
-import { EXTERNAL_URL } from "@/constants";
-
-const SNS_LINKS = [
-  { label: "X", href: EXTERNAL_URL.X, icon: "original:x", color: "x" },
-  {
-    label: "YouTube",
-    href: EXTERNAL_URL.YOUTUBE,
-    icon: "original:youtube",
-    color: "youtube",
-  },
-] as const;
+import { SNS_LINKS } from "@/constants";
 </script>
 
 <template>

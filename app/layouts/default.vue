@@ -19,11 +19,14 @@ const isMenuOpen = ref<boolean>(false);
     <Transition name="fade" class="fixed inset-0 z-panel">
       <div
         v-if="isMenuOpen"
-        class="transition-colors bg-black/50 duration-1000"
+        class="transition-colors bg-black/50 duration-300 motion-reduce:duration-150"
         @click.self="isMenuOpen = false"
       />
     </Transition>
-    <Transition name="slide" class="fixed inset-x-0 bottom-0 z-menu transition-[top] top-[20vh] duration-1000">
+    <Transition
+      name="slide"
+      class="fixed inset-x-0 bottom-0 z-menu top-[20vh] transition-transform duration-300 ease-out motion-reduce:transition-opacity motion-reduce:duration-150"
+    >
       <LazyGlobalHamburgerMenu v-if="isMenuOpen" @closeMenu="isMenuOpen = false" />
     </Transition>
   </div>
@@ -45,12 +48,26 @@ const isMenuOpen = ref<boolean>(false);
 /** ハンバーガーメニューが閉じた状態 */
 .slide-enter-from,
 .slide-leave-to {
-  @apply top-[100vh];
+  transform: translateY(100%);
 }
 
 /** ハンバーガーメニューが開いた状態 */
 .slide-enter-to,
 .slide-leave-from {
-  @apply top-[20vh];
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-enter-from,
+  .slide-leave-to {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  .slide-enter-to,
+  .slide-leave-from {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 </style>

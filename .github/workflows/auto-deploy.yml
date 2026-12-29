@@ -21,6 +21,8 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm run generate
+      - name: デザイン品質チェック（Impeccable）
+        run: pnpm run check:design:ci
       - name: GitHub Pagesにデプロイ
         uses: peaceiris/actions-gh-pages@v3
         with:
