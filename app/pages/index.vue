@@ -23,7 +23,7 @@ useHead({
 <template>
   <main>
     <TopHero />
-    <TopActivities />
-    <TopNews />
+    <LazyTopActivities :hydrate-on-visible="{ rootMargin: '200px' }" />
+    <LazyTopNews :hydrate-on-visible="{ rootMargin: '200px' }" />
   </main>
 </template>

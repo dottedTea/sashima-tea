@@ -96,10 +96,10 @@ const sendMessage = async (rawText?: string) => {
 <template>
   <section
     aria-label="サイト案内チャットボット"
-    class="flex flex-col md:h-full rounded-[8px] bg-[#FAF6EC] shadow-sm overflow-hidden text-[#2C3820]"
+    class="flex flex-col md:h-full rounded-[8px] bg-[#FAF6EC] shadow-sm overflow-hidden text-[#2C3820] selection-light"
   >
     <!-- ヘッダーバー -->
-    <div class="bg-[#2C3820] text-[#FAF6EC] px-4 py-3 flex items-center justify-between gap-2">
+    <div class="bg-[#2C3820] text-[#FAF6EC] px-4 py-3 flex items-center justify-between gap-2 selection:bg-[#C8DAAA] selection:text-[#141E0D]">
       <p class="font-serif font-bold text-sm leading-none truncate">
         チャットボット TEAI（テアイ）くん
       </p>
@@ -130,7 +130,7 @@ const sendMessage = async (rawText?: string) => {
           class="max-w-[85%] rounded-[8px] px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap break-words"
           :class="
             msg.role === 'user'
-              ? 'bg-[#2C3820] text-[#FAF6EC]'
+              ? 'bg-[#2C3820] text-[#FAF6EC] selection:bg-[#C8DAAA] selection:text-[#141E0D]'
               : 'bg-[#DCE4D1]/70 text-[#2C3820]'
           "
         >
@@ -188,7 +188,7 @@ const sendMessage = async (rawText?: string) => {
       <button
         type="submit"
         :disabled="isLoading || !input.trim()"
-        class="min-h-[40px] px-4 py-2 text-sm font-bold rounded-[6px] bg-[#2C3820] text-[#FAF6EC] hover:bg-[#1E2A14] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed dads-focus shrink-0"
+        class="min-h-[40px] px-4 py-2 text-sm font-bold rounded-[6px] bg-[#2C3820] border-2 border-[#2C3820] text-[#FAF6EC] enabled:hover:bg-[#4B6633] enabled:hover:border-[#4B6633] enabled:hover:text-white enabled:hover:underline enabled:hover:underline-offset-4 enabled:active:bg-[#4B6633] enabled:active:border-[#4B6633] enabled:active:text-white enabled:active:underline enabled:active:underline-offset-4 disabled:bg-[#A8AEA0] disabled:border-[#A8AEA0] disabled:text-[#FAF6EC] disabled:cursor-not-allowed transition-colors cursor-pointer dads-focus shrink-0 selection:bg-[#C8DAAA] selection:text-[#141E0D]"
       >
         送信
       </button>

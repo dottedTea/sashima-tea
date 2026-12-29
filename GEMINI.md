@@ -30,7 +30,7 @@
 
 ### 確認事項
 
-`workers/chat-proxy/src/knowledge.ts` または同ファイルが `import` している `app/constants/*.ts` を変更した際は、以下の検証を実行してください。
+`workers/chat-proxy/src/knowledge.ts`、`workers/chat-proxy/src/index.ts`、または `knowledge.ts` が `import` している `app/constants/*.ts` を変更した際は、以下の検証を実行してください。
 
 - 型チェック: `./node_modules/.bin/tsc -p workers/chat-proxy/tsconfig.json --noEmit`
 - バンドル確認: `cd workers/chat-proxy && mise exec -- pnpm exec wrangler deploy --dry-run`
@@ -38,6 +38,13 @@
 ## 開発・デザイン共通ルール
 
 - **ツールチェーン**: `mise` + `pnpm` を使用します。変更後は `mise exec -- pnpm format`（Biome）および `mise exec -- pnpm exec nuxt typecheck` でエラーがないことを確認してください。
-- **余白ルール**: デジタル庁デザインシステム（DADS）に準拠し、8px ベース（細部のみ 4px 刻み）の余白スケールを使用してください。
+- **デジタル庁デザインシステム（DADS）とアクセシビリティ**:
+  - コンポーネントを新規作成・改修する際は、**必ずデジタル庁デザインシステム（DADS: `https://design.digital.go.jp/dads/`）を参照**し、デザインガイドラインおよびアクセシビリティに問題がないか確認してください。
+  - 確認観点: セマンティック HTML・ARIA 属性・見出し階層、キーボード操作と `.dads-focus` フォーカスインジケーター、WCAG 2.1 AA コントラスト比（通常テキスト 4.5:1 以上、大きな文字・UI 部品 3:1 以上）と色覚多様性（リンクの下線・未訪問/訪問済みの区別等）、十分なタップ領域と 8px ベース（細部のみ 4px 刻み）の余白スケール、適切な `alt` 属性、外部リンクの `rel="noopener noreferrer"` と新規タブ遷移の明示。
+- **パフォーマンス重視**:
+  - GitHub Pages（SSG / 静的ホスティング）環境を前提に、初期 JS バンドル削減（`Lazy` プレフィックス・遅延ハイドレーション・不要モジュールやグローバルプラグインの排除）、ビルド時アセット最適化（`@nuxt/image` / `@nuxt/fonts` / `@nuxt/icon`）、プリフェッチ制御（`prefetchOn: { interaction: true, visibility: false }`）、オフスクリーン画像・`iframe` の遅延読み込みを徹底してください。
+- **セキュリティ重視（Public リポジトリ前提の厳格管理）**:
+  - **このリポジトリは Public（公開リポジトリ）である**ことを常に意識し、ソースコード・設定ファイル・コメント・ドキュメント・コミットメッセージ・PR 説明文に個人情報（本名、住所、電話番号、私用メールアドレス、勤務先、プライベート情報など）を一切記載しないでください。
+  - API キー・トークン・シークレット・認証情報・`.env` / `workers/chat-proxy/.dev.vars` 等を絶対にコミット・ハードコード・ログ出力・チャット出力しないでください（環境変数や Cloudflare Workers Secrets / GitHub Actions Secrets 経由で管理すること）。
+  - XSS・プロンプトインジェクション・CSP 緩和（`'unsafe-inline'` の安易な許可等）・オープンリダイレクト・依存パッケージの脆弱性にも注意してください。
 - **画像形式**: ギャラリー用画像（`app/constants/gallery.ts` 参照分）は元ファイル形式を維持し、それ以外のラスター画像は WebP 形式を使用してください。
-- **機密情報の保護**: `.env` や `workers/chat-proxy/.dev.vars` などの API キー・シークレットを含むファイルはコミットせず、チャット上にも値を出力しないでください。

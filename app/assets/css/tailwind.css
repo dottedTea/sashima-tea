@@ -16,6 +16,67 @@
   body {
     min-height: 100vh;
   }
+
+  ::selection {
+    background-color: #2c3820;
+    color: #faf6ec;
+  }
+
+  :where(a:visited) {
+    color: #6b3a5e;
+  }
+}
+
+@layer components {
+  /* DADS 準拠テキストリンク（常盤緑 / 訪問済み: 葡萄染 / コントラスト比 AA+） */
+  .dads-link {
+    color: #1f5943;
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: rgba(31, 89, 67, 0.55);
+    transition:
+      color 150ms ease,
+      text-decoration-color 150ms ease;
+  }
+
+  .dads-link:hover {
+    color: #143d2d;
+    text-decoration-color: #143d2d;
+  }
+
+  .dads-link:visited {
+    color: #6b3a5e;
+    text-decoration-color: rgba(107, 58, 94, 0.55);
+  }
+
+  .dads-link:active {
+    color: #7a1f1f;
+    text-decoration-color: #7a1f1f;
+  }
+
+  .dads-link:visited:hover {
+    color: #4e2844;
+    text-decoration-color: #4e2844;
+  }
+
+  .dads-link:visited:active {
+    color: #7a1f1f;
+    text-decoration-color: #7a1f1f;
+  }
+
+  /* 暗背景上のテキスト選択色（順序重要: .selection-light で内側を戻す） */
+  .selection-dark ::selection,
+  .selection-dark::selection {
+    background-color: #c8daaa;
+    color: #141e0d;
+  }
+
+  .selection-light ::selection,
+  .selection-light::selection {
+    background-color: #2c3820;
+    color: #faf6ec;
+  }
 }
 
 .max-w-container {

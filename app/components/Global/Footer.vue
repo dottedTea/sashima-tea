@@ -10,7 +10,7 @@ const FOOTER_LINKS = [
 </script>
 
 <template>
-  <div class="bg-[#2C3820] text-[#F0EAD6]">
+  <div class="bg-[#2C3820] text-[#F0EAD6] selection-dark">
     <!-- お仕事のご依頼（Activitiesと同じ深抹茶＋三崩し背景） -->
     <section id="contact" class="bg-[url('/images/sankuzushi.svg')] bg-repeat py-20">
       <div class="max-w-6xl mx-auto px-6">

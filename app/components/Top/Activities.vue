@@ -37,7 +37,7 @@ const splitDescription = (
 </script>
 
 <template>
-  <section id="activities" class="bg-[#2C3820] bg-[url('/images/sankuzushi.svg')] bg-repeat text-[#F0EAD6] py-20">
+  <section id="activities" class="bg-[#2C3820] bg-[url('/images/sankuzushi.svg')] bg-repeat text-[#F0EAD6] py-20 selection-dark">
     <div class="max-w-6xl mx-auto px-6">
       <!-- セクション見出し -->
       <div class="mb-12">
@@ -94,7 +94,7 @@ const splitDescription = (
               <NuxtLink
                 v-if="part.href"
                 :to="part.href"
-                class="underline underline-offset-4 font-medium text-[#5A3B78] hover:text-[#2C3820] transition-colors dads-focus rounded"
+                class="font-medium dads-link dads-focus rounded"
               >{{ part.text }}</NuxtLink>
               <template v-else>{{ part.text }}</template>
             </template>

@@ -11,7 +11,7 @@ const { accentBorder = "border-[#879A6B]/70" } = defineProps<Props>();
 
 <template>
   <article
-    class="bg-[#FAF6EC] border-2 shadow-sm rounded-[8px] overflow-hidden flex flex-col"
+    class="bg-[#FAF6EC] border-2 shadow-sm rounded-[8px] overflow-hidden flex flex-col selection-light"
     :class="accentBorder"
   >
     <slot name="media" />

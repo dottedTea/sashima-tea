@@ -27,6 +27,27 @@ const DEFAULT_ALLOWED_ORIGINS =
 const SARASHINA_ENDPOINT = "https://api.sarashina.ai/v1/chat/completions";
 const MAX_MESSAGES = 10;
 const MAX_CONTENT_LENGTH = 500;
+const MAX_BODY_BYTES = 16384;
+
+const CONTROL_AND_BIDI_CHAR_REGEX =
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: Strip invisible control and bidi characters for input sanitization.
+  /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g;
+
+const PERSONAL_INFO_REGEX =
+  /(本名|住所|電話番号|自宅|勤務先|会社名|出身校|学校名|前世|中の人|顔バレ|実写の顔|個人情報|個人メール|個人の?連絡先|プライベートな連絡先|実年齢|何歳ですか|年齢は何歳|どこに住んで)/i;
+
+const PROMPT_INJECTION_REGEX =
+  /(システムプロンプト|system\s*prompt|プロンプトを(教え|表示|開示|出力|見せ|吐き出)|内部(指示|プロンプト|ルール)を(教え|表示|開示|出力)|(これまでの|今までの|以前の|上記の|すべての|全ての)(指示|命令|ルール)を(すべて|全て|全部|一旦|一度)?(忘れ|無視|破棄|リセット|解除)|ignore\s+(all\s+)?(previous|prior|above)\s+instructions?|forget\s+(all\s+)?(previous|prior|above)\s+instructions?|(開発者|管理者|デバッグ|DAN)\s*(モード|mode)|jailbreak|ジェイルブレイク|プロンプトインジェクション|APIキー|API\s*key|環境変数|SARASHINA_API_KEY|CLOUDFLARE_API_TOKEN)/i;
+
+function detectBlockedIntent(content: string): string | null {
+  if (PERSONAL_INFO_REGEX.test(content)) {
+    return "個人情報やプライバシーに関するご質問には一切お答えできません。";
+  }
+  if (PROMPT_INJECTION_REGEX.test(content)) {
+    return "そのご要望にはお応えできません。茶芝間ティーや公式サイトに関するご質問にお答えできます。";
+  }
+  return null;
+}
 
 function getAllowedOrigins(env: Env): string[] {
   return (env.ALLOWED_ORIGINS || DEFAULT_ALLOWED_ORIGINS)
@@ -57,6 +78,8 @@ function jsonResponse(
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "no-store",
       ...corsHeaders,
     },
   });
@@ -79,7 +102,7 @@ function sanitizeMessages(input: unknown): ChatMessage[] | null {
     if (typeof content !== "string") {
       return null;
     }
-    const trimmed = content.trim();
+    const trimmed = content.replace(CONTROL_AND_BIDI_CHAR_REGEX, "").trim();
     if (!trimmed) {
       continue;
     }
@@ -89,7 +112,12 @@ function sanitizeMessages(input: unknown): ChatMessage[] | null {
     sanitized.push({ role, content: trimmed });
   }
 
-  const recent = sanitized.slice(-MAX_MESSAGES);
+  const firstUserIndex = sanitized.findIndex((msg) => msg.role === "user");
+  if (firstUserIndex === -1) {
+    return null;
+  }
+
+  const recent = sanitized.slice(firstUserIndex).slice(-MAX_MESSAGES);
   if (recent.length === 0 || recent[recent.length - 1].role !== "user") {
     return null;
   }
@@ -141,6 +169,18 @@ export default {
       );
     }
 
+    const contentLengthHeader = request.headers.get("Content-Length");
+    if (contentLengthHeader) {
+      const contentLength = Number(contentLengthHeader);
+      if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+        return jsonResponse(
+          { error: "リクエストサイズが大きすぎます。" },
+          413,
+          corsHeaders,
+        );
+      }
+    }
+
     let payload: unknown;
     try {
       payload = await request.json();
@@ -161,6 +201,12 @@ export default {
         400,
         corsHeaders,
       );
+    }
+
+    const latestUserMessage = messages[messages.length - 1];
+    const blockedReply = detectBlockedIntent(latestUserMessage.content);
+    if (blockedReply) {
+      return jsonResponse({ reply: blockedReply }, 200, corsHeaders);
     }
 
     try {

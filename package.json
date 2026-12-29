@@ -12,14 +12,14 @@
     "format": "biome format --write"
   },
   "dependencies": {
+    "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/image": "^2.2.1",
-    "@nuxtjs/device": "^4.0.0",
     "@nuxtjs/tailwindcss": "^6.14.0",
     "nuxt": "^4.7.1",
-    "nuxt-easy-lightbox": "^1.1.0",
     "nuxt-security": "^2.7.0",
     "vue": "latest",
+    "vue-easy-lightbox": "^1.19.0",
     "vue-router": "latest"
   },
   "devDependencies": {

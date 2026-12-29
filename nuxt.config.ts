@@ -1,6 +1,3 @@
-const GOOGLE_FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap";
-
 const chatApiUrl =
   (
     globalThis as {
@@ -73,28 +70,28 @@ export default defineNuxtConfig({
           href: "/apple-touch-icon.png",
         },
         { rel: "manifest", href: "/site.webmanifest" },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossorigin: "",
-        },
-        { rel: "preload", as: "style", href: GOOGLE_FONTS_URL },
-        {
-          rel: "stylesheet",
-          href: GOOGLE_FONTS_URL,
-          media: "print",
-          onload: "this.media='all'",
-        },
-      ],
-      noscript: [
-        { innerHTML: `<link rel="stylesheet" href="${GOOGLE_FONTS_URL}">` },
       ],
     },
   },
   compatibilityDate: "2026-12-27",
   future: {
     compatibilityVersion: 5,
+  },
+  features: {
+    inlineStyles: false,
+  },
+  experimental: {
+    defaults: {
+      nuxtLink: {
+        prefetchOn: {
+          interaction: true,
+          visibility: false,
+        },
+      },
+    },
+  },
+  nitro: {
+    preset: "github-pages",
   },
   components: [
     {
@@ -105,14 +102,38 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: [
     "@nuxtjs/tailwindcss",
+    "@nuxt/fonts",
     "@nuxt/icon",
     "@nuxt/image",
     "nuxt-security",
-    "@nuxtjs/device",
-    "nuxt-easy-lightbox",
   ],
+  fonts: {
+    defaults: {
+      weights: [400, 500, 700],
+      styles: ["normal"],
+    },
+    families: [
+      {
+        name: "Noto Sans JP",
+        provider: "google",
+        weights: ["400 700"],
+        fallbacks: [],
+      },
+      {
+        name: "Noto Serif JP",
+        provider: "google",
+        weights: [700],
+        fallbacks: [],
+      },
+      { name: "DM Mono", provider: "google", weights: [400, 500] },
+    ],
+  },
   icon: {
-    provider: "server",
+    provider: "none",
+    mode: "svg",
+    clientBundle: {
+      includeCustomCollections: true,
+    },
     customCollections: [
       {
         prefix: "original",
@@ -128,7 +149,11 @@ export default defineNuxtConfig({
   security: {
     headers: {
       contentSecurityPolicy: {
-        "script-src-attr": ["'unsafe-inline'"],
+        // @nuxt/image が SSR 時に付与する onerror="this.setAttribute('data-error', 1)" のみハッシュで許可
+        "script-src-attr": [
+          "'unsafe-hashes'",
+          "'sha256-bwK6T5wZVTANitXbrTsel7kl/PyCjCd/Dq5Qoz3imjM='",
+        ],
         "connect-src": [
           "'self'",
           "https://*.workers.dev",

@@ -85,7 +85,7 @@ onUnmounted(() => enableScroll());
       </defs>
     </svg>
 
-    <div class="hamburger-wave-clip pointer-events-auto w-full h-full bg-[#879A6B]">
+    <div class="hamburger-wave-clip pointer-events-auto w-full h-full bg-[#879A6B] selection-dark">
       <div class="w-full h-full overflow-y-auto">
         <div class="max-w-6xl mx-auto px-6 pt-24 md:pt-28 pb-6 md:pb-8">
           <div class="grid grid-cols-1 md:grid-cols-[320px_1fr] lg:grid-cols-[400px_1fr] md:grid-rows-[auto_auto] gap-6 md:gap-x-8 md:gap-y-6 items-start">

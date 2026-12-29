@@ -41,8 +41,8 @@ onUnmounted(() => {
     "
   >
     <div class="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center gap-6">
-      <GlobalLink
-        :href="INTERNAL_URL.TOP"
+      <NuxtLink
+        :to="INTERNAL_URL.TOP"
         class="block h-10 sm:h-12 w-auto shrink-0 dads-focus rounded"
         @click="emits('closeMenu')"
       >
@@ -54,7 +54,7 @@ onUnmounted(() => {
           fit="inside"
           class="h-full w-auto object-contain"
         />
-      </GlobalLink>
+      </NuxtLink>
 
       <button
         type="button"

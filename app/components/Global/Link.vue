@@ -12,8 +12,8 @@ const { href, target } = defineProps<Props>();
   <NuxtLink 
     :to="href"
     :target="target"
-    :rel="target === '_blank' ? 'noreferrer' : ''"
-    class="text-orange hover:underline"
+    :rel="target === '_blank' ? 'noopener noreferrer' : undefined"
+    class="dads-link dads-focus rounded"
   >
     <slot />
   </NuxtLink>

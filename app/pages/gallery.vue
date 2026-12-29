@@ -45,10 +45,17 @@ useHead({
   ],
 });
 
+const VueEasyLightbox = defineAsyncComponent(async () => {
+  await import("vue-easy-lightbox/external-css/vue-easy-lightbox.css");
+  return import("vue-easy-lightbox/external-css");
+});
+
+const hasOpenedModal = ref(false);
 const isModalVisible = ref(false);
 const currentIndex = ref(0);
 
 const openModal = (index: number) => {
+  hasOpenedModal.value = true;
   currentIndex.value = index;
   isModalVisible.value = true;
 };
@@ -84,7 +91,8 @@ const closeModal = () => {
             width="400"
             height="400"
             fit="contain"
-            loading="lazy"
+            :loading="index < 3 ? 'eager' : 'lazy'"
+            :fetchpriority="index === 0 ? 'high' : undefined"
             decoding="async"
             class="w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
           />
@@ -95,6 +103,7 @@ const closeModal = () => {
       </button>
     </div>
     <VueEasyLightbox
+      v-if="hasOpenedModal"
       :visible="isModalVisible"
       :imgs="images"
       :index="currentIndex"

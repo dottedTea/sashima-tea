@@ -32,8 +32,7 @@ const SNS_LINKS = [
 
           <p class="text-base sm:text-lg leading-[1.8] text-[#4A5A3A] font-medium">
             いばらき観光マイスターのVTuberです！<br />
-            レトロ風ゲーム実況・茨城ご当地・ボードゲームの<br />
-            3つの柱で活動しています。
+            レトロ風ゲーム実況・茨城ご当地・ボードゲームの<br class="hidden md:inline" />3つの軸で活動しています。
           </p>
         </div>
 

@@ -13,11 +13,7 @@ const activeTag = ref<NewsFilterTag>("すべて");
 const tabsSentinel = ref<HTMLElement | null>(null);
 const isTabsSticky = ref<boolean>(false);
 
-const updateStickyState = () => {
-  if (!tabsSentinel.value) return;
-  isTabsSticky.value =
-    tabsSentinel.value.getBoundingClientRect().top < HEADER_HEIGHT - 1;
-};
+let observer: IntersectionObserver | null = null;
 
 const selectTag = async (tag: NewsFilterTag) => {
   const shouldScroll = isTabsSticky.value;
@@ -39,14 +35,23 @@ const selectTag = async (tag: NewsFilterTag) => {
 };
 
 onMounted(() => {
-  updateStickyState();
-  window.addEventListener("scroll", updateStickyState, { passive: true });
-  window.addEventListener("resize", updateStickyState, { passive: true });
+  if (!tabsSentinel.value || typeof IntersectionObserver === "undefined") {
+    return;
+  }
+  observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry) return;
+      isTabsSticky.value =
+        !entry.isIntersecting && entry.boundingClientRect.top < HEADER_HEIGHT;
+    },
+    { rootMargin: `-${HEADER_HEIGHT}px 0px 0px 0px`, threshold: 0 },
+  );
+  observer.observe(tabsSentinel.value);
 });
 
 onUnmounted(() => {
-  window.removeEventListener("scroll", updateStickyState);
-  window.removeEventListener("resize", updateStickyState);
+  observer?.disconnect();
+  observer = null;
 });
 
 const filteredItems = computed(() =>
@@ -141,7 +146,7 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
                     :href="item.href"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="dads-focus hover:underline underline-offset-4 rounded"
+                    class="dads-link dads-focus rounded"
                   >
                     {{ item.title }} ↗
                   </a>

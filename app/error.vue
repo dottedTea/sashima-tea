@@ -37,7 +37,7 @@ const { error } = defineProps<Props>();
           TOPに戻る
         </UiButton>
       </main>
-      <GlobalFooter />
+      <LazyGlobalFooter :hydrate-on-visible="{ rootMargin: '200px' }" />
 
       <Transition name="fade" class="fixed inset-0 z-panel">
         <div
@@ -47,7 +47,7 @@ const { error } = defineProps<Props>();
         />
       </Transition>
       <Transition name="slide" class="fixed inset-x-0 bottom-0 z-menu transition-[top] top-[20vh] duration-1000">
-        <GlobalHamburgerMenu v-if="isMenuOpen" @closeMenu="isMenuOpen = false" />
+        <LazyGlobalHamburgerMenu v-if="isMenuOpen" @closeMenu="isMenuOpen = false" />
       </Transition>
     </div>
   </div>

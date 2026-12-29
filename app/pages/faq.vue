@@ -73,11 +73,7 @@ const tabsSentinel = ref<HTMLElement | null>(null);
 const tabsBarEl = ref<HTMLElement | null>(null);
 const isTabsSticky = ref<boolean>(false);
 
-const updateStickyState = () => {
-  if (!tabsSentinel.value) return;
-  isTabsSticky.value =
-    tabsSentinel.value.getBoundingClientRect().top < HEADER_HEIGHT - 1;
-};
+let observer: IntersectionObserver | null = null;
 
 const scrollToCategory = (catIndex: number) => {
   const el = document.getElementById(`faq-category-${catIndex}`);
@@ -90,14 +86,23 @@ const scrollToCategory = (catIndex: number) => {
 };
 
 onMounted(() => {
-  updateStickyState();
-  window.addEventListener("scroll", updateStickyState, { passive: true });
-  window.addEventListener("resize", updateStickyState, { passive: true });
+  if (!tabsSentinel.value || typeof IntersectionObserver === "undefined") {
+    return;
+  }
+  observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry) return;
+      isTabsSticky.value =
+        !entry.isIntersecting && entry.boundingClientRect.top < HEADER_HEIGHT;
+    },
+    { rootMargin: `-${HEADER_HEIGHT}px 0px 0px 0px`, threshold: 0 },
+  );
+  observer.observe(tabsSentinel.value);
 });
 
 onUnmounted(() => {
-  window.removeEventListener("scroll", updateStickyState);
-  window.removeEventListener("resize", updateStickyState);
+  observer?.disconnect();
+  observer = null;
 });
 </script>
 
@@ -191,7 +196,7 @@ onUnmounted(() => {
                   :href="item.link.href"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-sm font-medium text-[#2C3820] underline underline-offset-4 hover:text-[#4A5A3A] dads-focus rounded"
+                  class="inline-flex items-center gap-1 text-sm font-medium dads-link dads-focus rounded"
                 >
                   <span>{{ item.link.label }}</span>
                   <span aria-hidden="true">↗</span>
@@ -199,7 +204,7 @@ onUnmounted(() => {
                 <NuxtLink
                   v-else
                   :to="item.link.href"
-                  class="inline-flex items-center gap-1 text-sm font-medium text-[#2C3820] underline underline-offset-4 hover:text-[#4A5A3A] dads-focus rounded"
+                  class="inline-flex items-center gap-1 text-sm font-medium dads-link dads-focus rounded"
                 >
                   <span>{{ item.link.label }}</span>
                   <span aria-hidden="true">→</span>

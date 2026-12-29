@@ -83,8 +83,8 @@ const closeModal = () => {
     <GlobalImage
       src="/images/ibamon.webp"
       alt="イバモン企画「茨城に関連するモンスターしか仲間にできないRPG」"
-      width="1200"
-      height="1200"
+      width="448"
+      height="448"
       fit="inside"
       :preload="{ fetchPriority: 'high' }"
       fetchpriority="high"
@@ -120,7 +120,7 @@ const closeModal = () => {
               :href="EXTERNAL_URL.OTODAMASTER"
               target="_blank"
               rel="noopener noreferrer"
-              class="underline underline-offset-4 hover:text-[#4A5A3A] dads-focus rounded"
+              class="dads-link dads-focus rounded"
             >絶対音感オトダマスター ↗</a>
           </h2>
         </div>
@@ -128,7 +128,7 @@ const closeModal = () => {
           2007年にDSで発売された、音・言葉・リズムをマイクに入力し「オトダマ」を収集するPRG。私はポケモンにハマる前にこれにハマってました。続編出してくれないかなぁ。
         </p>
         <div class="mt-6 w-full max-w-2xl rounded-[8px] overflow-hidden shadow-sm">
-          <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/videoseries?si=vQCB9KDCpZLrr1cI&amp;list=PLlIIRUvyBd94r14qp_3U38SG0iihNDya6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/videoseries?si=vQCB9KDCpZLrr1cI&amp;list=PLlIIRUvyBd94r14qp_3U38SG0iihNDya6" title="絶対音感オトダマスター 再生リスト（YouTube）" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <h3 class="flex items-center gap-2 font-serif font-bold text-lg sm:text-xl text-[#2C3820] mt-8 mb-4">
           <span class="w-1 h-5 rounded-sm bg-[#6B4890] shrink-0" aria-hidden="true" />
@@ -217,7 +217,7 @@ const closeModal = () => {
               :href="EXTERNAL_URL.POKEMON_ZA"
               target="_blank"
               rel="noopener noreferrer"
-              class="underline underline-offset-4 hover:text-[#4A5A3A] dads-focus rounded"
+              class="dads-link dads-focus rounded"
             >Pokémon LEGENDS Z-A ↗</a>
           </h2>
         </div>
@@ -225,7 +225,7 @@ const closeModal = () => {
           ポケモンレジェンズの最新作です。新しいメガ進化がいっぱいいて嬉しいです。
         </p>
         <div class="mt-6 w-full max-w-2xl rounded-[8px] overflow-hidden shadow-sm">
-          <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/videoseries?si=4CvyGfEhMa5o1b0D&amp;list=PLlIIRUvyBd97CsGwZ1bFNuwlPfxOSnfeo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/videoseries?si=4CvyGfEhMa5o1b0D&amp;list=PLlIIRUvyBd97CsGwZ1bFNuwlPfxOSnfeo" title="Pokémon LEGENDS Z-A 再生リスト（YouTube）" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <h3 class="flex items-center gap-2 font-serif font-bold text-lg sm:text-xl text-[#2C3820] mt-8 mb-4">
           <span class="w-1 h-5 rounded-sm bg-[#6B4890] shrink-0" aria-hidden="true" />

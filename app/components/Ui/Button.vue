@@ -16,6 +16,7 @@ type Props = {
   tone?: Tone;
   block?: boolean;
   type?: "button" | "submit" | "reset";
+  disabled?: boolean;
   ariaPressed?: boolean;
 };
 
@@ -27,6 +28,7 @@ const {
   tone = "primary",
   block = false,
   type = "button",
+  disabled = false,
   ariaPressed,
 } = defineProps<Props>();
 
@@ -39,17 +41,17 @@ const SIZE_CLASSES: Record<Size, string> = {
 const VARIANT_TONE_CLASSES: Record<Variant, Record<Tone, string>> = {
   solid: {
     primary:
-      "bg-[#2C3820] text-[#FAF6EC] border-2 border-[#2C3820] hover:bg-[#1E2A14] hover:text-white",
+      "bg-[#2C3820] text-[#FAF6EC] border-2 border-[#2C3820] hover:bg-[#4B6633] hover:border-[#4B6633] hover:text-white hover:underline hover:underline-offset-4 active:bg-[#4B6633] active:border-[#4B6633] active:text-white active:underline active:underline-offset-4 disabled:bg-[#A8AEA0] disabled:border-[#A8AEA0] disabled:text-[#FAF6EC] disabled:hover:bg-[#A8AEA0] disabled:hover:border-[#A8AEA0] disabled:hover:text-[#FAF6EC] disabled:hover:no-underline disabled:active:bg-[#A8AEA0] disabled:active:border-[#A8AEA0] disabled:active:text-[#FAF6EC] disabled:active:no-underline disabled:cursor-not-allowed selection:bg-[#C8DAAA] selection:text-[#141E0D]",
     accent:
-      "bg-[#7A1F1F] text-white border-2 border-[#7A1F1F] hover:bg-[#5E1616]",
+      "bg-[#7A1F1F] text-white border-2 border-[#7A1F1F] hover:bg-[#5E1616] selection:bg-[#C8DAAA] selection:text-[#141E0D]",
     light:
-      "bg-[#FAF6EC] text-[#2C3820] border-2 border-[#FAF6EC] hover:bg-white",
+      "bg-[#FAF6EC] text-[#2C3820] border-2 border-[#FAF6EC] hover:bg-white selection:bg-[#2C3820] selection:text-[#FAF6EC]",
   },
   outlined: {
     primary:
-      "bg-[#FAF6EC] text-[#2C3820] border-2 border-[#2C3820] hover:bg-[#DCE4D1]",
+      "bg-[#FAF6EC] text-[#2C3820] border-2 border-[#2C3820] hover:bg-[#DCE4D1] selection:bg-[#2C3820] selection:text-[#FAF6EC]",
     accent:
-      "bg-[#FAF6EC] text-[#7A1F1F] border-2 border-[#7A1F1F] hover:bg-[#F0EAD6]",
+      "bg-[#FAF6EC] text-[#7A1F1F] border-2 border-[#7A1F1F] hover:bg-[#F0EAD6] selection:bg-[#2C3820] selection:text-[#FAF6EC]",
     light:
       "bg-transparent text-[#FAF6EC] border-2 border-[#FAF6EC]/80 hover:bg-white/10",
   },
@@ -83,6 +85,7 @@ const buttonClasses = computed(() => [
   <button
     v-else
     :type="type"
+    :disabled="disabled"
     :aria-pressed="ariaPressed"
     :class="buttonClasses"
   >
