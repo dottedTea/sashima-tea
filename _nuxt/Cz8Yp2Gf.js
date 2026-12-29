@@ -1,0 +1,3 @@
+//# allFunctionsCalledOnLoad
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./nl0X-HVO.js","./entry.DTruDu4h.css","./BuGD49Ee.js","./BQIZAbLw.js","./CTD6B06K.js","./CupQNrLr.js","./C_iu--UG.js","./CSecZQL1.js","./HamburgerMenu.B2lMcpyF.css"])))=>i.map(i=>d[i]);
+import{$ as e,k as t,n}from"#entry";var r=n(`components/Global/Footer.vue`,()=>t(()=>import(`./nl0X-HVO.js`).then(e=>()=>e.default||e),__vite__mapDeps([0,1]),import.meta.url)),i=e(()=>t(()=>import(`./BuGD49Ee.js`).then(e=>()=>e.default||e),__vite__mapDeps([2,3,4,5,6,7,1,8]),import.meta.url));export{r as n,i as t};

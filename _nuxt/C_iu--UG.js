@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{et as e,q as r,ut as n}from"#entry";import{t}from"./BQIZAbLw.js";var i=Object.assign(e({__name:`Icon`,props:{name:{},color:{default:`black`},opacity:{default:1}},setup(e){let i={black:`#000000`,white:`#ffffff`,x:`#0F1419`,youtube:`#ff0033`},a=(r,n,t,a)=>{let o=i[e.color]??e.color;return r.replace(/stroke="[^"]*"/g,`stroke="${o}"`).replace(/fill="[^"]*"/g,`fill="${o}"`).replace(/opacity="[^"]*"/g,`opacity="${e.opacity}"`)};return(i,o)=>(n(),r(t,{name:e.name,customize:a},null,8,[`name`]))}}),{__name:`GlobalIcon`});export{i as t};
