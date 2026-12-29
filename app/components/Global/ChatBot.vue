@@ -5,7 +5,7 @@ type ChatMessage = {
 };
 
 const INITIAL_GREETING =
-  "こんにちは！茶芝間ティーのAI、TEAI（テアイ）くんです。こちらのサイトや茶芝間ティーに関することなど、お気軽にご質問ください！";
+  "こんにちは！茶芝間ティーのチャットボット、TEAI（テアイ）くんです。こちらのサイトや茶芝間ティーに関することなど、お気軽にご質問ください！";
 
 const SUGGESTED_QUESTIONS = [
   "どんな活動をしているの？",
@@ -96,10 +96,10 @@ const sendMessage = async (rawText?: string) => {
 <template>
   <section
     aria-label="サイト案内チャットボット"
-    class="flex flex-col md:h-full rounded-[8px] bg-[#FAF6EC] shadow-sm overflow-hidden text-[#2C3820] selection-light"
+    class="flex flex-col md:h-full rounded-[8px] bg-washiLight shadow-sm overflow-hidden text-matchaDark selection-light"
   >
     <!-- ヘッダーバー -->
-    <div class="bg-[#2C3820] text-[#FAF6EC] px-4 py-3 flex items-center justify-between gap-2 selection:bg-[#C8DAAA] selection:text-[#141E0D]">
+    <div class="bg-matchaDark text-washiLight px-4 py-3 flex items-center justify-between gap-2 selection:bg-wakaba selection:text-matchaDarkest">
       <p class="font-serif font-bold text-sm leading-none truncate">
         チャットボット TEAI（テアイ）くん
       </p>
@@ -107,7 +107,7 @@ const sendMessage = async (rawText?: string) => {
       <button
         v-if="hasConversation"
         type="button"
-        class="text-xs font-medium text-[#F0EAD6]/80 hover:text-[#FAF6EC] hover:underline underline-offset-4 dads-focus rounded px-1 shrink-0"
+        class="text-xs font-medium text-washi/80 hover:text-washiLight hover:underline underline-offset-4 dads-focus rounded px-1 shrink-0"
         @click="resetChat"
       >
         リセット
@@ -130,8 +130,8 @@ const sendMessage = async (rawText?: string) => {
           class="max-w-[85%] rounded-[8px] px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap break-words"
           :class="
             msg.role === 'user'
-              ? 'bg-[#2C3820] text-[#FAF6EC] selection:bg-[#C8DAAA] selection:text-[#141E0D]'
-              : 'bg-[#DCE4D1]/70 text-[#2C3820]'
+              ? 'bg-matchaDark text-washiLight selection:bg-wakaba selection:text-matchaDarkest'
+              : 'bg-matchaLight/70 text-matchaDark'
           "
         >
           {{ msg.content }}
@@ -144,7 +144,7 @@ const sendMessage = async (rawText?: string) => {
           v-for="question in SUGGESTED_QUESTIONS"
           :key="question"
           type="button"
-          class="min-h-[32px] px-3 py-1 text-xs font-medium rounded-[6px] bg-white border border-[#879A6B] text-[#2C3820] hover:bg-[#DCE4D1]/60 transition-colors cursor-pointer dads-focus"
+          class="min-h-[32px] px-3 py-1 text-xs font-medium rounded-[6px] bg-white border border-matcha text-matchaDark hover:bg-matchaLight/60 transition-colors cursor-pointer dads-focus"
           @click="sendMessage(question)"
         >
           {{ question }}
@@ -153,7 +153,7 @@ const sendMessage = async (rawText?: string) => {
 
       <!-- ローディング表示 -->
       <div v-if="isLoading" class="flex justify-start">
-        <p class="rounded-[8px] px-3 py-2 text-xs font-medium bg-[#DCE4D1]/70 text-[#4A5A3A]">
+        <p class="rounded-[8px] px-3 py-2 text-xs font-medium bg-matchaLight/70 text-matchaText">
           回答を作成中...
         </p>
       </div>
@@ -162,7 +162,7 @@ const sendMessage = async (rawText?: string) => {
       <p
         v-if="errorMessage"
         role="alert"
-        class="rounded-[6px] px-3 py-2 text-xs leading-relaxed bg-[#7A1F1F]/10 border border-[#7A1F1F]/30 text-[#7A1F1F]"
+        class="rounded-[6px] px-3 py-2 text-xs leading-relaxed bg-vermilionDeep/10 border border-vermilionDeep/30 text-vermilionDeep"
       >
         {{ errorMessage }}
       </p>
@@ -170,7 +170,7 @@ const sendMessage = async (rawText?: string) => {
 
     <!-- 入力フォーム -->
     <form
-      class="p-3 border-t border-[#879A6B]/30 bg-white/70 flex items-center gap-2"
+      class="p-3 border-t border-matcha/30 bg-white/70 flex items-center gap-2"
       @submit.prevent="sendMessage()"
     >
       <label for="sashima-chat-input" class="sr-only">
@@ -183,19 +183,19 @@ const sendMessage = async (rawText?: string) => {
         maxlength="500"
         placeholder="質問を入力..."
         :disabled="isLoading"
-        class="flex-1 min-w-0 min-h-[40px] px-3 py-2 text-sm rounded-[6px] bg-white border border-[#879A6B]/70 text-[#2C3820] placeholder:text-[#4A5A3A]/60 disabled:opacity-60 dads-focus"
+        class="flex-1 min-w-0 min-h-[40px] px-3 py-2 text-sm rounded-[6px] bg-white border border-matcha/70 text-matchaDark placeholder:text-matchaText/60 disabled:opacity-60 dads-focus"
       />
       <button
         type="submit"
         :disabled="isLoading || !input.trim()"
-        class="min-h-[40px] px-4 py-2 text-sm font-bold rounded-[6px] bg-[#2C3820] border-2 border-[#2C3820] text-[#FAF6EC] enabled:hover:bg-[#4B6633] enabled:hover:border-[#4B6633] enabled:hover:text-white enabled:hover:underline enabled:hover:underline-offset-4 enabled:active:bg-[#4B6633] enabled:active:border-[#4B6633] enabled:active:text-white enabled:active:underline enabled:active:underline-offset-4 disabled:bg-[#A8AEA0] disabled:border-[#A8AEA0] disabled:text-[#FAF6EC] disabled:cursor-not-allowed transition-colors cursor-pointer dads-focus shrink-0 selection:bg-[#C8DAAA] selection:text-[#141E0D]"
+        class="min-h-[40px] px-4 py-2 text-sm font-bold rounded-[6px] bg-matchaDark border-2 border-matchaDark text-washiLight enabled:hover:bg-matchaHover enabled:hover:border-matchaHover enabled:hover:text-white enabled:active:bg-matchaHover enabled:active:border-matchaHover enabled:active:text-white disabled:bg-matchaDisabled disabled:border-matchaDisabled disabled:text-washiLight disabled:cursor-not-allowed transition-colors cursor-pointer dads-focus shrink-0 selection:bg-wakaba selection:text-matchaDarkest"
       >
         送信
       </button>
     </form>
 
     <!-- 免責注記 -->
-    <p class="px-4 py-2 text-[11px] leading-snug text-[#4A5A3A] border-t border-[#879A6B]/20 bg-[#FAF6EC]">
+    <p class="px-4 py-2 text-[11px] leading-snug text-matchaText border-t border-matcha/20 bg-washiLight">
       ※ AIによる自動応答です。正確な情報はお問い合わせフォームよりご確認ください。
     </p>
   </section>

@@ -5,10 +5,10 @@
 @layer base {
   html {
     font-family: "Noto Sans JP", sans-serif;
-    background-color: #dce4d1;
+    background-color: theme("colors.matchaLight");
     background-image: url("/images/seigaiha.svg");
     background-repeat: repeat;
-    color: #2c3820;
+    color: theme("colors.matchaDark");
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
@@ -18,64 +18,64 @@
   }
 
   ::selection {
-    background-color: #2c3820;
-    color: #faf6ec;
+    background-color: theme("colors.matchaDark");
+    color: theme("colors.washiLight");
   }
 
   :where(a:visited) {
-    color: #6b3a5e;
+    color: theme("colors.linkVisited");
   }
 }
 
 @layer components {
   /* DADS 準拠テキストリンク（常盤緑 / 訪問済み: 葡萄染 / コントラスト比 AA+） */
   .dads-link {
-    color: #1f5943;
+    color: theme("colors.link");
     text-decoration-line: underline;
     text-underline-offset: 4px;
     text-decoration-thickness: 1.5px;
-    text-decoration-color: rgba(31, 89, 67, 0.55);
+    text-decoration-color: theme("colors.link / 55%");
     transition:
       color 150ms ease,
       text-decoration-color 150ms ease;
   }
 
   .dads-link:hover {
-    color: #143d2d;
-    text-decoration-color: #143d2d;
+    color: theme("colors.linkHover");
+    text-decoration-color: theme("colors.linkHover");
   }
 
   .dads-link:visited {
-    color: #6b3a5e;
-    text-decoration-color: rgba(107, 58, 94, 0.55);
+    color: theme("colors.linkVisited");
+    text-decoration-color: theme("colors.linkVisited / 55%");
   }
 
   .dads-link:active {
-    color: #7a1f1f;
-    text-decoration-color: #7a1f1f;
+    color: theme("colors.vermilionDeep");
+    text-decoration-color: theme("colors.vermilionDeep");
   }
 
   .dads-link:visited:hover {
-    color: #4e2844;
-    text-decoration-color: #4e2844;
+    color: theme("colors.linkVisitedHover");
+    text-decoration-color: theme("colors.linkVisitedHover");
   }
 
   .dads-link:visited:active {
-    color: #7a1f1f;
-    text-decoration-color: #7a1f1f;
+    color: theme("colors.vermilionDeep");
+    text-decoration-color: theme("colors.vermilionDeep");
   }
 
   /* 暗背景上のテキスト選択色（順序重要: .selection-light で内側を戻す） */
   .selection-dark ::selection,
   .selection-dark::selection {
-    background-color: #c8daaa;
-    color: #141e0d;
+    background-color: theme("colors.wakaba");
+    color: theme("colors.matchaDarkest");
   }
 
   .selection-light ::selection,
   .selection-light::selection {
-    background-color: #2c3820;
-    color: #faf6ec;
+    background-color: theme("colors.matchaDark");
+    color: theme("colors.washiLight");
   }
 }
 
@@ -85,8 +85,8 @@
 
 /* デジタル庁デザインシステム（DADS）準拠フォーカスインジケーター */
 .dads-focus:focus-visible {
-  outline: 4px solid #000000;
+  outline: 4px solid theme("colors.black");
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px #ffd43d;
+  box-shadow: 0 0 0 2px theme("colors.dadsFocusYellow");
   border-radius: 8px;
 }

@@ -61,10 +61,10 @@ const filteredItems = computed(() =>
 );
 
 const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
-  ゲーム実況: "border-[#A83832]",
-  ご当地活動: "border-[#6B4890]",
-  ボードゲーム: "border-[#9A7420]",
-  その他: "border-[#2C3820]",
+  ゲーム実況: "border-vermilionDot",
+  ご当地活動: "border-purpleDot",
+  ボードゲーム: "border-goldDot",
+  その他: "border-matchaDark",
 };
 </script>
 
@@ -73,10 +73,10 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
     <!-- セクション見出し -->
     <div class="max-w-6xl mx-auto px-6">
       <div class="mb-8">
-        <p class="font-mono font-medium text-xs tracking-[0.12em] text-[#2C3820] mb-1">
+        <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
           NEWS
         </p>
-        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#2C3820]">
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-matchaDark">
           お知らせ・PR実績
         </h2>
       </div>
@@ -87,7 +87,7 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
     <!-- フィルタータブ（DADS タップ領域・フォーカス） -->
     <div
       class="sticky top-20 z-10 py-4 mb-4 transition-all duration-300"
-      :class="isTabsSticky ? 'bg-[#DCE4D1]/80 backdrop-blur-sm' : 'bg-transparent'"
+      :class="isTabsSticky ? 'bg-matchaLight/80 backdrop-blur-sm' : 'bg-transparent'"
     >
       <div class="max-w-6xl mx-auto px-6">
         <div class="flex flex-wrap gap-2" role="group" aria-label="お知らせカテゴリー絞り込み">
@@ -99,8 +99,8 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
             class="min-h-[36px] px-4 py-2 text-xs font-mono font-bold rounded-[8px] border-2 transition-colors duration-150 cursor-pointer dads-focus tracking-[0.04em]"
             :class="
               activeTag === tag
-                ? 'bg-[#2C3820] text-[#FAF6EC] border-[#2C3820]'
-                : 'bg-[#FAF6EC]/80 text-[#2C3820] border-[#879A6B] hover:bg-[#FAF6EC]'
+                ? 'bg-matchaDark text-washiLight border-matchaDark'
+                : 'bg-washiLight/80 text-matchaDark border-matcha hover:bg-washiLight'
             "
             @click="selectTag(tag)"
           >
@@ -112,14 +112,14 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
 
     <div class="max-w-6xl mx-auto px-6">
         <!-- タイムライン -->
-        <ul class="border-l-2 border-[#879A6B]/60 ml-2 space-y-6">
+        <ul class="border-l-2 border-matcha/60 ml-2 space-y-6">
           <li
             v-for="item in filteredItems"
             :key="`${item.date}-${item.title}`"
             class="relative pl-6"
           >
             <span
-              class="absolute -left-[6px] top-1.5 w-2.5 h-2.5 bg-[#DCE4D1] border-2"
+              class="absolute -left-[6px] top-1.5 w-2.5 h-2.5 bg-matchaLight border-2"
               :class="DOT_BORDER_CLASS[item.tag]"
               aria-hidden="true"
             />
@@ -134,13 +134,13 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
                   {{ item.tag }}
                 </UiChipLabel>
 
-                <time class="text-xs font-mono tabular-nums text-[#4A5A3A]">
+                <time class="text-xs font-mono tabular-nums text-matchaText">
                   {{ item.date }}
                 </time>
               </div>
 
               <div>
-                <p class="font-serif font-bold text-base text-[#2C3820] leading-snug">
+                <p class="font-serif font-bold text-base text-matchaDark leading-snug">
                   <a
                     v-if="item.href"
                     :href="item.href"
@@ -152,7 +152,7 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
                   </a>
                   <span v-else>{{ item.title }}</span>
                 </p>
-                <p class="text-sm text-[#4A5A3A] mt-1 leading-relaxed">
+                <p class="text-sm text-matchaText mt-1 leading-relaxed">
                   {{ item.detail }}
                 </p>
               </div>

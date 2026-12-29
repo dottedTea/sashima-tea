@@ -94,15 +94,15 @@ const closeModal = () => {
     <div class="space-y-16 md:space-y-20">
       <section>
         <div class="mb-6">
-          <p class="font-mono font-medium text-xs tracking-[0.12em] text-[#2C3820] mb-1">
+          <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
             ABOUT
           </p>
-          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#2C3820]">
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-matchaDark">
             イバモンとは？
           </h2>
         </div>
-        <div class="space-y-4 text-sm sm:text-base leading-[1.8] text-[#4A5A3A]">
-          <p>茨城県公認を目指すVTuber「茶芝間ティー」がお送りする、茨城に関連するモンスターしか仲間にできないRPG企画。</p>
+        <div class="space-y-4 text-sm sm:text-base leading-[1.8] text-matchaText">
+          <p>いばらき観光マイスターのVTuber「茶芝間ティー」がお送りする、茨城に関連するモンスターしか仲間にできないRPG企画。</p>
           <p>例えば、チョウチンアンコウをモチーフにしたモンスターがいたとしたら、茨城発祥の伝統料理「アンコウ鍋」があるので捕まえられます。はい。要はいかに茨城に関するものにこじつけられるかが鍵です。</p>
           <p>モンスター収集系のゲームを中心に、週1の生配信でプレイしていきます（切り抜き横動画も上がるかも）。</p>
         </div>
@@ -111,10 +111,10 @@ const closeModal = () => {
       <!-- 第一弾 -->
       <section>
         <div class="mb-6">
-          <p class="font-mono font-medium text-xs tracking-[0.12em] text-[#2C3820] mb-1">
+          <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
             SERIES 01
           </p>
-          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#2C3820]">
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-matchaDark">
             第一弾：<br class="md:hidden" />
             <a
               :href="EXTERNAL_URL.OTODAMASTER"
@@ -124,16 +124,16 @@ const closeModal = () => {
             >絶対音感オトダマスター ↗</a>
           </h2>
         </div>
-        <p class="text-sm sm:text-base leading-[1.8] text-[#4A5A3A]">
+        <p class="text-sm sm:text-base leading-[1.8] text-matchaText">
           2007年にDSで発売された、音・言葉・リズムをマイクに入力し「オトダマ」を収集するPRG。私はポケモンにハマる前にこれにハマってました。続編出してくれないかなぁ。
         </p>
         <div class="mt-6 w-full max-w-2xl rounded-[8px] overflow-hidden shadow-sm">
           <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/videoseries?si=vQCB9KDCpZLrr1cI&amp;list=PLlIIRUvyBd94r14qp_3U38SG0iihNDya6" title="絶対音感オトダマスター 再生リスト（YouTube）" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <h3 class="flex items-center gap-2 font-serif font-bold text-lg sm:text-xl text-[#2C3820] mt-8 mb-4">
-          <span class="w-1 h-5 rounded-sm bg-[#6B4890] shrink-0" aria-hidden="true" />
+        <h3 class="flex items-center gap-2 font-serif font-bold text-lg sm:text-xl text-matchaDark mt-8 mb-4">
+          <span class="w-1 h-5 rounded-sm bg-purpleDot shrink-0" aria-hidden="true" />
           <span>仲間一覧</span>
-          <span class="font-mono text-xs font-normal text-[#4A5A3A]">（2025/09/08更新）</span>
+          <span class="font-mono text-xs font-normal text-matchaText">（2025/09/08更新）</span>
         </h3>
         <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
           <div v-for="({ nickname, src }) in OTODAMAS_MAIN" :key="nickname">
@@ -167,8 +167,8 @@ const closeModal = () => {
             </div>
           </div>
         </div>
-        <h3 class="flex items-center gap-2 font-serif font-bold text-base sm:text-lg text-[#2C3820] mt-6 mb-4">
-          <span class="w-1 h-4 rounded-sm bg-[#879A6B] shrink-0" aria-hidden="true" />
+        <h3 class="flex items-center gap-2 font-serif font-bold text-base sm:text-lg text-matchaDark mt-6 mb-4">
+          <span class="w-1 h-4 rounded-sm bg-matcha shrink-0" aria-hidden="true" />
           <span>控え</span>
         </h3>
         <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
@@ -208,10 +208,10 @@ const closeModal = () => {
       <!-- 第二弾 -->
       <section>
         <div class="mb-6">
-          <p class="font-mono font-medium text-xs tracking-[0.12em] text-[#2C3820] mb-1">
+          <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
             SERIES 02
           </p>
-          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#2C3820]">
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-matchaDark">
             第二弾：<br class="md:hidden" />
             <a
               :href="EXTERNAL_URL.POKEMON_ZA"
@@ -221,16 +221,16 @@ const closeModal = () => {
             >Pokémon LEGENDS Z-A ↗</a>
           </h2>
         </div>
-        <p class="text-sm sm:text-base leading-[1.8] text-[#4A5A3A]">
+        <p class="text-sm sm:text-base leading-[1.8] text-matchaText">
           ポケモンレジェンズの最新作です。新しいメガ進化がいっぱいいて嬉しいです。
         </p>
         <div class="mt-6 w-full max-w-2xl rounded-[8px] overflow-hidden shadow-sm">
           <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/videoseries?si=4CvyGfEhMa5o1b0D&amp;list=PLlIIRUvyBd97CsGwZ1bFNuwlPfxOSnfeo" title="Pokémon LEGENDS Z-A 再生リスト（YouTube）" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <h3 class="flex items-center gap-2 font-serif font-bold text-lg sm:text-xl text-[#2C3820] mt-8 mb-4">
-          <span class="w-1 h-5 rounded-sm bg-[#6B4890] shrink-0" aria-hidden="true" />
+        <h3 class="flex items-center gap-2 font-serif font-bold text-lg sm:text-xl text-matchaDark mt-8 mb-4">
+          <span class="w-1 h-5 rounded-sm bg-purpleDot shrink-0" aria-hidden="true" />
           <span>仲間一覧</span>
-          <span class="font-mono text-xs font-normal text-[#4A5A3A]">（2026/01/01更新）</span>
+          <span class="font-mono text-xs font-normal text-matchaText">（2026/01/01更新）</span>
         </h3>
         <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
           <div v-for="({ nickname, src }) in ZA_MAIN" :key="nickname">
@@ -264,8 +264,8 @@ const closeModal = () => {
             </div>
           </div>
         </div>
-        <h3 class="flex items-center gap-2 font-serif font-bold text-base sm:text-lg text-[#2C3820] mt-6 mb-4">
-          <span class="w-1 h-4 rounded-sm bg-[#879A6B] shrink-0" aria-hidden="true" />
+        <h3 class="flex items-center gap-2 font-serif font-bold text-base sm:text-lg text-matchaDark mt-6 mb-4">
+          <span class="w-1 h-4 rounded-sm bg-matcha shrink-0" aria-hidden="true" />
           <span>控え</span>
         </h3>
         <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
@@ -305,19 +305,19 @@ const closeModal = () => {
 
     <!-- ダイアログ -->
     <dialog
-      class="dialog rounded-[8px] bg-[#FAF6EC] text-[#2C3820] border-2 border-[#6B4890]/75 p-0 shadow-lg"
+      class="dialog rounded-[8px] bg-washiLight text-matchaDark border-2 border-purpleDot/75 p-0 shadow-lg"
       @click.self="closeModal"
     >
       <div v-if="modalTarget" class="w-[320px] sm:w-[400px] max-w-[calc(100vw-48px)] p-6">
         <div class="flex items-center justify-between gap-4 mb-6">
           <p>
             <span class="font-serif font-bold text-xl">{{ modalTarget.nickname }}</span>
-            <span class="text-sm text-[#4A5A3A]">（{{ modalTarget.name }}）</span>
+            <span class="text-sm text-matchaText">（{{ modalTarget.name }}）</span>
           </p>
           <button
             type="button"
             aria-label="閉じる"
-            class="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[#DCE4D1] dads-focus shrink-0"
+            class="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-matchaLight dads-focus shrink-0"
             @click="closeModal"
           >
             <GlobalIcon name="original:close" class="w-4 h-4" />
@@ -334,7 +334,7 @@ const closeModal = () => {
             decoding="async"
             class="w-[200px] h-[200px] mx-auto rounded-full"
           />
-          <p class="whitespace-pre-wrap mt-6 text-sm leading-[1.8] text-[#4A5A3A]">{{ modalTarget.description }}</p>
+          <p class="whitespace-pre-wrap mt-6 text-sm leading-[1.8] text-matchaText">{{ modalTarget.description }}</p>
         </div>
       </div>
     </dialog>

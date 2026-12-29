@@ -14,23 +14,20 @@ const SNS_LINKS = [
 
 <template>
   <section class="relative overflow-hidden">
-    <div
-      class="absolute inset-0 pointer-events-none"
-      style="background: radial-gradient(ellipse at 30% 60%, rgba(135,154,107,0.14) 0%, transparent 60%)"
-    />
+    <div class="hero-glow absolute inset-0 pointer-events-none" />
 
     <div class="relative z-10 max-w-6xl mx-auto px-6 pb-20 w-full grid grid-cols-1 lg:grid-cols-[440px_1fr] items-center gap-8 lg:gap-12">
       <!-- 左カラム：テキスト・CTA -->
       <div class="flex flex-col gap-8 order-2 lg:order-1">
         <div class="flex flex-col gap-4">
-          <div class="text-[#2C3820] tracking-wide">
+          <div class="text-matchaDark tracking-wide">
             <p class="font-mono font-medium text-xs tracking-[0.12em] mb-1">SASHIMA TEA</p>
             <h1 class="font-serif font-bold text-3xl sm:text-4xl">
               茶芝間ティー
             </h1>
           </div>
 
-          <p class="text-base sm:text-lg leading-[1.8] text-[#4A5A3A] font-medium">
+          <p class="text-base sm:text-lg leading-[1.8] text-matchaText font-medium">
             いばらき観光マイスターのVTuberです！<br />
             レトロ風ゲーム実況・茨城ご当地・ボードゲームの<br class="hidden md:inline" />3つの軸で活動しています。
           </p>
@@ -64,13 +61,12 @@ const SNS_LINKS = [
       <!-- 右カラム：立ち絵・深抹茶パネル -->
       <div class="flex justify-center lg:justify-end order-1 lg:order-2 relative lg:pt-6 -mx-6 lg:mx-0 lg:px-4">
         <div
-          class="absolute inset-0 lg:ml-20"
-          style="background: linear-gradient(160deg, #1E2A14 0%, #2C3820 100%); clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);"
+          class="hero-panel absolute inset-0 lg:ml-20"
           aria-hidden="true"
         />
 
         <p
-          class="absolute left-12 lg:right-6 top-10 select-none pointer-events-none leading-none font-serif font-bold text-[5.5rem] sm:text-[7rem] text-[#879A6B]/15"
+          class="absolute left-12 lg:right-6 top-10 select-none pointer-events-none leading-none font-serif font-bold text-[5.5rem] sm:text-[7rem] text-matcha/15"
           style="writing-mode: vertical-rl"
           aria-hidden="true"
         >
@@ -93,3 +89,22 @@ const SNS_LINKS = [
     </div>
   </section>
 </template>
+
+<style scoped>
+.hero-glow {
+  background: radial-gradient(
+    ellipse at 30% 60%,
+    theme("colors.matcha / 14%") 0%,
+    transparent 60%
+  );
+}
+
+.hero-panel {
+  background: linear-gradient(
+    160deg,
+    theme("colors.matchaDeep") 0%,
+    theme("colors.matchaDark") 100%
+  );
+  clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+</style>

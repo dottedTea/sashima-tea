@@ -109,13 +109,13 @@ onUnmounted(() => {
 <template>
   <main class="pt-12 pb-20 overflow-x-clip">
     <div class="max-w-6xl mx-auto px-6 mb-4">
-      <p class="font-mono font-medium text-xs tracking-[0.12em] text-[#2C3820] mb-1">
+      <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
         FAQ
       </p>
-      <h1 class="font-serif font-bold text-3xl sm:text-4xl text-[#2C3820]">
+      <h1 class="font-serif font-bold text-3xl sm:text-4xl text-matchaDark">
         よくある質問
       </h1>
-      <p class="mt-4 text-sm sm:text-base leading-[1.8] text-[#4A5A3A]">
+      <p class="mt-4 text-sm sm:text-base leading-[1.8] text-matchaText">
         茶芝間ティーのプロフィールや活動内容、お仕事のご依頼方法などに関するよくある質問をまとめています。
       </p>
     </div>
@@ -125,7 +125,7 @@ onUnmounted(() => {
     <div
       ref="tabsBarEl"
       class="sticky top-20 z-10 py-4 mb-8 transition-all duration-300"
-      :class="isTabsSticky ? 'bg-[#DCE4D1]/80 backdrop-blur-sm' : 'bg-transparent'"
+      :class="isTabsSticky ? 'bg-matchaLight/80 backdrop-blur-sm' : 'bg-transparent'"
     >
       <div class="max-w-6xl mx-auto px-6">
         <nav aria-label="カテゴリー一覧" class="flex flex-wrap gap-2">
@@ -133,7 +133,7 @@ onUnmounted(() => {
             v-for="(group, catIndex) in groupedFaq"
             :key="group.category"
             :href="`#faq-category-${catIndex}`"
-            class="min-h-[40px] px-4 py-2 rounded-[6px] bg-[#FAF6EC] border border-[#879A6B]/60 text-sm font-medium text-[#2C3820] hover:border-[#2C3820] transition-colors dads-focus inline-flex items-center"
+            class="min-h-[40px] px-4 py-2 rounded-[6px] bg-washiLight border border-matcha/60 text-sm font-medium text-matchaDark hover:border-matchaDark transition-colors dads-focus inline-flex items-center"
             @click.prevent="scrollToCategory(catIndex)"
           >
             {{ group.category }}
@@ -149,24 +149,24 @@ onUnmounted(() => {
         :key="group.category"
         class="scroll-mt-44 sm:scroll-mt-40"
       >
-        <h2 class="flex items-center gap-3 font-serif font-bold text-xl sm:text-2xl text-[#2C3820] mb-6">
+        <h2 class="flex items-center gap-3 font-serif font-bold text-xl sm:text-2xl text-matchaDark mb-6">
           <span
-            class="w-1 h-6 rounded-sm bg-[#2C3820] shrink-0"
+            class="w-1 h-6 rounded-sm bg-matchaDark shrink-0"
             aria-hidden="true"
           />
           <span>{{ group.category }}</span>
         </h2>
 
-        <div class="border-t border-[#879A6B]/60">
+        <div class="border-t border-matcha/60">
           <details
             v-for="item in group.items"
             :id="item.id"
             :key="item.id"
-            class="group border-b border-[#879A6B]/60 scroll-mt-44 sm:scroll-mt-40"
+            class="group border-b border-matcha/60 scroll-mt-44 sm:scroll-mt-40"
           >
-            <summary class="list-none cursor-pointer flex items-start gap-4 py-4 px-2 sm:px-4 rounded-[4px] hover:bg-[#FAF6EC]/60 transition-colors dads-focus">
+            <summary class="list-none cursor-pointer flex items-start gap-4 py-4 px-2 sm:px-4 rounded-[4px] hover:bg-washiLight/60 transition-colors dads-focus">
               <span
-                class="w-8 h-8 rounded-full border border-[#2C3820] bg-[#FAF6EC] text-[#2C3820] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[#2C3820] group-hover:text-[#FAF6EC]"
+                class="w-8 h-8 rounded-full border border-matchaDark bg-washiLight text-matchaDark flex items-center justify-center shrink-0 transition-colors group-hover:bg-matchaDark group-hover:text-washiLight"
                 aria-hidden="true"
               >
                 <svg
@@ -181,13 +181,13 @@ onUnmounted(() => {
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </span>
-              <h3 class="flex-1 min-w-0 pt-0.5 font-serif font-bold text-base sm:text-lg text-[#2C3820] leading-[1.6] [overflow-wrap:anywhere]">
+              <h3 class="flex-1 min-w-0 pt-0.5 font-serif font-bold text-base sm:text-lg text-matchaDark leading-[1.6] [overflow-wrap:anywhere]">
                 {{ item.question }}
               </h3>
             </summary>
 
             <div class="pl-14 pr-2 sm:pl-16 sm:pr-4 pb-6 pt-2 space-y-3">
-              <p class="text-sm sm:text-base leading-[1.8] text-[#4A5A3A] [overflow-wrap:anywhere]">
+              <p class="text-sm sm:text-base leading-[1.8] text-matchaText [overflow-wrap:anywhere]">
                 {{ item.answer }}
               </p>
               <template v-if="item.link">

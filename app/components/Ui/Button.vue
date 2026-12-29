@@ -41,24 +41,24 @@ const SIZE_CLASSES: Record<Size, string> = {
 const VARIANT_TONE_CLASSES: Record<Variant, Record<Tone, string>> = {
   solid: {
     primary:
-      "bg-[#2C3820] text-[#FAF6EC] border-2 border-[#2C3820] hover:bg-[#4B6633] hover:border-[#4B6633] hover:text-white hover:underline hover:underline-offset-4 active:bg-[#4B6633] active:border-[#4B6633] active:text-white active:underline active:underline-offset-4 disabled:bg-[#A8AEA0] disabled:border-[#A8AEA0] disabled:text-[#FAF6EC] disabled:hover:bg-[#A8AEA0] disabled:hover:border-[#A8AEA0] disabled:hover:text-[#FAF6EC] disabled:hover:no-underline disabled:active:bg-[#A8AEA0] disabled:active:border-[#A8AEA0] disabled:active:text-[#FAF6EC] disabled:active:no-underline disabled:cursor-not-allowed selection:bg-[#C8DAAA] selection:text-[#141E0D]",
+      "bg-matchaDark text-washiLight border-2 border-matchaDark hover:bg-matchaHover hover:border-matchaHover hover:text-white active:bg-matchaHover active:border-matchaHover active:text-white disabled:bg-matchaDisabled disabled:border-matchaDisabled disabled:text-washiLight disabled:hover:bg-matchaDisabled disabled:hover:border-matchaDisabled disabled:hover:text-washiLight disabled:active:bg-matchaDisabled disabled:active:border-matchaDisabled disabled:active:text-washiLight disabled:cursor-not-allowed selection:bg-wakaba selection:text-matchaDarkest",
     accent:
-      "bg-[#7A1F1F] text-white border-2 border-[#7A1F1F] hover:bg-[#5E1616] selection:bg-[#C8DAAA] selection:text-[#141E0D]",
+      "bg-vermilionDeep text-white border-2 border-vermilionDeep hover:bg-vermilionDarkest selection:bg-wakaba selection:text-matchaDarkest",
     light:
-      "bg-[#FAF6EC] text-[#2C3820] border-2 border-[#FAF6EC] hover:bg-white selection:bg-[#2C3820] selection:text-[#FAF6EC]",
+      "bg-washiLight text-matchaDark border-2 border-washiLight hover:bg-white selection:bg-matchaDark selection:text-washiLight",
   },
   outlined: {
     primary:
-      "bg-[#FAF6EC] text-[#2C3820] border-2 border-[#2C3820] hover:bg-[#DCE4D1] selection:bg-[#2C3820] selection:text-[#FAF6EC]",
+      "bg-washiLight text-matchaDark border-2 border-matchaDark hover:bg-matchaLight selection:bg-matchaDark selection:text-washiLight",
     accent:
-      "bg-[#FAF6EC] text-[#7A1F1F] border-2 border-[#7A1F1F] hover:bg-[#F0EAD6] selection:bg-[#2C3820] selection:text-[#FAF6EC]",
+      "bg-washiLight text-vermilionDeep border-2 border-vermilionDeep hover:bg-washi selection:bg-matchaDark selection:text-washiLight",
     light:
-      "bg-transparent text-[#FAF6EC] border-2 border-[#FAF6EC]/80 hover:bg-white/10",
+      "bg-transparent text-washiLight border-2 border-washiLight/80 hover:bg-white/10",
   },
   text: {
-    primary: "bg-transparent text-[#2C3820] hover:bg-[#879A6B]/20",
-    accent: "bg-transparent text-[#7A1F1F] hover:bg-[#FAF6EC]/60",
-    light: "bg-transparent text-[#FAF6EC] hover:bg-white/10",
+    primary: "bg-transparent text-matchaDark hover:bg-matcha/20",
+    accent: "bg-transparent text-vermilionDeep hover:bg-washiLight/60",
+    light: "bg-transparent text-washiLight hover:bg-white/10",
   },
 };
 

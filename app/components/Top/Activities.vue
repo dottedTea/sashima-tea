@@ -2,23 +2,23 @@
 import { ACTIVITIES, type ChipTone } from "@/constants";
 
 const ACCENT_BAR_CLASS: Record<ChipTone, string> = {
-  matcha: "bg-[#879A6B]",
-  vermilion: "bg-[#E06058]",
-  gold: "bg-[#DFB955]",
-  blue: "bg-[#5CA4E0]",
-  purple: "bg-[#9E7EC0]",
-  teal: "bg-[#4A9E7D]",
-  neutral: "bg-[#FAF6EC]",
+  matcha: "bg-matcha",
+  vermilion: "bg-vermilionAccent",
+  gold: "bg-goldAccent",
+  blue: "bg-blueAccent",
+  purple: "bg-purpleAccent",
+  teal: "bg-tealAccent",
+  neutral: "bg-washiLight",
 };
 
 const BORDER_CLASS: Record<ChipTone, string> = {
-  matcha: "border-[#879A6B]/80",
-  vermilion: "border-[#E06058]/80",
-  gold: "border-[#DFB955]/80",
-  blue: "border-[#5CA4E0]/80",
-  purple: "border-[#9E7EC0]/80",
-  teal: "border-[#4A9E7D]/80",
-  neutral: "border-[#FAF6EC]/40",
+  matcha: "border-matcha/80",
+  vermilion: "border-vermilionAccent/80",
+  gold: "border-goldAccent/80",
+  blue: "border-blueAccent/80",
+  purple: "border-purpleAccent/80",
+  teal: "border-tealAccent/80",
+  neutral: "border-washiLight/40",
 };
 
 const splitDescription = (
@@ -37,14 +37,14 @@ const splitDescription = (
 </script>
 
 <template>
-  <section id="activities" class="bg-[#2C3820] bg-[url('/images/sankuzushi.svg')] bg-repeat text-[#F0EAD6] py-20 selection-dark">
+  <section id="activities" class="bg-matchaDark bg-[url('/images/sankuzushi.svg')] bg-repeat text-washi py-20 selection-dark">
     <div class="max-w-6xl mx-auto px-6">
       <!-- セクション見出し -->
       <div class="mb-12">
-        <p class="font-mono font-medium text-xs tracking-[0.12em] text-[#C8DAAA] mb-1">
+        <p class="font-mono font-medium text-xs tracking-[0.12em] text-wakaba mb-1">
           ACTIVITIES
         </p>
-        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#F0EAD6]">
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-washi">
           3つの活動軸
         </h2>
       </div>
@@ -57,7 +57,7 @@ const splitDescription = (
           :accent-border="BORDER_CLASS[act.tone]"
         >
           <template #media>
-            <div class="relative h-44 bg-[#2C3820] overflow-hidden flex flex-col justify-end p-4">
+            <div class="relative h-44 bg-matchaDark overflow-hidden flex flex-col justify-end p-4">
               <GlobalImage
                 :src="act.image"
                 :alt="act.title"
@@ -69,7 +69,7 @@ const splitDescription = (
                 class="absolute inset-0 w-full h-full object-cover [image-rendering:pixelated]"
               />
               <div
-                class="absolute inset-0 bg-gradient-to-t from-[#1E2A14]/85 via-[#1E2A14]/25 to-transparent"
+                class="absolute inset-0 bg-gradient-to-t from-matchaDeep/85 via-matchaDeep/25 to-transparent"
                 aria-hidden="true"
               />
 
@@ -79,7 +79,7 @@ const splitDescription = (
                   :class="ACCENT_BAR_CLASS[act.tone]"
                   aria-hidden="true"
                 />
-                <h3 class="font-serif font-bold text-xl text-[#FAF6EC] leading-tight drop-shadow-sm">
+                <h3 class="font-serif font-bold text-xl text-washiLight leading-tight drop-shadow-sm">
                   {{ act.title }}
                 </h3>
               </div>

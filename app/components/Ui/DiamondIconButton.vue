@@ -21,7 +21,7 @@ const { href, label, target = "_blank" } = defineProps<Props>();
     class="group inline-flex items-center justify-center w-14 h-14 dads-focus rounded-[8px]"
   >
     <span
-      class="flex items-center justify-center w-9 h-9 rotate-45 rounded-[4px] bg-[#FAF6EC] border-2 border-[#2C3820]/40 shadow-sm transition-all duration-200 group-hover:border-[#2C3820] group-hover:bg-white group-hover:-translate-y-0.5 group-hover:shadow"
+      class="flex items-center justify-center w-9 h-9 rotate-45 rounded-[4px] bg-washiLight border-2 border-matchaDark/40 shadow-sm transition-all duration-200 group-hover:border-matchaDark group-hover:bg-white group-hover:-translate-y-0.5 group-hover:shadow"
     >
       <span class="-rotate-45 flex items-center justify-center">
         <slot />

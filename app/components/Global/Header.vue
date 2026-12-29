@@ -34,9 +34,9 @@ onUnmounted(() => {
     class="sticky top-0 z-header w-full transition-all duration-300"
     :class="
       isMenuOpen
-        ? 'bg-[#879A6B]'
+        ? 'bg-matcha'
         : isScrolled
-          ? 'bg-[#DCE4D1]/80 backdrop-blur-sm'
+          ? 'bg-matchaLight/80 backdrop-blur-sm'
           : 'bg-transparent'
     "
   >

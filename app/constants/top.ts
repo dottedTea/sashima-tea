@@ -106,6 +106,7 @@ export const NEWS_AND_ACHIEVEMENTS: ReadonlyArray<NewsAchievementItem> = [
     title: "三ツ矢フェス Faaast Penguin大会（三ツ矢フェス杯）優勝",
     detail:
       "三ツ矢フェス内で開催された『Faaast Penguin』大会に、チーム「爆走肉球ぺんぎんず」で出場し優勝しました",
+    href: "https://x.com/dottedtea/status/2091081114412789910?Ob=tv2Y3b0Hd2Oek0Y_BMM",
   },
   {
     tag: "ボードゲーム",

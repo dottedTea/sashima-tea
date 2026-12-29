@@ -23,22 +23,22 @@ const SIZE_CLASSES = {
 
 const COLOR_CLASSES: Record<"outlined" | "filled", Record<ChipTone, string>> = {
   outlined: {
-    matcha: "bg-[#FAF6EC] border-[#879A6B] text-[#2C3820]",
-    vermilion: "bg-[#FAF6EC] border-[#7A1F1F] text-[#7A1F1F]",
-    gold: "bg-[#FAF6EC] border-[#7A5B0B] text-[#5C450E]",
-    blue: "bg-[#FAF6EC] border-[#234B73] text-[#1C3D5E]",
-    purple: "bg-[#FAF6EC] border-[#5A3B78] text-[#452B5E]",
-    teal: "bg-[#FAF6EC] border-[#1F5943] text-[#174534]",
-    neutral: "bg-[#FAF6EC] border-[#2C3820] text-[#1E2A14]",
+    matcha: "bg-washiLight border-matcha text-matchaDark",
+    vermilion: "bg-washiLight border-vermilionDeep text-vermilionDeep",
+    gold: "bg-washiLight border-goldBorder text-goldDarkest",
+    blue: "bg-washiLight border-blueDeep text-blueDarkest",
+    purple: "bg-washiLight border-purpleDeep text-purpleDarkest",
+    teal: "bg-washiLight border-tealDeep text-tealDarkest",
+    neutral: "bg-washiLight border-matchaDark text-matchaDeep",
   },
   filled: {
-    matcha: "bg-[#2C3820] border-[#2C3820] text-[#FAF6EC]",
-    vermilion: "bg-[#7A1F1F] border-[#7A1F1F] text-white",
-    gold: "bg-[#C8A84B] border-[#C8A84B] text-[#141E0D]",
-    blue: "bg-[#234B73] border-[#234B73] text-white",
-    purple: "bg-[#5A3B78] border-[#5A3B78] text-white",
-    teal: "bg-[#1F5943] border-[#1F5943] text-white",
-    neutral: "bg-[#2C3820] border-[#2C3820] text-[#FAF6EC]",
+    matcha: "bg-matchaDark border-matchaDark text-washiLight",
+    vermilion: "bg-vermilionDeep border-vermilionDeep text-white",
+    gold: "bg-gold border-gold text-matchaDarkest",
+    blue: "bg-blueDeep border-blueDeep text-white",
+    purple: "bg-purpleDeep border-purpleDeep text-white",
+    teal: "bg-tealDeep border-tealDeep text-white",
+    neutral: "bg-matchaDark border-matchaDark text-washiLight",
   },
 };
 </script>

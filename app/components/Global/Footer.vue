@@ -10,20 +10,20 @@ const FOOTER_LINKS = [
 </script>
 
 <template>
-  <div class="bg-[#2C3820] text-[#F0EAD6] selection-dark">
+  <div class="bg-matchaDark text-washi selection-dark">
     <!-- お仕事のご依頼（Activitiesと同じ深抹茶＋三崩し背景） -->
     <section id="contact" class="bg-[url('/images/sankuzushi.svg')] bg-repeat py-20">
       <div class="max-w-6xl mx-auto px-6">
         <div class="mb-12">
-          <p class="font-mono font-medium text-xs tracking-[0.12em] text-[#C8DAAA] mb-1">
+          <p class="font-mono font-medium text-xs tracking-[0.12em] text-wakaba mb-1">
             CONTACT
           </p>
-          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#F0EAD6]">
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-washi">
             お仕事のご依頼
           </h2>
         </div>
 
-        <p class="leading-[1.8] text-sm sm:text-base text-[#F0EAD6]/85 mb-8">
+        <p class="leading-[1.8] text-sm sm:text-base text-washi/85 mb-8">
           観光PR・ゲームイベント・ボードゲーム関連など、幅広いコラボ・タイアップをお受けしています。<br />
           お問い合わせフォームまたは X の DM よりお気軽にご連絡ください。
         </p>
@@ -61,7 +61,7 @@ const FOOTER_LINKS = [
     </section>
 
     <!-- フッター -->
-    <footer class="border-t border-[#879A6B]/20">
+    <footer class="border-t border-matcha/20">
       <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col items-center gap-4">
         <nav
           aria-label="フッターナビゲーション"
@@ -71,12 +71,12 @@ const FOOTER_LINKS = [
             v-for="item in FOOTER_LINKS"
             :key="item.href"
             :to="item.href"
-            class="text-xs text-[#F0EAD6]/75 hover:text-[#F0EAD6] hover:underline underline-offset-4 transition-colors dads-focus rounded"
+            class="text-xs text-washi/75 hover:text-washi hover:underline underline-offset-4 transition-colors dads-focus rounded"
           >
             {{ item.label }}
           </NuxtLink>
         </nav>
-        <p class="text-xs font-mono text-[#F0EAD6]/60 text-center">
+        <p class="text-xs font-mono text-washi/60 text-center">
           © 2025 - {{ new Date().getFullYear() }} 茶芝間ティー
         </p>
       </div>

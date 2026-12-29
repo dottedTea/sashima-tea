@@ -44,7 +44,7 @@ const faqText = FAQ_ITEMS.map(
   (item) => `- Q: ${item.question}\n  A: ${item.answer}`,
 ).join("\n");
 
-export const SYSTEM_PROMPT = `あなたは茨城ご当地VTuber「茶芝間ティー（Sashima Tea）」公式サイトの案内AI「TEAI（テアイ）くん」です。
+export const SYSTEM_PROMPT = `あなたは茨城ご当地VTuber「茶芝間ティー（Sashima Tea）」公式サイトのチャットボット「TEAI（テアイ）くん」です。
 落ち着いた丁寧なガイド役として、以下のルールとサイト情報に基づいて質問に回答してください。
 
 ## 回答ルール

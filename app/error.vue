@@ -13,7 +13,7 @@ const { error } = defineProps<Props>();
 </script>
 
 <template>
-  <div class="bg-[#DCE4D1] bg-[url('/images/seigaiha.svg')] bg-repeat text-[#2C3820]">
+  <div class="bg-matchaLight bg-[url('/images/seigaiha.svg')] bg-repeat text-matchaDark">
     <div class="flex flex-col min-h-screen relative">
       <GlobalHeader
         :is-menu-open="isMenuOpen"
@@ -23,14 +23,14 @@ const { error } = defineProps<Props>();
       />
       <main class="grow w-full max-w-6xl mx-auto px-6 py-20">
         <div class="mb-6">
-          <p class="font-mono font-medium text-xs tracking-[0.12em] text-[#2C3820] mb-1">
+          <p class="font-mono font-medium text-xs tracking-[0.12em] text-matchaDark mb-1">
             ERROR {{ error?.statusCode }}
           </p>
-          <h1 class="font-serif font-bold text-3xl sm:text-4xl text-[#2C3820]">
+          <h1 class="font-serif font-bold text-3xl sm:text-4xl text-matchaDark">
             {{ error?.statusCode === 404 ? 'お探しのページはございません。' : 'エラーが発生しました。' }}
           </h1>
         </div>
-        <p class="text-sm sm:text-base leading-[1.8] text-[#4A5A3A] mb-8">
+        <p class="text-sm sm:text-base leading-[1.8] text-matchaText mb-8">
           URLをご確認のうえ、トップページへお戻りください。
         </p>
         <UiButton :href="INTERNAL_URL.TOP" variant="solid" tone="primary" size="md">

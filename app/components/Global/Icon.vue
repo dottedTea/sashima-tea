@@ -1,17 +1,10 @@
 <script setup lang="ts">
+// SVG の stroke/fill 書き換え用プリセット（外部ブランドカラー等のため Tailwind トークンとは別管理）
 const ICON_COLORS: Record<string, string> = {
   black: "#000000",
   white: "#ffffff",
-  brown: "#a09b65",
-  green: "#4b7121",
-  orange: "#ff9933",
   x: "#0F1419",
   youtube: "#ff0033",
-  red: "#CA5937",
-  purple: "#956996",
-  darkBrown: "#5C4843",
-  matchaDark: "#2C3820",
-  washiLight: "#FAF6EC",
 };
 
 type Props = {
