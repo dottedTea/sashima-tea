@@ -52,3 +52,4 @@
   - API キー・トークン・シークレット・認証情報・`.env` / `workers/chat-proxy/.dev.vars` 等を絶対にコミット・ハードコード・ログ出力・チャット出力しないでください（環境変数や Cloudflare Workers Secrets / GitHub Actions Secrets 経由で管理すること）。
   - XSS・プロンプトインジェクション・CSP 緩和（`'unsafe-inline'` の安易な許可等）・オープンリダイレクト・依存パッケージの脆弱性にも注意してください。
 - **画像形式**: ギャラリー用画像（`app/constants/gallery.ts` 参照分）は元ファイル形式を維持し、それ以外のラスター画像は WebP 形式を使用してください。
+- **画像の学習利用禁止**: `public/images/gallery/retro.png` をはじめ、本サイトで使用している画像は一切 AI の学習や画像生成の参照入力に使用しないでください。

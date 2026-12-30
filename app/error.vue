@@ -21,21 +21,35 @@ const { error } = defineProps<Props>();
         @closeMenu="isMenuOpen = false"
         class="sticky top-0 z-header"
       />
-      <main class="grow w-full max-w-6xl mx-auto px-6 py-20">
-        <div class="mb-6">
-          <h1 class="font-serif font-bold text-3xl sm:text-4xl text-matchaDark">
-            {{ error?.statusCode === 404 ? 'お探しのページはございません。' : 'エラーが発生しました。' }}
-          </h1>
-          <p v-if="error?.statusCode" class="mt-2 font-mono text-sm text-matchaText">
-            エラーコード：{{ error.statusCode }}
-          </p>
+      <main class="grow w-full max-w-6xl mx-auto px-6 py-12 sm:py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <h1 class="font-serif font-bold text-2xl sm:text-3xl text-matchaDark">
+              {{ error?.statusCode === 404 ? 'お探しのページはございません。' : 'エラーが発生しました。' }}
+            </h1>
+            <p v-if="error?.statusCode" class="mt-1 font-mono text-sm text-matchaText">
+              エラーコード：{{ error.statusCode }}
+            </p>
+            <p class="mt-2 text-sm leading-[1.7] text-matchaText">
+              URLをご確認のうえ、トップページへお戻りください。
+              <span v-if="error?.statusCode === 404">
+                ついでに下の茨城ローグライク「らきさばいばー」で遊んでいってください。
+              </span>
+            </p>
+          </div>
+          <UiButton :href="INTERNAL_URL.TOP" variant="solid" tone="primary" size="md" class="shrink-0">
+            TOPに戻る
+          </UiButton>
         </div>
-        <p class="text-sm sm:text-base leading-[1.8] text-matchaText mb-8">
-          URLをご確認のうえ、トップページへお戻りください。
-        </p>
-        <UiButton :href="INTERNAL_URL.TOP" variant="solid" tone="primary" size="md">
-          TOPに戻る
-        </UiButton>
+
+        <ClientOnly v-if="error?.statusCode === 404">
+          <GameCanvas />
+          <template #fallback>
+            <div class="w-full h-[70vh] min-h-[500px] max-h-[720px] rounded-[8px] border-2 border-matchaDark bg-matchaDarkest flex items-center justify-center text-washi">
+              <p class="font-serif font-bold text-base">らきさばいばーを読み込み中...</p>
+            </div>
+          </template>
+        </ClientOnly>
       </main>
       <LazyGlobalFooter :hydrate-on-visible="{ rootMargin: '200px' }" />
 
