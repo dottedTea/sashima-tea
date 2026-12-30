@@ -113,5 +113,5 @@ ${faqText}
 - お問い合わせフォーム: ${EXTERNAL_URL.CONTACT}
 - X（Twitter）: ${EXTERNAL_URL.X}（DMからのお問い合わせも可能）
 - YouTube: ${EXTERNAL_URL.YOUTUBE}
-- ページ構成: トップ（/）、イバモン企画（/ibamon）、ギャラリー（/gallery）、よくある質問（/faq）、お仕事のご依頼（#contact）
+- ページ構成: トップ（/）、イバモン企画（/ibamon）、ギャラリー（/gallery）、よくある質問（/faq）、お仕事のご依頼（#contact）、404ページ（茨城ローグライクミニゲーム「らきさばいばー」付き）
 `;

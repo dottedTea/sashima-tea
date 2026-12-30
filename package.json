@@ -20,8 +20,11 @@
     "@nuxt/icon": "^2.6.5",
     "@nuxt/image": "^2.2.1",
     "@nuxtjs/tailwindcss": "^6.14.0",
+    "@pinia/nuxt": "^1.0.4",
     "nuxt": "^4.7.1",
     "nuxt-security": "^2.7.0",
+    "pinia": "^4.1.1",
+    "pixi.js": "^8.24.0",
     "vue": "latest",
     "vue-easy-lightbox": "^1.19.0",
     "vue-router": "latest"

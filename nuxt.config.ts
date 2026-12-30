@@ -106,6 +106,7 @@ export default defineNuxtConfig({
     "@nuxt/icon",
     "@nuxt/image",
     "nuxt-security",
+    "@pinia/nuxt",
   ],
   fonts: {
     defaults: {
@@ -154,6 +155,7 @@ export default defineNuxtConfig({
           "'unsafe-hashes'",
           "'sha256-bwK6T5wZVTANitXbrTsel7kl/PyCjCd/Dq5Qoz3imjM='",
         ],
+        "img-src": ["'self'", "data:", "blob:"],
         "connect-src": [
           "'self'",
           "https://*.workers.dev",
