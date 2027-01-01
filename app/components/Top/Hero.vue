@@ -56,7 +56,7 @@ import { SNS_LINKS } from "@/constants";
         />
 
         <p
-          class="absolute left-12 lg:right-6 top-10 select-none pointer-events-none leading-none font-serif font-bold text-[5.5rem] sm:text-[7rem] text-matcha/15"
+          class="absolute left-16 top-8 lg:right-12 lg:top-12 select-none pointer-events-none leading-none font-serif font-bold text-[5.5rem] sm:text-[7rem] text-matcha/15"
           style="writing-mode: vertical-rl"
           aria-hidden="true"
         >
@@ -72,7 +72,7 @@ import { SNS_LINKS } from "@/constants";
             fit="inside"
             :preload="{ fetchPriority: 'high' }"
             fetchpriority="high"
-            class="w-auto h-full object-cover"
+            class="w-full object-cover"
           />
         </div>
       </div>
