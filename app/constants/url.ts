@@ -26,6 +26,8 @@ export const EXTERNAL_URL = {
   X: "https://x.com/dottedTea",
   /** YouTube */
   YOUTUBE: "https://www.youtube.com/@dottedTea",
+  /** さしまっぷ（茨城県の観光スポット紹介マップ） */
+  SASHIMAP: "https://sashimap.dottedtea.me/",
   /** ウェブデザイン技能検定 */
   WEB_DESIGN_SKILL: "https://www.webdesign.gr.jp/",
   /** 応用情報技術者試験 */

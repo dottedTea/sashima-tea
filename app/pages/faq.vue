@@ -4,7 +4,7 @@ import { getScrollBehavior } from "@/utils";
 
 const pageTitle = "よくある質問 | 茶芝間ティー";
 const pageDescription =
-  "茨城ご当地VTuber「茶芝間ティー（さしまてぃー）」のプロフィール・活動内容・イバモン企画・保有資格・お仕事のご依頼方法などに関するよくある質問（FAQ）をまとめています。";
+  "茨城ご当地VTuber「茶芝間ティー（さしまてぃー）」のプロフィール・活動内容・イバモン企画・さしまっぷ・保有資格・お仕事のご依頼方法などに関するよくある質問（FAQ）をまとめています。";
 const pageUrl = `${SITE_URL}${INTERNAL_URL.FAQ}`;
 
 useSeoMeta({

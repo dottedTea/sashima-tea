@@ -49,7 +49,7 @@ export const FAQ_ITEMS: ReadonlyArray<FaqItem> = [
     answer:
       "HIS主催「#旅してみた 第2回VTuber旅動画コンテスト（HISバスツアー編）」で大洗のVLOGが準グランプリを受賞したほか、ご当地VTuberまつり2026 in 沼津への出演、ゲームマーケット2026秋 ゲーム制作者支援 動画サポーター、BGBE2026 公式Vアンバサダー、エレナイJAPANアンバサダー、東京ゲームショウ2025での動画放映・名刺配布など、観光PR・ゲーム・ボードゲームの各分野で活動実績があります。",
     link: {
-      label: "お知らせ・PR実績一覧を見る",
+      label: "活動実績一覧を見る",
       href: "/#news",
     },
   },
@@ -79,6 +79,18 @@ export const FAQ_ITEMS: ReadonlyArray<FaqItem> = [
     link: {
       label: "イバモン企画ページを見る",
       href: INTERNAL_URL.IBAMON,
+    },
+  },
+  {
+    id: "sashimap",
+    category: "活動・企画",
+    question: "「さしまっぷ」とは何ですか？",
+    answer:
+      "いばらき観光マイスターの茶芝間ティーが動画で紹介した茨城県の観光スポットやグルメを地図上で探せるオリジナルマップです。地図上のピンをクリックするとスポットの概要や住所、紹介動画をその場で確認でき、スポット・グルメ・アクティビティ・イベントの4種別で絞り込むこともできます。",
+    link: {
+      label: "さしまっぷを見る",
+      href: EXTERNAL_URL.SASHIMAP,
+      external: true,
     },
   },
   {

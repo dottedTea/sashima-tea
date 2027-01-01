@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import { INTERNAL_URL } from "@/constants";
+import { EXTERNAL_URL, INTERNAL_URL } from "@/constants";
 import { disableScroll, enableScroll, getScrollBehavior } from "@/utils";
 
 /** メニュー一覧 */
-const HEADER_NAVIGATION = [
+const HEADER_NAVIGATION: ReadonlyArray<{
+  label: string;
+  href: string;
+  external?: boolean;
+}> = [
   {
     label: "3つの活動軸",
     href: INTERNAL_URL.ACTIVITIES,
@@ -11,6 +15,11 @@ const HEADER_NAVIGATION = [
   {
     label: "イバモン企画",
     href: INTERNAL_URL.IBAMON,
+  },
+  {
+    label: "さしまっぷ",
+    href: EXTERNAL_URL.SASHIMAP,
+    external: true,
   },
   {
     label: "ギャラリー",
@@ -24,7 +33,7 @@ const HEADER_NAVIGATION = [
     label: "お問い合わせ",
     href: "#contact",
   },
-] as const;
+];
 
 const emits = defineEmits<(event: "closeMenu") => void>();
 const route = useRoute();
@@ -33,6 +42,11 @@ let reducedMotionQuery: MediaQueryList | null = null;
 
 const updateReducedMotion = (event: MediaQueryList | MediaQueryListEvent) => {
   prefersReducedMotion.value = event.matches;
+};
+
+const handleExternalNavClick = () => {
+  enableScroll();
+  emits("closeMenu");
 };
 
 const handleNavClick = async (event: MouseEvent, href: string) => {
@@ -109,10 +123,30 @@ onUnmounted(() => {
           <div class="grid grid-cols-1 md:grid-cols-[320px_1fr] lg:grid-cols-[400px_1fr] md:grid-rows-[auto_auto] gap-6 md:gap-x-8 md:gap-y-6 items-start">
             <nav aria-label="メニュー" class="md:col-start-1 md:row-start-1">
               <ul class="grid grid-cols-1 gap-4">
-                <li v-for="{ label, href } in HEADER_NAVIGATION" :key="label">
+                <li v-for="{ label, href, external } in HEADER_NAVIGATION" :key="label">
+                  <a
+                    v-if="external"
+                    :href="href"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex items-center justify-between gap-4 min-h-[44px] px-6 py-4 rounded-[8px] bg-matchaDark/50 border border-washiLight/25 text-washiLight transition-[background-color,border-color] duration-200 hover:bg-matchaDark/80 hover:border-washiLight/60 dads-focus"
+                    @click="handleExternalNavClick"
+                  >
+                    <span class="font-serif font-bold text-base sm:text-lg text-washiLight leading-snug min-w-0">
+                      {{ label }}
+                    </span>
+                    <span
+                      class="font-mono text-base text-washiLight/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0 group-hover:text-washiLight shrink-0"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </span>
+                    <span class="sr-only">（新しいタブで開く）</span>
+                  </a>
                   <NuxtLink
+                    v-else
                     :to="href"
-                    class="group flex items-center justify-between gap-4 px-6 py-4 rounded-[8px] bg-matchaDark/50 border border-washiLight/25 text-washiLight transition-[background-color,border-color] duration-200 hover:bg-matchaDark/80 hover:border-washiLight/60 dads-focus"
+                    class="group flex items-center justify-between gap-4 min-h-[44px] px-6 py-4 rounded-[8px] bg-matchaDark/50 border border-washiLight/25 text-washiLight transition-[background-color,border-color] duration-200 hover:bg-matchaDark/80 hover:border-washiLight/60 dads-focus"
                     @click="handleNavClick($event, href)"
                   >
                     <span class="font-serif font-bold text-base sm:text-lg text-washiLight leading-snug min-w-0">
