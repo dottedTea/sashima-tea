@@ -36,7 +36,7 @@ onUnmounted(() => {
       isMenuOpen
         ? 'bg-matcha'
         : isScrolled
-          ? 'bg-matchaLight/80 backdrop-blur-sm'
+          ? 'bg-matchaLight/95 backdrop-blur-sm'
           : 'bg-transparent'
     "
   >
@@ -60,6 +60,7 @@ onUnmounted(() => {
         type="button"
         class="relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 dads-focus"
         :aria-expanded="isMenuOpen"
+        aria-controls="hamburger-menu"
         @click="emits('toggleMenu')"
       >
         <GlobalImage

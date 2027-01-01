@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   EXTERNAL_URL,
+  type IbamonMember,
   INTERNAL_URL,
   OTODAMAS_MAIN,
   OTODAMAS_SUB,
@@ -8,6 +9,7 @@ import {
   ZA_MAIN,
   ZA_SUB,
 } from "@/constants";
+import { disableScroll, enableScroll } from "@/utils";
 
 const pageTitle = "イバモン企画 | 茶芝間ティー";
 const pageDescription =
@@ -53,19 +55,12 @@ useHead({
   ],
 });
 
-const modalTarget = ref();
+const modalTarget = ref<IbamonMember | undefined>();
 const dialogEl = ref<HTMLDialogElement | null>(null);
 
-const openModal = (clickedNickname: string) => {
-  const target = [
-    ...OTODAMAS_MAIN,
-    ...OTODAMAS_SUB,
-    ...ZA_MAIN,
-    ...ZA_SUB,
-  ].find(({ nickname }) => nickname === clickedNickname);
-  modalTarget.value = target;
-
-  document.documentElement.style.overflow = "hidden";
+const openModal = (member: IbamonMember) => {
+  modalTarget.value = member;
+  disableScroll();
   dialogEl.value?.showModal();
 };
 
@@ -74,11 +69,11 @@ const closeModal = () => {
 };
 
 const handleDialogClose = () => {
-  document.documentElement.style.overflow = "";
+  enableScroll();
 };
 
 onUnmounted(() => {
-  document.documentElement.style.overflow = "";
+  enableScroll();
 });
 </script>
 
@@ -135,74 +130,12 @@ onUnmounted(() => {
           <span>仲間一覧</span>
           <span class="font-mono text-xs font-normal text-matchaText">（2025/09/08更新）</span>
         </h3>
-        <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
-          <div v-for="({ nickname, src }) in OTODAMAS_MAIN" :key="nickname">
-            <button
-              v-if="src"
-              type="button"
-              class="block w-full rounded-full overflow-hidden dads-focus cursor-pointer transition-transform duration-200 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
-              @click="openModal(nickname)"
-            >
-              <GlobalImage
-                :src="src"
-                :alt="nickname"
-                width="200"
-                height="200"
-                fit="inside"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full"
-              />
-            </button>
-            <div v-else class="opacity-50">
-              <GlobalImage
-                src="/images/silhouette.webp"
-                :alt="nickname"
-                width="200"
-                height="200"
-                fit="inside"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
+        <IbamonMonsterGrid :members="OTODAMAS_MAIN" @select="openModal" />
         <h3 class="flex items-center gap-2.5 font-serif font-bold text-base sm:text-lg text-matchaDark mt-6 mb-4">
           <span class="w-2 h-2 rotate-45 rounded-[1px] bg-matcha shrink-0" aria-hidden="true" />
           <span>控え</span>
         </h3>
-        <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
-          <div v-for="({ nickname, src }) in OTODAMAS_SUB" :key="nickname">
-            <button
-              v-if="src"
-              type="button"
-              class="block w-full rounded-full overflow-hidden dads-focus cursor-pointer transition-transform duration-200 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
-              @click="openModal(nickname)"
-            >
-              <GlobalImage
-                :src="src"
-                :alt="nickname"
-                width="200"
-                height="200"
-                fit="inside"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full"
-              />
-            </button>
-            <div v-else class="opacity-50">
-              <GlobalImage
-                src="/images/silhouette.webp"
-                :alt="nickname"
-                width="200"
-                height="200"
-                fit="inside"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
+        <IbamonMonsterGrid :members="OTODAMAS_SUB" @select="openModal" />
       </section>
 
       <!-- 第二弾 -->
@@ -229,74 +162,12 @@ onUnmounted(() => {
           <span>仲間一覧</span>
           <span class="font-mono text-xs font-normal text-matchaText">（2026/01/01更新）</span>
         </h3>
-        <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
-          <div v-for="({ nickname, src }) in ZA_MAIN" :key="nickname">
-            <button
-              v-if="src"
-              type="button"
-              class="block w-full rounded-full overflow-hidden dads-focus cursor-pointer transition-transform duration-200 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
-              @click="openModal(nickname)"
-            >
-              <GlobalImage
-                :src="src"
-                :alt="nickname"
-                width="200"
-                height="200"
-                fit="inside"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full"
-              />
-            </button>
-            <div v-else class="opacity-50">
-              <GlobalImage
-                src="/images/silhouette.webp"
-                :alt="nickname"
-                width="200"
-                height="200"
-                fit="inside"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
+        <IbamonMonsterGrid :members="ZA_MAIN" @select="openModal" />
         <h3 class="flex items-center gap-2.5 font-serif font-bold text-base sm:text-lg text-matchaDark mt-6 mb-4">
           <span class="w-2 h-2 rotate-45 rounded-[1px] bg-matcha shrink-0" aria-hidden="true" />
           <span>控え</span>
         </h3>
-        <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
-          <div v-for="({ nickname, src }) in ZA_SUB" :key="nickname">
-            <button
-              v-if="src"
-              type="button"
-              class="block w-full rounded-full overflow-hidden dads-focus cursor-pointer transition-transform duration-200 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
-              @click="openModal(nickname)"
-            >
-              <GlobalImage
-                :src="src"
-                :alt="nickname"
-                width="200"
-                height="200"
-                fit="inside"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full"
-              />
-            </button>
-            <div v-else class="opacity-50">
-              <GlobalImage
-                src="/images/silhouette.webp"
-                :alt="nickname"
-                width="200"
-                height="200"
-                fit="inside"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
+        <IbamonMonsterGrid :members="ZA_SUB" @select="openModal" />
       </section>
 
       <!-- 関連コンテンツ -->
@@ -310,8 +181,8 @@ onUnmounted(() => {
               <GlobalImage
                 src="/images/sashimap.webp"
                 alt="さしまっぷ by 茶芝間ティー（茨城県の観光スポット紹介マップ）"
-                width="1280"
-                height="720"
+                width="368"
+                height="207"
                 fit="cover"
                 loading="lazy"
                 decoding="async"
@@ -360,7 +231,7 @@ onUnmounted(() => {
           <button
             type="button"
             aria-label="閉じる"
-            class="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-matchaLight dads-focus shrink-0"
+            class="w-11 h-11 flex items-center justify-center rounded-[6px] hover:bg-matchaLight dads-focus shrink-0"
             @click="closeModal"
           >
             <GlobalIcon name="original:close" class="w-4 h-4" />
@@ -386,12 +257,6 @@ onUnmounted(() => {
 
 <style scoped>
 .dialog::backdrop {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background-color: black;
-  opacity: 0.5;
+  background-color: rgb(0 0 0 / 0.5);
 }
 </style>

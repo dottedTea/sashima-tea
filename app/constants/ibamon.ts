@@ -1,5 +1,12 @@
+export type IbamonMember = {
+  nickname: string;
+  name: string;
+  description: string;
+  src: string;
+};
+
 /** 絶対音感オトダマスター */
-const OTODAMAS_MAIN = [
+const OTODAMAS_MAIN: ReadonlyArray<IbamonMember> = [
   {
     nickname: "ろっこく",
     name: "ロック",
@@ -44,7 +51,7 @@ const OTODAMAS_MAIN = [
   },
 ] as const;
 
-const OTODAMAS_SUB = [
+const OTODAMAS_SUB: ReadonlyArray<IbamonMember> = [
   {
     nickname: "しかお",
     name: "ナチューン",
@@ -75,7 +82,7 @@ const OTODAMAS_SUB = [
   },
 ] as const;
 
-const ZA_MAIN = [
+const ZA_MAIN: ReadonlyArray<IbamonMember> = [
   {
     nickname: "かがやき",
     name: "エンブオー",
@@ -120,7 +127,7 @@ const ZA_MAIN = [
   },
 ];
 
-const ZA_SUB = [
+const ZA_SUB: ReadonlyArray<IbamonMember> = [
   {
     nickname: "ムコナ",
     name: "ニャオニクス",

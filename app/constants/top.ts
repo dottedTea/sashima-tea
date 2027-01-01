@@ -97,7 +97,7 @@ export type NewsAchievementItem = {
   href?: string;
 };
 
-/** 活動実績タイムライン（news.json の実リンクと統合） */
+/** 活動実績タイムライン */
 export const NEWS_AND_ACHIEVEMENTS: ReadonlyArray<NewsAchievementItem> = [
   {
     tag: "ご当地活動",

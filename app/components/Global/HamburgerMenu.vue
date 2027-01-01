@@ -72,8 +72,15 @@ const handleNavClick = async (event: MouseEvent, href: string) => {
   }
 };
 
+const handleKeydown = (event: KeyboardEvent) => {
+  if (event.key === "Escape") {
+    emits("closeMenu");
+  }
+};
+
 onMounted(() => {
   disableScroll();
+  window.addEventListener("keydown", handleKeydown);
   if (typeof window !== "undefined" && window.matchMedia) {
     reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     updateReducedMotion(reducedMotionQuery);
@@ -83,13 +90,20 @@ onMounted(() => {
 
 onUnmounted(() => {
   enableScroll();
+  window.removeEventListener("keydown", handleKeydown);
   reducedMotionQuery?.removeEventListener("change", updateReducedMotion);
   reducedMotionQuery = null;
 });
 </script>
 
 <template>
-  <div class="w-full pointer-events-none">
+  <div
+    id="hamburger-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="サイトメニュー"
+    class="w-full pointer-events-none"
+  >
     <svg
       class="absolute w-0 h-0 pointer-events-none"
       aria-hidden="true"

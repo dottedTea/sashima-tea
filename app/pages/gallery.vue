@@ -78,6 +78,7 @@ const closeModal = () => {
         v-for="({ src, title }, index) in images"
         :key="index"
         type="button"
+        :aria-label="`${title.split('\n')[0]}を拡大表示`"
         class="group flex flex-col text-left rounded-[8px] overflow-hidden bg-washiLight border-2 border-matcha/60 shadow-sm transition-colors duration-200 hover:border-matchaDark dads-focus cursor-pointer"
         @click="openModal(index)"
       >
@@ -87,7 +88,7 @@ const closeModal = () => {
             :alt="title.split('\n')[0]"
             width="400"
             height="400"
-            fit="contain"
+            fit="inside"
             :loading="index < 3 ? 'eager' : 'lazy'"
             :fetchpriority="index === 0 ? 'high' : undefined"
             decoding="async"
