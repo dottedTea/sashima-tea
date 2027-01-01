@@ -117,6 +117,14 @@ export const NEWS_AND_ACHIEVEMENTS: ReadonlyArray<NewsAchievementItem> = [
   },
   {
     tag: "ゲーム実況",
+    date: "2026/09/09",
+    title: "サウザンズオブヒーローズ杯 上位入賞＆東京ゲームショウ2026掲載",
+    detail:
+      "サウザンズオブヒーローズ杯で上位入賞し、東京ゲームショウ2026にて掲載されました",
+    href: "https://x.com/HitProjectV/status/2097628331009257515?LW=q6t4pUCqI0ijGMT0Boc",
+  },
+  {
+    tag: "ゲーム実況",
     date: "2026/08/22",
     title: "三ツ矢フェス Faaast Penguin大会（三ツ矢フェス杯）優勝",
     detail:
