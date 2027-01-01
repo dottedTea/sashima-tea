@@ -48,14 +48,13 @@ export const ACTIVITIES: ReadonlyArray<{
     title: "茨城ご当地活動",
     tone: "purple",
     description:
-      "いばらき観光マイスターに認定された知識を使って、観光スポットやグルメなどを発信しています。「茨城に関連するモンスターしか仲間にできないRPG」など、ゲーム実況と絡めた企画も配信しています。茨城の隠れた魅力、ぜひ知ってほしいです！",
+      "いばらき観光マイスターに認定された知識を使って、観光スポットやグルメなどを発信しています。「茨城に関連するモンスターしか仲間にできないRPG」など、ゲーム実況と絡めた企画も配信しています。動画で紹介したスポットは「さしまっぷ」で地図から探せます！",
     descriptionLink: {
       text: "茨城に関連するモンスターしか仲間にできないRPG",
       href: INTERNAL_URL.IBAMON,
     },
-    cta: "茨城の企画を見る",
-    ctaHref:
-      "https://www.youtube.com/playlist?list=PLlIIRUvyBd96tt4ezAbXhYcDveEJ3ptbS",
+    cta: "さしまっぷを見る",
+    ctaHref: EXTERNAL_URL.SASHIMAP,
     image: "/images/activities/ibaraki.webp",
   },
   {
@@ -71,7 +70,7 @@ export const ACTIVITIES: ReadonlyArray<{
   },
 ];
 
-/** お知らせ・実績フィルタータグ */
+/** 活動実績フィルタータグ */
 export const NEWS_FILTER_TAGS = [
   "すべて",
   "ゲーム実況",
@@ -98,7 +97,7 @@ export type NewsAchievementItem = {
   href?: string;
 };
 
-/** お知らせ・PR実績タイムライン（news.json の実リンクと統合） */
+/** 活動実績タイムライン（news.json の実リンクと統合） */
 export const NEWS_AND_ACHIEVEMENTS: ReadonlyArray<NewsAchievementItem> = [
   {
     tag: "ご当地活動",
@@ -131,6 +130,14 @@ export const NEWS_AND_ACHIEVEMENTS: ReadonlyArray<NewsAchievementItem> = [
     detail:
       "ゲームマーケット公式の制作者支援動画サポーターとして、ボードゲームのルール解説や紹介・PR発信を担当しました",
     href: "https://gamemarket.jp/",
+  },
+  {
+    tag: "ご当地活動",
+    date: "2026/05/12",
+    title: "茨城県の観光スポット紹介マップ「さしまっぷ」公開",
+    detail:
+      "ご当地VTuberの日に合わせて、動画で紹介した茨城県の観光スポットやグルメを地図で探せるオリジナルマップを公開しました",
+    href: EXTERNAL_URL.SASHIMAP,
   },
   {
     tag: "ゲーム実況",

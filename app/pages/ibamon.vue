@@ -298,6 +298,49 @@ onUnmounted(() => {
           </div>
         </div>
       </section>
+
+      <!-- 関連コンテンツ -->
+      <section>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-matchaDark mb-6">
+          関連コンテンツ
+        </h2>
+        <article class="bg-washiLight border-2 border-matcha/80 rounded-[8px] shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-[280px_1fr] items-center selection-light">
+          <div class="md:pl-6 md:py-6">
+            <div class="aspect-video overflow-hidden md:rounded-[6px] bg-matchaLight/30">
+              <GlobalImage
+                src="/images/sashimap.webp"
+                alt="さしまっぷ by 茶芝間ティー（茨城県の観光スポット紹介マップ）"
+                width="1280"
+                height="720"
+                fit="cover"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+          <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <h3 class="font-serif font-bold text-lg sm:text-xl text-matchaDark">
+                さしまっぷ
+              </h3>
+              <p class="mt-2 text-sm leading-[1.8] text-matchaText">
+                イバモンの元ネタにもなる茨城県の観光スポットやグルメを、地図から探して紹介動画と一緒に巡れます。
+              </p>
+            </div>
+            <UiButton
+              :href="EXTERNAL_URL.SASHIMAP"
+              target="_blank"
+              variant="solid"
+              tone="primary"
+              size="md"
+              class="shrink-0"
+            >
+              さしまっぷを開く <span aria-hidden="true">↗</span>
+            </UiButton>
+          </div>
+        </article>
+      </section>
     </div>
 
     <!-- ダイアログ -->

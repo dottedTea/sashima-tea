@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  EXTERNAL_URL,
   NEWS_AND_ACHIEVEMENTS,
   NEWS_FILTER_TAGS,
   NEWS_TAG_TONE,
@@ -78,11 +79,52 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
   <section id="news" class="py-20">
     <!-- セクション見出し -->
     <div class="max-w-6xl mx-auto px-6">
-      <div class="mb-8">
+      <div class="mb-6">
         <h2 class="font-serif font-bold text-2xl sm:text-3xl text-matchaDark">
-          お知らせ・PR実績
+          活動実績
         </h2>
       </div>
+
+      <!-- さしまっぷ 横長カード -->
+      <article class="mb-4 bg-washiLight border-2 border-matcha/80 shadow-sm rounded-[8px] p-4 sm:p-5 grid grid-cols-1 md:grid-cols-[220px_1fr_auto] md:items-center gap-4 md:gap-6 selection-light">
+        <div class="aspect-video overflow-hidden rounded-[6px] bg-matchaLight/30">
+          <GlobalImage
+            src="/images/sashimap.webp"
+            alt="さしまっぷ by 茶芝間ティー（茨城県の観光スポット紹介マップ）"
+            width="1280"
+            height="720"
+            fit="cover"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="font-serif font-bold text-lg text-matchaDark leading-snug">
+              さしまっぷ
+            </h3>
+            <UiChipLabel variant="filled" tone="matcha" size="sm">
+              ピックアップ実績
+            </UiChipLabel>
+          </div>
+          <p class="mt-1.5 text-sm leading-relaxed text-matchaText">
+            動画で紹介した茨城県の観光スポットやグルメを地図で探せるオリジナルマップです。<span class="hidden lg:inline"><br />ピンをクリックするとスポットの概要や紹介動画をその場でチェックできます。</span>
+          </p>
+        </div>
+
+        <UiButton
+          :href="EXTERNAL_URL.SASHIMAP"
+          target="_blank"
+          variant="solid"
+          tone="primary"
+          size="md"
+          class="w-full md:w-auto shrink-0"
+        >
+          さしまっぷを開く <span aria-hidden="true">↗</span>
+        </UiButton>
+      </article>
     </div>
 
     <div ref="tabsSentinel" aria-hidden="true" />
@@ -93,7 +135,7 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
       :class="isTabsSticky ? 'bg-matchaLight/80 backdrop-blur-sm' : 'bg-transparent'"
     >
       <div class="max-w-6xl mx-auto px-6">
-        <div class="flex flex-wrap gap-2" role="group" aria-label="お知らせカテゴリー絞り込み">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="活動実績カテゴリー絞り込み">
           <button
             v-for="tag in NEWS_FILTER_TAGS"
             :key="tag"

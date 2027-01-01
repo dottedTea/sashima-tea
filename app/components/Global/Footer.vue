@@ -1,12 +1,17 @@
 <script setup lang="ts">
 import { EXTERNAL_URL, INTERNAL_URL } from "@/constants";
 
-const FOOTER_LINKS = [
+const FOOTER_LINKS: ReadonlyArray<{
+  label: string;
+  href: string;
+  external?: boolean;
+}> = [
   { label: "トップ", href: INTERNAL_URL.TOP },
   { label: "イバモン企画", href: INTERNAL_URL.IBAMON },
+  { label: "さしまっぷ", href: EXTERNAL_URL.SASHIMAP, external: true },
   { label: "ギャラリー", href: INTERNAL_URL.GALLERY },
   { label: "よくある質問", href: INTERNAL_URL.FAQ },
-] as const;
+];
 </script>
 
 <template>
@@ -64,14 +69,26 @@ const FOOTER_LINKS = [
           aria-label="フッターナビゲーション"
           class="flex flex-wrap justify-center gap-x-4 gap-y-0"
         >
-          <NuxtLink
-            v-for="item in FOOTER_LINKS"
-            :key="item.href"
-            :to="item.href"
-            class="inline-flex items-center min-h-[40px] py-2 px-1 text-xs text-washi/85 hover:text-washi hover:underline underline-offset-4 transition-colors dads-focus rounded"
-          >
-            {{ item.label }}
-          </NuxtLink>
+          <template v-for="item in FOOTER_LINKS" :key="item.href">
+            <a
+              v-if="item.external"
+              :href="item.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[40px] py-2 px-1 text-xs text-washi/85 hover:text-washi hover:underline underline-offset-4 transition-colors dads-focus rounded"
+            >
+              <span>{{ item.label }}</span>
+              <span aria-hidden="true">↗</span>
+              <span class="sr-only">（新しいタブで開く）</span>
+            </a>
+            <NuxtLink
+              v-else
+              :to="item.href"
+              class="inline-flex items-center min-h-[44px] sm:min-h-[40px] py-2 px-1 text-xs text-washi/85 hover:text-washi hover:underline underline-offset-4 transition-colors dads-focus rounded"
+            >
+              {{ item.label }}
+            </NuxtLink>
+          </template>
         </nav>
         <p class="text-xs font-mono text-washi/75 text-center">
           © 2025 - {{ new Date().getFullYear() }} 茶芝間ティー

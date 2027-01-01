@@ -9,6 +9,7 @@ const INITIAL_GREETING =
 
 const SUGGESTED_QUESTIONS = [
   "どんな活動をしているの？",
+  "さしまっぷって何？",
   "お問い合わせの方法は？",
   "納豆は好きですか？",
 ] as const;
@@ -144,7 +145,7 @@ const sendMessage = async (rawText?: string) => {
           v-for="question in SUGGESTED_QUESTIONS"
           :key="question"
           type="button"
-          class="min-h-[40px] px-3 py-2 text-xs font-medium rounded-[6px] bg-white border border-matcha text-matchaDark hover:bg-matchaLight/60 transition-colors cursor-pointer dads-focus"
+          class="min-h-[44px] sm:min-h-[40px] px-3 py-2 text-xs font-medium rounded-[6px] bg-white border border-matcha text-matchaDark hover:bg-matchaLight/60 transition-colors cursor-pointer dads-focus"
           @click="sendMessage(question)"
         >
           {{ question }}
