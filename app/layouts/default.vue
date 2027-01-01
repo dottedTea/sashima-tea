@@ -5,13 +5,19 @@ const isMenuOpen = ref<boolean>(false);
 
 <template>
   <div class="flex flex-col min-h-screen relative">
+    <a
+      href="#main-content"
+      class="fixed top-2 left-2 z-[300] px-4 py-3 rounded-[8px] bg-matchaDark text-washiLight font-bold text-sm whitespace-nowrap -translate-y-24 opacity-0 pointer-events-none transition-transform duration-150 focus:translate-y-0 focus:opacity-100 focus:pointer-events-auto motion-reduce:transition-none dads-focus"
+    >
+      メインコンテンツへスキップ
+    </a>
     <GlobalHeader
       :is-menu-open="isMenuOpen"
       @toggleMenu="isMenuOpen = !isMenuOpen"
       @closeMenu="isMenuOpen = false"
       class="sticky top-0 z-header"
     />
-    <div class="grow min-w-0">
+    <div id="main-content" tabindex="-1" class="grow min-w-0 focus:outline-none">
       <slot />
     </div>
     <LazyGlobalFooter :hydrate-on-visible="{ rootMargin: '200px' }" />

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { EXTERNAL_URL, INTERNAL_URL } from "@/constants";
 
+const currentYear = useState("copyright-year", () => new Date().getFullYear());
+
 const FOOTER_LINKS: ReadonlyArray<{
   label: string;
   href: string;
@@ -91,7 +93,7 @@ const FOOTER_LINKS: ReadonlyArray<{
           </template>
         </nav>
         <p class="text-xs font-mono text-washi/75 text-center">
-          © 2025 - {{ new Date().getFullYear() }} 茶芝間ティー
+          © 2025 - {{ currentYear }} 茶芝間ティー
         </p>
       </div>
     </footer>

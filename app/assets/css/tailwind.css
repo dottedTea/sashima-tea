@@ -85,10 +85,6 @@
   }
 }
 
-.max-w-container {
-  @apply max-w-[1200px] mx-auto;
-}
-
 /* デジタル庁デザインシステム（DADS）準拠フォーカスインジケーター */
 .dads-focus:focus-visible {
   outline: 4px solid theme("colors.black");

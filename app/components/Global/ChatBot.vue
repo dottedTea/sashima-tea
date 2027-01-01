@@ -108,7 +108,7 @@ const sendMessage = async (rawText?: string) => {
       <button
         v-if="hasConversation"
         type="button"
-        class="text-xs font-medium text-washi/80 hover:text-washiLight hover:underline underline-offset-4 dads-focus rounded px-2 py-1.5 shrink-0"
+        class="min-h-[44px] sm:min-h-[36px] text-xs font-medium text-washi/80 hover:text-washiLight hover:underline underline-offset-4 dads-focus rounded px-2 py-1.5 shrink-0"
         @click="resetChat"
       >
         リセット
@@ -184,12 +184,12 @@ const sendMessage = async (rawText?: string) => {
         maxlength="500"
         placeholder="質問を入力..."
         :disabled="isLoading"
-        class="flex-1 min-w-0 min-h-[40px] px-3 py-2 text-sm rounded-[6px] bg-white border border-matcha/70 text-matchaDark placeholder:text-matchaText/60 disabled:opacity-60 dads-focus"
+        class="flex-1 min-w-0 min-h-[44px] sm:min-h-[40px] px-3 py-2 text-sm rounded-[6px] bg-white border border-matcha/70 text-matchaDark placeholder:text-matchaText/60 disabled:opacity-60 dads-focus"
       />
       <button
         type="submit"
         :disabled="isLoading || !input.trim()"
-        class="min-h-[40px] px-4 py-2 text-sm font-bold rounded-[6px] bg-matchaDark border-2 border-matchaDark text-washiLight enabled:hover:bg-matchaHover enabled:hover:border-matchaHover enabled:hover:text-white enabled:active:bg-matchaHover enabled:active:border-matchaHover enabled:active:text-white disabled:bg-matchaDisabled disabled:border-matchaDisabled disabled:text-washiLight disabled:cursor-not-allowed transition-colors cursor-pointer dads-focus shrink-0 selection:bg-wakaba selection:text-matchaDarkest"
+        class="min-h-[44px] sm:min-h-[40px] px-4 py-2 text-sm font-bold rounded-[6px] bg-matchaDark border-2 border-matchaDark text-washiLight enabled:hover:bg-matchaHover enabled:hover:border-matchaHover enabled:hover:text-white enabled:active:bg-matchaHover enabled:active:border-matchaHover enabled:active:text-white disabled:bg-matchaDisabled disabled:border-matchaDisabled disabled:text-washiLight disabled:cursor-not-allowed transition-colors cursor-pointer dads-focus shrink-0 selection:bg-wakaba selection:text-matchaDarkest"
       >
         送信
       </button>

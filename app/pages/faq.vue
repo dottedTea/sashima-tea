@@ -70,11 +70,9 @@ const groupedFaq = computed(() =>
 );
 
 const HEADER_HEIGHT = 80;
-const tabsSentinel = ref<HTMLElement | null>(null);
+const { sentinelRef: tabsSentinel, isSticky: isTabsSticky } =
+  useStickySentinel(HEADER_HEIGHT);
 const tabsBarEl = ref<HTMLElement | null>(null);
-const isTabsSticky = ref<boolean>(false);
-
-let observer: IntersectionObserver | null = null;
 
 const scrollToCategory = (catIndex: number) => {
   const el = document.getElementById(`faq-category-${catIndex}`);
@@ -85,26 +83,6 @@ const scrollToCategory = (catIndex: number) => {
     behavior: getScrollBehavior(),
   });
 };
-
-onMounted(() => {
-  if (!tabsSentinel.value || typeof IntersectionObserver === "undefined") {
-    return;
-  }
-  observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry) return;
-      isTabsSticky.value =
-        !entry.isIntersecting && entry.boundingClientRect.top < HEADER_HEIGHT;
-    },
-    { rootMargin: `-${HEADER_HEIGHT}px 0px 0px 0px`, threshold: 0 },
-  );
-  observer.observe(tabsSentinel.value);
-});
-
-onUnmounted(() => {
-  observer?.disconnect();
-  observer = null;
-});
 </script>
 
 <template>
@@ -122,8 +100,8 @@ onUnmounted(() => {
 
     <div
       ref="tabsBarEl"
-      class="sticky top-20 z-10 py-4 mb-8 transition-[background-color,backdrop-filter] duration-300"
-      :class="isTabsSticky ? 'bg-matchaLight/80 backdrop-blur-sm' : 'bg-transparent'"
+      class="sticky top-20 z-10 py-4 mb-8 transition-[background-color,backdrop-filter,border-color] duration-300"
+      :class="isTabsSticky ? 'bg-matchaLight/95 backdrop-blur-sm border-b border-matcha/25' : 'bg-transparent'"
     >
       <div class="max-w-6xl mx-auto px-6">
         <nav aria-label="カテゴリー一覧" class="flex flex-wrap gap-2">
@@ -131,7 +109,7 @@ onUnmounted(() => {
             v-for="(group, catIndex) in groupedFaq"
             :key="group.category"
             :href="`#faq-category-${catIndex}`"
-            class="min-h-[40px] px-4 py-2 rounded-[6px] bg-washiLight border border-matcha/60 text-sm font-medium text-matchaDark hover:border-matchaDark transition-colors dads-focus inline-flex items-center"
+            class="min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-[6px] bg-washiLight border border-matcha/60 text-sm font-medium text-matchaDark hover:border-matchaDark transition-colors dads-focus inline-flex items-center"
             @click.prevent="scrollToCategory(catIndex)"
           >
             {{ group.category }}

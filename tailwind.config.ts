@@ -3,9 +3,6 @@ export default {
   content: ["./app/**/*.{vue,js,jsx,mjs,ts,tsx}"],
   theme: {
     extend: {
-      animation: {
-        wave: "spin 8s linear infinite",
-      },
       colors: {
         // 和紙・抹茶ベース
         washi: "#F0EAD6",
@@ -50,9 +47,6 @@ export default {
         sans: ["'Noto Sans JP'", "sans-serif"],
         serif: ["'Noto Serif JP'", "serif"],
         mono: ["'DM Mono'", "monospace"],
-      },
-      width: {
-        container: "1280px",
       },
       zIndex: {
         modal: 200,

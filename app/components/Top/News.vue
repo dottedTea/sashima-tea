@@ -17,10 +17,8 @@ const splitTrailingChar = (text: string): [string, string] => {
 };
 
 const activeTag = ref<NewsFilterTag>("すべて");
-const tabsSentinel = ref<HTMLElement | null>(null);
-const isTabsSticky = ref<boolean>(false);
-
-let observer: IntersectionObserver | null = null;
+const { sentinelRef: tabsSentinel, isSticky: isTabsSticky } =
+  useStickySentinel(HEADER_HEIGHT);
 
 const selectTag = async (tag: NewsFilterTag) => {
   const shouldScroll = isTabsSticky.value;
@@ -40,26 +38,6 @@ const selectTag = async (tag: NewsFilterTag) => {
     window.scrollTo({ top: targetY, behavior: getScrollBehavior() });
   }
 };
-
-onMounted(() => {
-  if (!tabsSentinel.value || typeof IntersectionObserver === "undefined") {
-    return;
-  }
-  observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry) return;
-      isTabsSticky.value =
-        !entry.isIntersecting && entry.boundingClientRect.top < HEADER_HEIGHT;
-    },
-    { rootMargin: `-${HEADER_HEIGHT}px 0px 0px 0px`, threshold: 0 },
-  );
-  observer.observe(tabsSentinel.value);
-});
-
-onUnmounted(() => {
-  observer?.disconnect();
-  observer = null;
-});
 
 const filteredItems = computed(() =>
   activeTag.value === "すべて"
@@ -91,8 +69,8 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
           <GlobalImage
             src="/images/sashimap.webp"
             alt="さしまっぷ by 茶芝間ティー（茨城県の観光スポット紹介マップ）"
-            width="1280"
-            height="720"
+            width="368"
+            height="207"
             fit="cover"
             loading="lazy"
             decoding="async"
@@ -131,8 +109,8 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
 
     <!-- フィルタータブ（DADS タップ領域・フォーカス） -->
     <div
-      class="sticky top-20 z-10 py-4 mb-4 transition-[background-color,backdrop-filter] duration-300"
-      :class="isTabsSticky ? 'bg-matchaLight/80 backdrop-blur-sm' : 'bg-transparent'"
+      class="sticky top-20 z-10 py-4 mb-4 transition-[background-color,backdrop-filter,border-color] duration-300"
+      :class="isTabsSticky ? 'bg-matchaLight/95 backdrop-blur-sm border-b border-matcha/25' : 'bg-transparent'"
     >
       <div class="max-w-6xl mx-auto px-6">
         <div class="flex flex-wrap gap-2" role="group" aria-label="活動実績カテゴリー絞り込み">
@@ -141,7 +119,7 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
             :key="tag"
             type="button"
             :aria-pressed="activeTag === tag"
-            class="min-h-[44px] sm:min-h-[40px] px-4 py-2 text-xs font-mono font-bold rounded-[8px] border-2 transition-colors duration-150 cursor-pointer dads-focus tracking-[0.04em]"
+            class="min-h-[44px] sm:min-h-[40px] px-4 py-2 text-xs font-sans font-bold rounded-[8px] border-2 transition-colors duration-150 cursor-pointer dads-focus tracking-[0.02em]"
             :class="
               activeTag === tag
                 ? 'bg-matchaDark text-washiLight border-matchaDark'
