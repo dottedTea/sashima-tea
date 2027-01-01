@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{X as e,_t as r,it as n}from"#entry";import{t}from"./BfW-4sRv.js";var i=Object.assign(n({__name:`Icon`,props:{name:{},color:{default:`black`},opacity:{default:1}},setup(n){let i={black:`#000000`,white:`#ffffff`,x:`#0F1419`,youtube:`#ff0033`},a=(e,r,t,a)=>{let o=i[n.color]??n.color;return e.replace(/stroke="[^"]*"/g,`stroke="${o}"`).replace(/fill="[^"]*"/g,`fill="${o}"`).replace(/opacity="[^"]*"/g,`opacity="${n.opacity}"`)};return(i,o)=>(r(),e(t,{name:n.name,customize:a},null,8,[`name`]))}}),{__name:`GlobalIcon`});export{i as t};

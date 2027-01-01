@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{gt as e,ht as t,jt as n}from"#entry";var r=80,i=(i=r)=>{let a=n(null),o=n(!1),s=null;return t(()=>{a.value&&typeof IntersectionObserver<`u`&&(s=new IntersectionObserver(([e])=>{e&&(o.value=!e.isIntersecting&&e.boundingClientRect.top<i)},{rootMargin:`-${i}px 0px 0px 0px`,threshold:0}),s.observe(a.value))}),e(()=>{s?.disconnect(),s=null}),{sentinelRef:a,isSticky:o}};export{i as t};

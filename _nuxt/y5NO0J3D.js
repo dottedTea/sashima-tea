@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e=()=>{document.documentElement.style.overflow=``},t=()=>{document.documentElement.style.overflow=`hidden`},n=()=>typeof window<`u`&&window.matchMedia(`(prefers-reduced-motion: reduce)`).matches?`auto`:`smooth`;export{e as n,n as r,t};
