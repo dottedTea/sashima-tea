@@ -91,7 +91,7 @@ const scrollToCategory = (catIndex: number) => {
       <h1 class="font-serif font-bold text-3xl sm:text-4xl text-matchaDark">
         よくある質問
       </h1>
-      <p class="mt-4 max-w-3xl text-sm sm:text-base leading-[1.8] text-matchaText">
+      <p class="mt-4 text-sm sm:text-base leading-[1.8] text-matchaText">
         茶芝間ティーのプロフィールや活動内容、お仕事のご依頼方法などに関するよくある質問をまとめています。
       </p>
     </div>
@@ -163,7 +163,7 @@ const scrollToCategory = (catIndex: number) => {
             </summary>
 
             <div class="pl-14 pr-2 sm:pl-16 sm:pr-4 pb-6 pt-2 space-y-3">
-              <p class="max-w-3xl text-sm sm:text-base leading-[1.8] text-matchaText [overflow-wrap:anywhere]">
+              <p class="text-sm sm:text-base leading-[1.8] text-matchaText [overflow-wrap:anywhere]">
                 {{ item.answer }}
               </p>
               <template v-if="item.link">

@@ -83,8 +83,8 @@ const DOT_BORDER_CLASS: Record<NewsCategoryTag, string> = {
             <h3 class="font-serif font-bold text-lg text-matchaDark leading-snug">
               さしまっぷ
             </h3>
-            <UiChipLabel variant="filled" tone="matcha" size="sm">
-              ピックアップ実績
+            <UiChipLabel variant="filled" tone="purple" size="sm">
+              ピックアップ
             </UiChipLabel>
           </div>
           <p class="mt-1.5 text-sm leading-relaxed text-matchaText">

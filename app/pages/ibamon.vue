@@ -99,7 +99,7 @@ onUnmounted(() => {
             イバモンとは？
           </h2>
         </div>
-        <div class="max-w-3xl space-y-4 text-sm sm:text-base leading-[1.8] text-matchaText">
+        <div class="space-y-4 text-sm sm:text-base leading-[1.8] text-matchaText">
           <p>いばらき観光マイスターのVTuber「茶芝間ティー」がお送りする、茨城に関連するモンスターしか仲間にできないRPG企画。</p>
           <p>例えば、チョウチンアンコウをモチーフにしたモンスターがいたとしたら、茨城発祥の伝統料理「アンコウ鍋」があるので捕まえられます。はい。要はいかに茨城に関するものにこじつけられるかが鍵です。</p>
           <p>モンスター収集系のゲームを中心に、週1の生配信でプレイしていきます（切り抜き横動画も上がるかも）。</p>
@@ -119,7 +119,7 @@ onUnmounted(() => {
             >絶対音感オトダマスタ<span class="whitespace-nowrap">ー<span aria-hidden="true" class="ml-0.5">↗</span></span><span class="sr-only">（新しいタブで開く）</span></a>
           </h2>
         </div>
-        <p class="max-w-3xl text-sm sm:text-base leading-[1.8] text-matchaText">
+        <p class="text-sm sm:text-base leading-[1.8] text-matchaText">
           2007年にDSで発売された、音・言葉・リズムをマイクに入力し「オトダマ」を収集するRPG。私はポケモンにハマる前にこれにハマってました。続編出してくれないかなぁ。
         </p>
         <div class="mt-6 w-full max-w-2xl rounded-[8px] overflow-hidden shadow-sm">
@@ -151,7 +151,7 @@ onUnmounted(() => {
             >Pokémon LEGENDS Z-<span class="whitespace-nowrap">A<span aria-hidden="true" class="ml-0.5">↗</span></span><span class="sr-only">（新しいタブで開く）</span></a>
           </h2>
         </div>
-        <p class="max-w-3xl text-sm sm:text-base leading-[1.8] text-matchaText">
+        <p class="text-sm sm:text-base leading-[1.8] text-matchaText">
           ポケモンレジェンズの最新作です。新しいメガ進化がいっぱいいて嬉しいです。
         </p>
         <div class="mt-6 w-full max-w-2xl rounded-[8px] overflow-hidden shadow-sm">

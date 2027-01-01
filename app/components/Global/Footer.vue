@@ -27,7 +27,7 @@ const FOOTER_LINKS: ReadonlyArray<{
           </h2>
         </div>
 
-        <p class="max-w-3xl leading-[1.8] text-sm sm:text-base text-washi/85 mb-8">
+        <p class="leading-[1.8] text-sm sm:text-base text-washi/85 mb-8">
           観光PR・ゲームイベント・ボードゲーム関連など、幅広いコラボ・タイアップをお受けしています。<br />
           お問い合わせフォームまたは X の DM よりお気軽にご連絡ください。
         </p>
